@@ -54,3 +54,7 @@ The extracted reference header notices normalize line endings and trailing white
 ### PDFKit WinAnsi glyph-name source review (1.0.11)
 
 The supplied PDFKit Git archive records commit `83f5f7243172a017adcf6a7faa5547c55982c57b` (SHA-256 `1eadc41341dfcd9de7a272270ee0ec2b12e04cb853a05d19bdab39ee964cc633`). The original `lib/font/afm.js` array and the standard-fonts parser match all 256 names in order. Regenerating WinAnsi from this array and the supplied CP1252 source matches all 218 npm mapping entries. The original MIT license, Copyright (c) 2014 Devon Govett, is shipped verbatim and embedded in the JS attribution banner. This finding covers only the glyph-name list, not the whole PDFKit package or rights to the CP1252 table. The combined WinAnsi component remains NOASSERTION, and the existing release gates are unchanged.
+
+## 1.0.17 — common Apps Builder review
+
+The build no longer requires an external, per-commit release manifest. The previous technical findings and unresolved rights remain unchanged and are recorded in `license-policy.json` for the common Hub review. The optional source archive audit is retained. No runtime bytes or original notices were removed or newly approved.

@@ -9,7 +9,7 @@ import {checkDataPayload} from './font-data.mjs';
 export const requiredReview=['pdfium-exact-source-and-wasm-build-inputs','pdfium-complete-embedded-fonts-and-data-notices','pdfium-permissive-runtime-license-review','pdf-lib-and-all-runtime-preferred-source','embedded-metrics-and-all-other-notices','adobe-afm-modified-data-notices','adobe-cmap-historical-source-and-notices','unicode-and-winansi-encoding-redistribution','source-access-and-installation-information'];
 export function sourceEvidence(root=rootDir,manifest){
   const {version}=json(root,'package.json');
-  if(!manifest)return {version,status:'pending',message:'QA build: third-party corresponding source and installation information must be reviewed before publication.'};
+  if(!manifest){const unresolved=json(root,'license-policy.json').legalUnresolved;return {version,status:unresolved.length?'pending':'hub-review',message:'Final publication requires Hub review of licenses and corresponding source.',unresolved};}
   const doc=JSON.parse(readFileSync(manifest,'utf8'));
   assert.equal(doc.version,version,'Wrong release evidence version');
   assert(typeof doc.reviewer==='string'&&doc.reviewer.trim(),'Reviewer required');
@@ -49,48 +49,20 @@ export function checkPayload(root=rootDir,dist=join(root,'dist')){
   checkDataPayload(root,dist,policy,actual,sbom);
   const source=json(dist,'source-release.json');assert.equal(source.version,pkg.version);
   assert.equal(source.status,json(dist,'frontend-provenance.json').sourceStatus);
+  assert.deepEqual(source,sourceEvidence(root),'Source review status differs from checked-in policy');
   return source;
 }
-export function release(root=rootDir,dist=join(root,'dist'),manifest=process.env.PDF_STUDIO_SOURCE_MANIFEST,{qa=false}={}){
-  const actual=checkPayload(root,dist);
-  if(!qa){assert(manifest,'Public release blocked: PDF_STUDIO_SOURCE_MANIFEST is required');assert.equal(actual.status,'reviewed','Rebuild with reviewed source evidence');assert.equal(canonical(actual),canonical(sourceEvidence(root,manifest)),'Release evidence differs from packaged source index');}
-  return actual;
-}
-// SDK packaging is release-by-default. QA is explicitly opt-in and must
-// never be promoted into a public channel by the publishing pipeline.
-export function packageMode(env=process.env){
-  const releaseFlag=env.PDF_STUDIO_RELEASE??'';
-  const qaFlag=env.PDF_STUDIO_QA??'';
-  assert(['','0','1'].includes(releaseFlag),'Invalid PDF_STUDIO_RELEASE flag');
-  assert(['','0','1'].includes(qaFlag),'Invalid PDF_STUDIO_QA flag');
-  assert(!(releaseFlag==='1'&&qaFlag==='1'),'Conflicting release and QA flags');
-  const manifest=env.PDF_STUDIO_SOURCE_MANIFEST;
-  if(qaFlag==='1'){
-    assert(!manifest,'QA packaging must not carry a release manifest');
-    return {qa:true,manifest:undefined};
-  }
-  assert(typeof manifest==='string'&&manifest.trim(),'Public release blocked: PDF_STUDIO_SOURCE_MANIFEST is required (use PDF_STUDIO_QA=1 for private QA only)');
-  return {qa:false,manifest};
-}
-export function checkPackage(root=rootDir,dist=join(root,'dist'),env=process.env){
-  const {qa,manifest}=packageMode(env);
-  const result=release(root,dist,manifest,{qa});
-  if(qa)assert.equal(result.status,'pending','QA package must contain a pending source index');
-  return result;
+// Build/package integrity is distinct from the existing Hub publication review.
+export function release(root=rootDir,dist=join(root,'dist')){
+  return checkPayload(root,dist);
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const args=process.argv.slice(2);
-  assert(args.length<=1&&args.every(x=>['--qa','--package-preflight','--package-check'].includes(x)),'Unknown release argument');
-  if(args[0]==='--package-preflight'){
-    const {qa,manifest}=packageMode();
-    if(!qa)sourceEvidence(rootDir,manifest);
-    console.log(qa?'Private QA packaging requested; not for publication':'Release source evidence preflight passed');
-  }else if(args[0]==='--package-check'){
-    const result=checkPackage();
-    console.log(result.status==='pending'?'Private QA package only; not for publication':'Release payload and evidence checked; final publisher review still required');
+  if(args.length===2&&args[0]==='--source-evidence'){
+    console.log(JSON.stringify(sourceEvidence(rootDir,args[1]),null,2));
   }else{
-    const qa=args[0]==='--qa';
-    release(rootDir,join(rootDir,'dist'),process.env.PDF_STUDIO_SOURCE_MANIFEST,{qa});
-    console.log(qa?'QA payload verified; not approved for publication':'Release evidence and payload hashes checked; final publisher review still required');
+    assert.equal(args.length,0,'Unknown release argument');
+    release();
+    console.log('Package integrity checked; publication requires Hub review');
   }
 }

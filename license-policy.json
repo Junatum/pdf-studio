@@ -1937,5 +1937,133 @@
     "LICENSES/pdfkit-winansi-license.txt": "5f0d5197d2b5d91f41de43143b0be42fb55515bc2b894f2a9b62de9f7056c0f8",
     "LICENSES/tslib-copyright.txt": "dd835e67a9a297da32f9467d7677a5d02c8e50e10f15da43b810147c79c04b9b",
     "LICENSES/tslib.txt": "210b19e543130388c68654b7497e967119ce17145f66ab7d85688fbd70f08751"
-  }
+  },
+  "licenseNotices": {
+    "LICENSES/GPL-3.0-or-later.txt": {
+      "spdx_id": "GPL-3.0-or-later",
+      "copyright_notice": "Copyright (c) 2026 SmartSafeHub Contributors",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    "LICENSES/THIRD_PARTY_NOTICES.md": {
+      "spdx_id": "LicenseRef-Third-Party-Notices",
+      "copyright_notice": "Copyright (c) 2026 SmartSafeHub Contributors",
+      "sha256": "cfcdd47c463cf0f410d0a76e336f2e41f63aaf9dd9b234b07d9b80d8cc7e90be"
+    },
+    "LICENSES/adobe-afm-MustRead.html": {
+      "spdx_id": "APAFML",
+      "copyright_notice": "Adobe Systems Incorporated — see original AFM notices",
+      "sha256": "b226bfc00e1b8b8a80c7b3cfbbc322d13b4b0401f94cdeafdd93b2210ad802eb"
+    },
+    "LICENSES/adobe-afm-copyrights.txt": {
+      "spdx_id": "LicenseRef-Adobe-AFM-Attribution",
+      "copyright_notice": "Adobe Systems Incorporated — original copyright and trademark notices reproduced in full",
+      "sha256": "06f8a34625751865974cd981ebc67294df6c993071ae1b9785369d6f5e497f55"
+    },
+    "LICENSES/adobe-afm-license.txt": {
+      "spdx_id": "APAFML",
+      "copyright_notice": "Adobe Systems Incorporated — Adobe Core 14 AFM",
+      "sha256": "8f1552e18212e60d7ed076d333c401e73a16854e11809e6a06c088ab2c82eae6"
+    },
+    "LICENSES/adobe-cmap-license.txt": {
+      "spdx_id": "BSD-3-Clause",
+      "copyright_notice": "Copyright 1990-2023 Adobe. All rights reserved.",
+      "sha256": "742665db9c8e1bc72603c6d319ca3e90b83bd6d95202f0cd4ef11068a07a9c29"
+    },
+    "LICENSES/adobe-cmap-resource-notices.txt": {
+      "spdx_id": "LicenseRef-Adobe-CMap-Reference-Notices",
+      "copyright_notice": "Adobe — original copyright and permission comments reproduced in full; historical attribution pending",
+      "sha256": "47f829a36de3fe542d1d61fb00ae33ffd1b6acec6deadfb13ae6d34934b735e8"
+    },
+    "LICENSES/adobe-mapping-license.txt": {
+      "spdx_id": "BSD-3-Clause",
+      "copyright_notice": "Copyright 1990-2019 Adobe. All rights reserved.",
+      "sha256": "feb8b068a417681821823ef2e8995072aa111121fa11f8664038f78717f4497c"
+    },
+    "LICENSES/encoding-symbol-notice.txt": {
+      "spdx_id": "LicenseRef-Unicode-Symbol-2011",
+      "copyright_notice": "Copyright (c) 1991-2011 Unicode, Inc. All Rights reserved.",
+      "sha256": "04daa68a940b15f1c02a2bb2288cbe6b8e6711d53e5ce9e4469efb1d8a94fefa"
+    },
+    "LICENSES/encoding-win1252-notice.txt": {
+      "spdx_id": "LicenseRef-CP1252-Unresolved",
+      "copyright_notice": "CP1252 reference table — copyright/redistribution rights not established",
+      "sha256": "8966699f4368a7ab803115ebf2b02f1603c0d6d2c9b625684476f10f3a66b1d0"
+    },
+    "LICENSES/encoding-zapfdingbats-notice.txt": {
+      "spdx_id": "LicenseRef-Unicode-Dingbats-2011",
+      "copyright_notice": "Copyright (c) 1991-2011 Unicode, Inc. All Rights reserved.",
+      "sha256": "9932c74ea35b8fa504a44202bf03d4ba5b263339d3f207b9d33d1a6e27d59a5e"
+    },
+    "LICENSES/fflate.txt": {
+      "spdx_id": "MIT",
+      "copyright_notice": "Copyright (c) 2026 Arjun Barrett",
+      "sha256": "0a1df3a083d0c010560aa342e87959c8c1070e6fd54545741f083f22d0c8b551"
+    },
+    "LICENSES/pako-zlib.txt": {
+      "spdx_id": "Zlib",
+      "copyright_notice": "(C) 1995-2013 Jean-loup Gailly and Mark Adler; (C) 2014-2017 Vitaly Puzrin and Andrey Tupitsin",
+      "sha256": "bacde3235362088d7c7b928059dd24b362e9fc242603961512ba1dee47261e31"
+    },
+    "LICENSES/pako.txt": {
+      "spdx_id": "MIT",
+      "copyright_notice": "Copyright (C) 2014-2017 by Vitaly Puzrin and Andrei Tuputcyn",
+      "sha256": "a04665b3b2de56c66730c1f720f528175739e4104f79073614aa611da1e85539"
+    },
+    "LICENSES/pdf-lib-standard-fonts-readme.txt": {
+      "spdx_id": "LicenseRef-Standard-Fonts-Readme-Notices",
+      "copyright_notice": "Andrew Dillon — upstream standard-fonts README and underlying data attribution",
+      "sha256": "3d90382b943272684c0387f6a25fc22ba93b823bbb5836b899a624b4a848450b"
+    },
+    "LICENSES/pdf-lib-standard-fonts.txt": {
+      "spdx_id": "MIT",
+      "copyright_notice": "Copyright (c) 2018 Andrew Dillon",
+      "sha256": "45cc2bb9957ed43f5c7f5eb1912f9f670730394d614079510477cae626194649"
+    },
+    "LICENSES/pdf-lib-upng.txt": {
+      "spdx_id": "MIT",
+      "copyright_notice": "Copyright (c) 2017 Photopea",
+      "sha256": "c1fb8861eca211bf5aea574358aba7039396c0c1824c2a1477cc126d398efd89"
+    },
+    "LICENSES/pdf-lib.txt": {
+      "spdx_id": "MIT",
+      "copyright_notice": "Copyright (c) 2019 Andrew Dillon",
+      "sha256": "f2c9fc00fdb66eb99ac156ba52d734af66d8d309f65753ae809ad34ee2883bcb"
+    },
+    "LICENSES/pdfium-embedded-fonts.txt": {
+      "spdx_id": "BSD-3-Clause",
+      "copyright_notice": "Copyright 2014 PDFium Authors. All rights reserved.; Original code copyright 2014 Foxit Software Inc.",
+      "sha256": "877c734aff3f83965d66a8791aa62d4f9e681f7d3185f97fcd02e895dac223e4"
+    },
+    "LICENSES/pdfium-third-party.md": {
+      "spdx_id": "LicenseRef-PDFium-Combined-Notices",
+      "copyright_notice": "PDFium and bundled component copyright holders — full original notices reproduced in this document",
+      "sha256": "dc3364229bd8fbb4313058e102a3780e09983c015c45f5b8019d99d3d36a0e99"
+    },
+    "LICENSES/pdfium-wrapper.txt": {
+      "spdx_id": "MIT",
+      "copyright_notice": "Copyright (c) 2023 Yevhenii Hyzyla",
+      "sha256": "3cdfa16e7fd4a4aae35c174d0657ffeeea07ed7ad04eb3d4a5b6869117ba3f52"
+    },
+    "LICENSES/pdfkit-winansi-license.txt": {
+      "spdx_id": "MIT",
+      "copyright_notice": "Copyright (c) 2014 Devon Govett",
+      "sha256": "5f0d5197d2b5d91f41de43143b0be42fb55515bc2b894f2a9b62de9f7056c0f8"
+    },
+    "LICENSES/tslib-copyright.txt": {
+      "spdx_id": "0BSD",
+      "copyright_notice": "Copyright (c) Microsoft Corporation.",
+      "sha256": "dd835e67a9a297da32f9467d7677a5d02c8e50e10f15da43b810147c79c04b9b"
+    },
+    "LICENSES/tslib.txt": {
+      "spdx_id": "0BSD",
+      "copyright_notice": "Copyright (c) Microsoft Corporation.",
+      "sha256": "210b19e543130388c68654b7497e967119ce17145f66ab7d85688fbd70f08751"
+    }
+  },
+  "legalUnresolved": [
+    "PDF Studio: historical Adobe CMap origin and applicable notices for the shipped tables",
+    "PDF Studio: derived Unicode Symbol/Zapf Dingbats and CP1252/WinAnsi redistribution rights",
+    "PDF Studio: exact historical PDFium WASM build inputs and complete linked component inventory",
+    "PDF Studio: complete corresponding source access and applicable installation information"
+  ]
 }

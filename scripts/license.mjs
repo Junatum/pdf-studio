@@ -72,6 +72,15 @@ export function checkLicense(root=rootDir,{installed=true}={}){
   const licensePaths=checkLicenseDirectory(root,policy);
   const declared=make.match(/^PKG_LICENSE_FILES:=(.*)$/m)?.[1].trim().split(/\s+/);
   assert.deepEqual(declared,licensePaths.filter(f=>!f.endsWith('.json')&&!f.endsWith('/font-data-banner.txt')).map(f=>'source/'+f),'PKG_LICENSE_FILES must list all LICENSES legal documents');
+  const records=policy.licenseNotices;
+  assert.deepEqual(Object.keys(records).sort(),declared.map(f=>f.slice(7)).sort(),'Missing/unexpected license classification');
+  for(const [f,record] of Object.entries(records)){
+    assert.deepEqual(Object.keys(record).sort(),['copyright_notice','sha256','spdx_id']);
+    assert(/^[A-Za-z0-9][A-Za-z0-9.+-]{0,127}$/.test(record.spdx_id)&&record.spdx_id!=='NOASSERTION','Invalid license classification');
+    assert(typeof record.copyright_notice==='string'&&record.copyright_notice.trim()&&record.copyright_notice.length<=4096,'Invalid copyright notice');
+    assert.equal(record.sha256,policy.licenseFiles[f],'License classification hash mismatch');
+  }
+  assert(Array.isArray(policy.legalUnresolved)&&policy.legalUnresolved.every(item=>typeof item==='string'&&item.trim()&&item.length<=4096),'Invalid unresolved license list');
   if(installed){
     assert(!Object.keys(lock.packages).some(k=>k.includes('pdfjs-dist')||k.includes('@napi-rs/canvas')),'Obsolete renderer in lock');
     for(const name of runtime){

@@ -4,12 +4,12 @@
 
 - Baseline: PDF Studio 1.0.15. On 2026-12-16, the product owner reported that QA appeared to pass and no particular issue was observed.
 - This is a user-reported functional QA result, not a record of individual automated runs, model-specific results, security audit or legal approval. No detailed report was supplied with that statement. Record the exact version, environment, date, tester and logs when confirming each item below.
-- 1.0.16 is a documentation and version update; functional behavior and release policy are unchanged. Recheck the version-specific package/evidence before publication.
+- 1.0.17 unifies build and QA packaging with Apps Builder. Functional behavior and original notices are unchanged; verify the actual candidate and Hub review before publication.
 
 ## Functional and build QA
 
 - [ ] Node 24 Linux host: `node scripts/license.mjs --source-only`, `npm ci --include=dev --ignore-scripts --no-audit --no-fund`, `npm run license:check`, `npm test`.
-- [ ] `npm run test:browser` (Chromium and WebKit; development and preview servers); `node scripts/release.mjs --qa`. Confirm `npm run build` creates legal artifacts and a complete `dist/LICENSES/`.
+- [ ] `npm run test:browser` (Chromium and WebKit; development and preview servers); `npm run release:check`. Confirm `npm run build` creates legal artifacts and a complete `dist/LICENSES/`.
 - [ ] PDF merge, reorder/delete/rotate, range split, JPG/PNG to PDF, PDF to PNG/JPG, preview; verify exported files, not only thumbnails.
 - [ ] CJK with/without embedded fonts, JPEG2000/JBIG2, color profiles, malformed/encrypted PDF, JPEG EXIF orientation, large files, mobile memory limits, cancel/clear/refresh and known limitations.
 - [ ] Korean/English/Japanese, light/dark, narrow screens, help/preview dialogs, icon, version, dynamic copyright year, local license links, keyboard and screen reader checks.
@@ -35,7 +35,7 @@ Initial support scope is fixed; individual device acceptance remains evidence-ba
 
 - [ ] Review `npm audit --audit-level=high`, lower findings and PDFium native code/decoders; resolve release-blocking vulnerabilities.
 - [ ] Complete remaining rights and build-provenance items in [PDFIUM-REVIEW.md](PDFIUM-REVIEW.md), including historical Adobe CMap, derived encodings, exact build inputs and linked components. Preserve all original notices.
-- [ ] Prepare complete GPL corresponding source and applicable installation information; verify durable public source downloads without login and matching checksums. Complete actual version-specific review evidence per [DEVELOPMENT.md](DEVELOPMENT.md).
-- [ ] Confirm default SDK packaging rejects absent/incomplete evidence and conflicting QA flags. `PDF_STUDIO_QA=1` is private device QA only; never publish pending packages.
-- [ ] Rebuild with actual approved evidence, run `npm run release:check` and inspect final installed files and source index. Never substitute a synthetic test manifest for actual approval.
-- [ ] Confirm Hub and Builder approved source ref, package name, version, launch URL, icon, four-model scope, actual compatibility and Stable approval. Production must independently reject QA/pending packages and collect licenses from `LICENSES/`.
+- [ ] Prepare complete GPL corresponding source and applicable installation information; verify durable public source downloads without login and matching checksums. Record actual evidence before removing unresolved items from source policy.
+- [ ] Confirm ordinary SDK/Builder packaging works without external evidence and checks actual LICENSES, SBOM and WASM; verify outstanding items are preserved in the common Hub draft.
+- [ ] Use private QA until legal review is complete. Confirm staged artifacts are not publicly accessible before approval, including through direct feed or APK URLs.
+- [ ] Confirm Hub and Builder approved source ref, package name, version, launch URL, icon, four-model scope, actual compatibility and Stable approval. Collect licenses from `LICENSES/`; never treat a build or a cleared status as legal approval.

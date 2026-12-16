@@ -2,7 +2,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=smartsafehub-app-pdf-studio
-PKG_VERSION:=1.0.16
+PKG_VERSION:=1.0.17
 PKG_RELEASE:=1
 PKG_LICENSE:=GPL-3.0-or-later
 PKG_LICENSE_FILES:=source/LICENSES/GPL-3.0-or-later.txt source/LICENSES/THIRD_PARTY_NOTICES.md source/LICENSES/adobe-afm-MustRead.html source/LICENSES/adobe-afm-copyrights.txt source/LICENSES/adobe-afm-license.txt source/LICENSES/adobe-cmap-license.txt source/LICENSES/adobe-cmap-resource-notices.txt source/LICENSES/adobe-mapping-license.txt source/LICENSES/encoding-symbol-notice.txt source/LICENSES/encoding-win1252-notice.txt source/LICENSES/encoding-zapfdingbats-notice.txt source/LICENSES/fflate.txt source/LICENSES/pako-zlib.txt source/LICENSES/pako.txt source/LICENSES/pdf-lib-standard-fonts-readme.txt source/LICENSES/pdf-lib-standard-fonts.txt source/LICENSES/pdf-lib-upng.txt source/LICENSES/pdf-lib.txt source/LICENSES/pdfium-embedded-fonts.txt source/LICENSES/pdfium-third-party.md source/LICENSES/pdfium-wrapper.txt source/LICENSES/pdfkit-winansi-license.txt source/LICENSES/tslib-copyright.txt source/LICENSES/tslib.txt
@@ -31,13 +31,13 @@ define Build/Configure
 endef
 
 define Build/Compile
-	cd $(PKG_BUILD_DIR)/source && node scripts/license.mjs --source-only && node scripts/release.mjs --package-preflight
+	cd $(PKG_BUILD_DIR)/source && node scripts/license.mjs --source-only
 	cd $(PKG_BUILD_DIR)/source && npm ci --include=dev --ignore-scripts --no-audit --no-fund && node scripts/build.mjs
-	cd $(PKG_BUILD_DIR)/source && node scripts/release.mjs --package-check
+	cd $(PKG_BUILD_DIR)/source && node scripts/release.mjs
 endef
 
 define Package/$(PKG_NAME)/install
-	cd $(PKG_BUILD_DIR)/source && node scripts/release.mjs --package-check
+	cd $(PKG_BUILD_DIR)/source && node scripts/release.mjs
 	$(INSTALL_DIR) $(1)/www/pdf-studio
 	$(CP) $(PKG_BUILD_DIR)/source/dist/. $(1)/www/pdf-studio/
 endef

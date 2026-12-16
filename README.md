@@ -22,8 +22,8 @@ PDF 편집은 pdf-lib, 렌더링은 PDFium WASM으로 처리합니다. 별도 �
 
 | 항목 | 값 |
 | --- | --- |
-| 앱 버전 | `1.0.16` |
-| 패키지 버전 | `1.0.16-r1` |
+| 앱 버전 | `1.0.17` |
+| 패키지 버전 | `1.0.17-r1` |
 | 패키지명 | `smartsafehub-app-pdf-studio` |
 | 설치 경로 | `/www/pdf-studio/` |
 | 접속 경로 | `/pdf-studio/` |
@@ -50,24 +50,24 @@ npm run dev
 ```sh
 npx playwright install --with-deps chromium webkit
 npm run test:browser
-node scripts/release.mjs --qa
+npm run release:check
 npm run build
 npx vite preview --host 127.0.0.1
 ```
 
-개발·배포 모드 모두 외부 스타일시트를 사용하여 `style-src 'self'`를 유지합니다. `npm run build`는 라이선스, SBOM, 소스 아카이브까지 생성합니다. `dist/`와 `node_modules/`는 소스 배포에 포함하지 않습니다. SDK 패키징 및 출시 증빙 절차는 [DEVELOPMENT.md](DEVELOPMENT.md)를 참조하세요.
+개발·배포 모드 모두 외부 스타일시트를 사용하여 `style-src 'self'`를 유지합니다. `npm run build`는 라이선스, SBOM, 소스 아카이브까지 생성합니다. `dist/`와 `node_modules/`는 소스 배포에 포함하지 않습니다. SDK 패키징 및 공통 출시 검토 절차는 [DEVELOPMENT.md](DEVELOPMENT.md)를 참조하세요.
 
 ## 라이선스 및 출시 상태
 
 앱 자체 코드는 GPL-3.0-or-later이며 외부 구성 요소는 각자의 라이선스를 따릅니다. 실제 라이선스 전문과 저작권 고지는 [LICENSES/](LICENSES/)에 모아 관리합니다. 도움말의 라이선스 링크에서 고지와 SBOM, 소스 안내를 확인할 수 있습니다.
 
-1.0.15의 QA에서 별다른 문제가 발견되지 않았다는 사용자 확인이 있었습니다. 구체적인 테스트 로그와 기기별 결과는 별도로 기록해야 합니다. 기능 QA와 정식 배포 승인은 별개이며, 미완료 라이선스 및 대응 소스 검토가 남아 있습니다. SDK 패키징은 기본적으로 정식 출시 검사를 요구하며 내부 QA에만 `PDF_STUDIO_QA=1`을 사용합니다. QA 패키지는 공개 배포하지 않습니다.
+1.0.15의 QA에서 별다른 문제가 발견되지 않았다는 사용자 확인이 있었습니다. 구체적인 테스트 로그와 기기별 결과는 별도로 기록해야 합니다. 기능 QA와 정식 배포 승인은 별개이며, 미완료 라이선스 및 대응 소스 검토가 남아 있습니다. SDK 및 Apps Builder는 동일한 빌드·무결성 검사를 수행합니다. 미해결 항목은 기존 Hub 라이선스 검토에 전달하며, 해결 전 공개 배포하지 않습니다.
 
 ## 문서
 
 | 문서 | 내용 |
 | --- | --- |
-| [DEVELOPMENT.md](DEVELOPMENT.md) | 개발, 패키징, 출시 증빙 절차 |
+| [DEVELOPMENT.md](DEVELOPMENT.md) | 개발, 패키징, 공통 출시 검토 절차 |
 | [QA.md](QA.md) | QA 및 출시 승인 체크리스트 |
 | [LICENSE-POLICY.md](LICENSE-POLICY.md) | 라이선스 정책 및 LICENSES 컨벤션 |
 | [PDFIUM-REVIEW.md](PDFIUM-REVIEW.md) | PDFium과 글꼴·문자 데이터 검토 근거 및 남은 항목 |

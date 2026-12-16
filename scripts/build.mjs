@@ -17,7 +17,7 @@ export function sourceArchive(root,dist,policy){
   const r=spawnSync('tar',args,{input:policy.sourceFiles.join('\n')+'\n',encoding:'utf8'});
   if(r.error||r.status!==0)throw r.error||Error(`source archive failed: ${r.stderr}`);
 }
-export function writeArtifacts(root=rootDir,dist=join(root,'dist'),evidenceFile=process.env.PDF_STUDIO_SOURCE_MANIFEST){
+export function writeArtifacts(root=rootDir,dist=join(root,'dist')){
   const {pkg,policy,lock}=checkLicense(root);
   // No unreviewed public files, map files, native packages or host executables.
   const payload=files(dist);
@@ -31,13 +31,13 @@ export function writeArtifacts(root=rootDir,dist=join(root,'dist'),evidenceFile=
   // Only copy the checked-in canonical directory; never assemble legal texts at build time.
   cpSync(join(root,'LICENSES/THIRD_PARTY_NOTICES.md'),join(dist,'THIRD_PARTY_NOTICES.txt'));
   cpSync(join(root,'package-lock.json'),join(dist,'frontend-lock.json'));
-  const sourceIndex=sourceEvidence(root,evidenceFile);
+  const sourceIndex=sourceEvidence(root);
   writeJSON(join(dist,'source-release.json'),sourceIndex);
   sourceArchive(root,dist,policy);
   writeFileSync(join(dist,'legal.html'),text(root,'legal.html').replaceAll('__APP_VERSION__',pkg.version));
   writeFileSync(join(dist,'legal.css'),'/* SPDX-License-Identifier: GPL-3.0-or-later */\n:root{color-scheme:light dark;font:16px/1.65 system-ui,sans-serif}body{margin:0}main{max-width:900px;margin:auto;padding:28px}a{color:inherit;text-underline-offset:3px}li{margin:8px 0}a:focus-visible{outline:2px solid currentColor}\n');
   const licenses=files(dist).filter(f=>f.startsWith('LICENSES/'));
-  writeFileSync(join(dist,'license-index.html'),`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'self';base-uri 'none'"><link rel="stylesheet" href="legal.css"><title>PDF Studio · License texts</title><main><a href="legal.html">← Licenses</a><h1>License texts</h1><ul>${licenses.map(f=>`<li><a href="${esc(f)}">${esc(f)}</a></li>`).join('')}</ul><h2>Corresponding source</h2>${sourceIndex.status==='reviewed'?`<p><a href="${esc(sourceIndex.url)}">Third-party source archive</a> · SHA-256: ${esc(sourceIndex.sha256)}</p>`:'<p>QA build — third-party source evidence pending. Not for public distribution.</p>'}</main></html>`);
+  writeFileSync(join(dist,'license-index.html'),`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'self';base-uri 'none'"><link rel="stylesheet" href="legal.css"><title>PDF Studio · License texts</title><main><a href="legal.html">← Licenses</a><h1>License texts</h1><ul>${licenses.map(f=>`<li><a href="${esc(f)}">${esc(f)}</a></li>`).join('')}</ul><h2>Corresponding source</h2><p>Third-party source and licensing review status. See <a href="source-release.json">review status</a> before public distribution.</p></main></html>`);
   writeJSON(join(dist,'frontend-provenance.json'),{name:pkg.name,version:pkg.version,lockSHA256:hash(readFileSync(join(root,'package-lock.json'))),dependencyInventorySHA256:policy.lockInventorySHA256,sourceSHA256:hash(readFileSync(join(dist,'source.tar.gz'))),pdfiumBuild:'8046d',pdfiumBranch:'chromium/8046',pdfiumWasmSHA256:policy.runtimeTrees['node_modules/@hyzyla/pdfium']['node_modules/@hyzyla/pdfium/dist/pdfium.wasm'],sourceStatus:sourceIndex.status,runtime:runtime.map(name=>({name,...lock.packages[`node_modules/${name}`]}))});
   const paths=files(dist),fileEntries=paths.map((f,i)=>({SPDXID:`SPDXRef-File-${i+1}`,fileName:`./${f}`,checksums:['sha1','sha256'].map(algorithm=>({algorithm:algorithm.toUpperCase(),checksumValue:hash(readFileSync(join(dist,f)),algorithm)})),licenseConcluded:'NOASSERTION',licenseInfoInFiles:['NOASSERTION'],copyrightText:'NOASSERTION'}));
   const packageVerificationCodeValue=hash(fileEntries.map(f=>f.checksums[0].checksumValue).sort().join(''),'sha1');
