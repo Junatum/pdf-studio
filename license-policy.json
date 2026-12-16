@@ -37,7 +37,7 @@
     "LICENSES/adobe-cmap-resource-notices.txt",
     "LICENSES/adobe-mapping-license.txt",
     "LICENSES/encoding-symbol-notice.txt",
-    "LICENSES/encoding-win1252-notice.txt",
+    "LICENSES/encoding-whatwg-notice.txt",
     "LICENSES/encoding-zapfdingbats-notice.txt",
     "LICENSES/fflate.txt",
     "LICENSES/font-data-banner.txt",
@@ -1900,30 +1900,30 @@
     "LICENSES/adobe-afm-copyrights.txt": "06f8a34625751865974cd981ebc67294df6c993071ae1b9785369d6f5e497f55",
     "LICENSES/adobe-afm-license.txt": "8f1552e18212e60d7ed076d333c401e73a16854e11809e6a06c088ab2c82eae6",
     "LICENSES/adobe-cmap-license.txt": "742665db9c8e1bc72603c6d319ca3e90b83bd6d95202f0cd4ef11068a07a9c29",
-    "LICENSES/adobe-cmap-resource-notices.txt": "47f829a36de3fe542d1d61fb00ae33ffd1b6acec6deadfb13ae6d34934b735e8",
+    "LICENSES/adobe-cmap-resource-notices.txt": "d81a73718ee447e3cc042fd99747a65ed7ae765fef662dc08ec9cc2fe49de21b",
     "LICENSES/adobe-mapping-license.txt": "feb8b068a417681821823ef2e8995072aa111121fa11f8664038f78717f4497c",
     "LICENSES/encoding-symbol-notice.txt": "04daa68a940b15f1c02a2bb2288cbe6b8e6711d53e5ce9e4469efb1d8a94fefa",
-    "LICENSES/encoding-win1252-notice.txt": "8966699f4368a7ab803115ebf2b02f1603c0d6d2c9b625684476f10f3a66b1d0",
+    "LICENSES/encoding-whatwg-notice.txt": "62a7e7fa7d498a07e52f32fca5bbe521b10d1d914a423a72dc974d9d3511fa8c",
     "LICENSES/encoding-zapfdingbats-notice.txt": "9932c74ea35b8fa504a44202bf03d4ba5b263339d3f207b9d33d1a6e27d59a5e",
-    "LICENSES/font-data-banner.txt": "b8bc07a731236554211adf0f4d196240824a570a643fc93c22413e1be3c029ff",
-    "LICENSES/font-data-inventory.json": "3184f784f724dc708cc8d4f554ef30ffc946cf1ce875ee961c96de3b38af066e",
+    "LICENSES/font-data-banner.txt": "3d4a0c91c2ff8c6cef8feefe61693e2ad324d37034af755ed45abbd944dd654b",
+    "LICENSES/font-data-inventory.json": "8769613071f51c9ddac30fce5eb8293944c4567c22b6751a497c898699d72ac8",
     "LICENSES/pdfkit-winansi-license.txt": "5f0d5197d2b5d91f41de43143b0be42fb55515bc2b894f2a9b62de9f7056c0f8"
   },
   "licenseFiles": {
     "LICENSES/GPL-3.0-or-later.txt": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
-    "LICENSES/THIRD_PARTY_NOTICES.md": "cfcdd47c463cf0f410d0a76e336f2e41f63aaf9dd9b234b07d9b80d8cc7e90be",
+    "LICENSES/THIRD_PARTY_NOTICES.md": "1534ddad94d5f9e955ecc39403138cbe680daba98095b30272bb5e35099bd1e6",
     "LICENSES/adobe-afm-MustRead.html": "b226bfc00e1b8b8a80c7b3cfbbc322d13b4b0401f94cdeafdd93b2210ad802eb",
     "LICENSES/adobe-afm-copyrights.txt": "06f8a34625751865974cd981ebc67294df6c993071ae1b9785369d6f5e497f55",
     "LICENSES/adobe-afm-license.txt": "8f1552e18212e60d7ed076d333c401e73a16854e11809e6a06c088ab2c82eae6",
     "LICENSES/adobe-cmap-license.txt": "742665db9c8e1bc72603c6d319ca3e90b83bd6d95202f0cd4ef11068a07a9c29",
-    "LICENSES/adobe-cmap-resource-notices.txt": "47f829a36de3fe542d1d61fb00ae33ffd1b6acec6deadfb13ae6d34934b735e8",
+    "LICENSES/adobe-cmap-resource-notices.txt": "d81a73718ee447e3cc042fd99747a65ed7ae765fef662dc08ec9cc2fe49de21b",
     "LICENSES/adobe-mapping-license.txt": "feb8b068a417681821823ef2e8995072aa111121fa11f8664038f78717f4497c",
     "LICENSES/encoding-symbol-notice.txt": "04daa68a940b15f1c02a2bb2288cbe6b8e6711d53e5ce9e4469efb1d8a94fefa",
-    "LICENSES/encoding-win1252-notice.txt": "8966699f4368a7ab803115ebf2b02f1603c0d6d2c9b625684476f10f3a66b1d0",
+    "LICENSES/encoding-whatwg-notice.txt": "62a7e7fa7d498a07e52f32fca5bbe521b10d1d914a423a72dc974d9d3511fa8c",
     "LICENSES/encoding-zapfdingbats-notice.txt": "9932c74ea35b8fa504a44202bf03d4ba5b263339d3f207b9d33d1a6e27d59a5e",
     "LICENSES/fflate.txt": "0a1df3a083d0c010560aa342e87959c8c1070e6fd54545741f083f22d0c8b551",
-    "LICENSES/font-data-banner.txt": "b8bc07a731236554211adf0f4d196240824a570a643fc93c22413e1be3c029ff",
-    "LICENSES/font-data-inventory.json": "3184f784f724dc708cc8d4f554ef30ffc946cf1ce875ee961c96de3b38af066e",
+    "LICENSES/font-data-banner.txt": "3d4a0c91c2ff8c6cef8feefe61693e2ad324d37034af755ed45abbd944dd654b",
+    "LICENSES/font-data-inventory.json": "8769613071f51c9ddac30fce5eb8293944c4567c22b6751a497c898699d72ac8",
     "LICENSES/pako-zlib.txt": "bacde3235362088d7c7b928059dd24b362e9fc242603961512ba1dee47261e31",
     "LICENSES/pako.txt": "a04665b3b2de56c66730c1f720f528175739e4104f79073614aa611da1e85539",
     "LICENSES/pdf-lib-standard-fonts-readme.txt": "3d90382b943272684c0387f6a25fc22ba93b823bbb5836b899a624b4a848450b",
@@ -1947,7 +1947,7 @@
     "LICENSES/THIRD_PARTY_NOTICES.md": {
       "spdx_id": "LicenseRef-Third-Party-Notices",
       "copyright_notice": "Copyright (c) 2026 SmartSafeHub Contributors",
-      "sha256": "cfcdd47c463cf0f410d0a76e336f2e41f63aaf9dd9b234b07d9b80d8cc7e90be"
+      "sha256": "1534ddad94d5f9e955ecc39403138cbe680daba98095b30272bb5e35099bd1e6"
     },
     "LICENSES/adobe-afm-MustRead.html": {
       "spdx_id": "APAFML",
@@ -1971,8 +1971,8 @@
     },
     "LICENSES/adobe-cmap-resource-notices.txt": {
       "spdx_id": "LicenseRef-Adobe-CMap-Reference-Notices",
-      "copyright_notice": "Adobe — original copyright and permission comments reproduced in full; historical attribution pending",
-      "sha256": "47f829a36de3fe542d1d61fb00ae33ffd1b6acec6deadfb13ae6d34934b735e8"
+      "copyright_notice": "Adobe (historical and current reference notices); Copyright 2014 The PDFium Authors; original code copyright 2014 Foxit Software Inc. — original permission texts preserved, historical provenance pending",
+      "sha256": "d81a73718ee447e3cc042fd99747a65ed7ae765fef662dc08ec9cc2fe49de21b"
     },
     "LICENSES/adobe-mapping-license.txt": {
       "spdx_id": "BSD-3-Clause",
@@ -1984,10 +1984,10 @@
       "copyright_notice": "Copyright (c) 1991-2011 Unicode, Inc. All Rights reserved.",
       "sha256": "04daa68a940b15f1c02a2bb2288cbe6b8e6711d53e5ce9e4469efb1d8a94fefa"
     },
-    "LICENSES/encoding-win1252-notice.txt": {
-      "spdx_id": "LicenseRef-CP1252-Unresolved",
-      "copyright_notice": "CP1252 reference table — copyright/redistribution rights not established",
-      "sha256": "8966699f4368a7ab803115ebf2b02f1603c0d6d2c9b625684476f10f3a66b1d0"
+    "LICENSES/encoding-whatwg-notice.txt": {
+      "spdx_id": "BSD-3-Clause",
+      "copyright_notice": "Copyright © WHATWG (Apple, Google, Mozilla, Microsoft).",
+      "sha256": "62a7e7fa7d498a07e52f32fca5bbe521b10d1d914a423a72dc974d9d3511fa8c"
     },
     "LICENSES/encoding-zapfdingbats-notice.txt": {
       "spdx_id": "LicenseRef-Unicode-Dingbats-2011",
@@ -2061,8 +2061,7 @@
     }
   },
   "legalUnresolved": [
-    "PDF Studio: historical Adobe CMap origin and applicable notices for the shipped tables",
-    "PDF Studio: derived Unicode Symbol/Zapf Dingbats and CP1252/WinAnsi redistribution rights",
+    "PDF Studio: remaining historical Adobe CMap provenance (Japan1); available PDFium/Foxit and Adobe reference permission notices supplied",
     "PDF Studio: exact historical PDFium WASM build inputs and complete linked component inventory",
     "PDF Studio: complete corresponding source access and applicable installation information"
   ]

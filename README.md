@@ -22,8 +22,8 @@ PDF 편집은 pdf-lib, 렌더링은 PDFium WASM으로 처리합니다. 별도 �
 
 | 항목 | 값 |
 | --- | --- |
-| 앱 버전 | `1.0.17` |
-| 패키지 버전 | `1.0.17-r1` |
+| 앱 버전 | `1.1.1` |
+| 패키지 버전 | `1.1.1-r1` |
 | 패키지명 | `smartsafehub-app-pdf-studio` |
 | 설치 경로 | `/www/pdf-studio/` |
 | 접속 경로 | `/pdf-studio/` |

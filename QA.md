@@ -4,7 +4,8 @@
 
 - Baseline: PDF Studio 1.0.15. On 2026-12-16, the product owner reported that QA appeared to pass and no particular issue was observed.
 - This is a user-reported functional QA result, not a record of individual automated runs, model-specific results, security audit or legal approval. No detailed report was supplied with that statement. Record the exact version, environment, date, tester and logs when confirming each item below.
-- 1.0.17 unifies build and QA packaging with Apps Builder. Functional behavior and original notices are unchanged; verify the actual candidate and Hub review before publication.
+- 1.1.1 supplements the identified original CMap and Unicode notices and records upstream build metadata; no runtime changes.
+- 1.1.0 replaces the WinAnsi data generation input with WHATWG and preserves all 218 mappings. Re-test the candidate, including browser development and production modes, and Hub review before publication.
 
 ## Functional and build QA
 
@@ -34,7 +35,7 @@ Initial support scope is fixed; individual device acceptance remains evidence-ba
 ## Publication gate (separate from functional QA)
 
 - [ ] Review `npm audit --audit-level=high`, lower findings and PDFium native code/decoders; resolve release-blocking vulnerabilities.
-- [ ] Complete remaining rights and build-provenance items in [PDFIUM-REVIEW.md](PDFIUM-REVIEW.md), including historical Adobe CMap, derived encodings, exact build inputs and linked components. Preserve all original notices.
+- [ ] Complete remaining rights and build-provenance items in [PDFIUM-REVIEW.md](PDFIUM-REVIEW.md), including remaining historical Adobe CMap provenance, exact build inputs and linked components; verify the emitted WHATWG replacement. Preserve all original notices.
 - [ ] Prepare complete GPL corresponding source and applicable installation information; verify durable public source downloads without login and matching checksums. Record actual evidence before removing unresolved items from source policy.
 - [ ] Confirm ordinary SDK/Builder packaging works without external evidence and checks actual LICENSES, SBOM and WASM; verify outstanding items are preserved in the common Hub draft.
 - [ ] Use private QA until legal review is complete. Confirm staged artifacts are not publicly accessible before approval, including through direct feed or APK URLs.

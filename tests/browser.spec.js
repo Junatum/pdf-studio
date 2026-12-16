@@ -275,3 +275,25 @@ test('footer copyright follows the browser year in every language',async({page})
     }
   }
 });
+
+
+// Inspect the actual JavaScript delivered in both modes, including Vite's
+// optimized dependency cache. An equivalent mapping alone does not prove substitution.
+for(const [mode,url] of [['dev','http://127.0.0.1:5173/'],['preview','http://127.0.0.1:4173/']]){
+  test(`${mode}: only the regenerated encoding payload reaches the browser`,async({page})=>{
+    const {createHash}=await import('node:crypto');
+    const {winAnsiReplacement:inv}=JSON.parse(await readFile(new URL('../LICENSES/font-data-inventory.json',import.meta.url),'utf8')).standardFonts;
+    const hashes=new Set();
+    const responses=[];
+    page.on('response',response=>{
+      if(response.request().resourceType()!=='script')return;
+      responses.push(response.text().then(code=>{
+        for(const value of code.match(/[A-Za-z0-9+/=]{100,}/g)||[])hashes.add(createHash('sha256').update(value).digest('hex'));
+      }));
+    });
+    await page.goto(url);
+    await expect(page.locator('.tool-card')).toHaveCount(4);
+    await expect.poll(async()=>{await Promise.all(responses);return hashes.has(inv.replacementEncodedSHA256);}).toBe(true);
+    expect(hashes.has(inv.originalEncodedSHA256)).toBe(false);
+  });
+}

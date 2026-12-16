@@ -12,10 +12,11 @@ The original `THIRD_PARTY_NOTICES.md` identifies pdfium-lib 8046d, PDFium chromi
 | --- | --- |
 | Official 8046d release / wrapper / npm WASM | Byte-for-byte match; archive integrity verified |
 | Foxit embedded fonts | 16/16 source arrays matched; BSD-3-Clause concluded for these programs only |
-| PDFium CMap | 60/60 candidate source arrays matched; 55/60 direct current Adobe reference matches |
+| PDFium CMap | 60/60 candidate source arrays matched; 55/60 direct current Adobe reference matches; 56/60 including the historical UniCNS reference; 3 more inferred relationships |
 | Adobe AFM | 14/14 metrics matched; APAFML notices preserved |
 | PDFKit glyph names | 256/256 matched; MIT notice preserved; 218/218 WinAnsi entries regenerated |
-| Derived Unicode and CP1252 rights | Pending final redistribution review |
+| Symbol / Zapf Dingbats | 2011 file-specific permissions reviewed; full attribution attached |
+| WinAnsi | WHATWG replacement; actual final bundle check required |
 | Historical Adobe CMap origins | Pending |
 | Exact historical PDFium build commit and linked inventory | Pending |
 | Full corresponding source and installation information | Pending |
@@ -23,7 +24,7 @@ The original `THIRD_PARTY_NOTICES.md` identifies pdfium-lib 8046d, PDFium chromi
 The following conditions remain mandatory for public release:
 
 - Establish the exact historical build inputs, DEPS, flags, glue, toolchain and linked object inventory. The official release match is complete but is not proof of exact source provenance.
-- Resolve historical CMap and derived encoding rights (including CP1252), confirm all runtime licenses and notices; review any additional linked components. Do not infer rights from MIT or omit unresolved data disclosures.
+- Resolve remaining historical CMap provenance and confirm full runtime inventory; review any additional linked components. Preserve the identified source and reference notices, and verify the final WHATWG replacement bundle. Do not infer rights from MIT or omit unresolved data disclosures.
 - Provide complete GPL corresponding source and applicable installation information; verify durable public download and checksums. The release gate verifies evidence structure and content but does not certify legal compliance or independently check public URL availability.
 - Complete native security review, actual package/device acceptance and the publication gate in QA.md. Functional QA and source-data matches do not authorize public distribution.
 
@@ -58,3 +59,19 @@ The supplied PDFKit Git archive records commit `83f5f7243172a017adcf6a7faa5547c5
 ## 1.0.17 — common Apps Builder review
 
 The build no longer requires an external, per-commit release manifest. The previous technical findings and unresolved rights remain unchanged and are recorded in `license-policy.json` for the common Hub review. The optional source archive audit is retained. No runtime bytes or original notices were removed or newly approved.
+
+## 1.1.0 — WinAnsi replacement and build-run record
+
+The WHATWG Windows-1252 index, identifier `e56d49d9176e9a412283cf29ac9bd613f5620462f2a080a84eceaf974cfa18b7` (2024-09-18), is incorporated into source code under the BSD-3-Clause terms published by WHATWG. Its non-identity values and the 256 verified PDFKit glyph names generate 218 mappings identical to the original npm data. Symbol/Zapf Dingbats are unchanged. Vite aliases the combined encoding JSON to a regenerated compressed input and checks emitted JS for the replacement and absence of the original blob. Earlier CP1252 evidence above is historical; no original CP1252 raw table is used for generating the replacement. The locked upstream npm archive is still used for code and other data, and is not redistributed as an archive by this build.
+
+The supplied GitHub Actions list shows successful tag `8046d` run `34435296619` at 2026-09-10T03:57:27Z and commit `f2bed3c8bd49569a6b5c2a0df3a1ae0def3d8871`. The run-detail and log files are empty; the provided error records HTTP 404 with no run ID in the request path. This establishes a run reference, not the exact PDFium commit or build inputs. The explicit run ID retry and subsequent review are recorded in 1.1.1 below. This was the initial state of the historical Adobe, Unicode, linked inventory and corresponding source review.
+
+## 1.1.1 — consolidated notices and build record
+
+The supplied Adobe history bundles identify 38 CMap and 18 mapping commits. The 60 candidate PDFium source-file SHA-256 values were checked against the supplied archive; every source header contains the PDFium BSD reference and original Foxit attribution. The resource notice now includes those headers, the full BSD conditions and the five selected historical Adobe copyright/permission blocks. The inventory preserves their commits and SHA-256 values. The historical UniCNS 1.013 reference matches all 14,557 entries; CNS1, GB1 and Korea1 show inferred normalization/alternative mapping relationships. The Japan1 cross-version exploratory comparison leaves 144 of 15,444 entries unexplained. These comparisons do not establish the actual generator or exact historical source.
+
+The Symbol and Zapf Dingbats source headers expressly permit use in Unicode-supporting products and copies in any form for internal or external distribution with the original notice attached. Both original notices were checked against the supplied source, and are already included in LICENSES and the JS attribution banner. This addresses the identified file-specific technical notice review (not a legal opinion or approval of the complete application). The original CP1252 data remains an upstream build input; WinAnsi is generated independently and the final bundle must pass the existing replacement checks.
+
+Run 34435296619, tag 8046d, commit f2bed3c8bd49569a6b5c2a0df3a1ae0def3d8871, reports successful Ubuntu and Deploy jobs, including Upload release asset. The log endpoint returned HTTP 410. The released archive includes 998 static archive members; this is not the final linked-object list. Of 24 released public headers, 22 equal the candidate source byte-for-byte and 2 differ only by installed include paths. The official WASM hash remains unchanged. None of this establishes the exact historical PDFium commit. The current candidate remains f91ca5a72358bb0b00b4da9481b21fe668157614. A new pinned Linux checkout/build is a candidate reconstruction, not recovery of the expired historical log.
+
+No further macOS gclient sync is required to collect the available license notices. For candidate source/dependency reconstruction see DEVELOPMENT.md. Public distribution still requires resolution of remaining provenance/linked inventory and complete corresponding source and applicable installation information.

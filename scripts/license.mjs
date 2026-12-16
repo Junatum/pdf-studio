@@ -5,7 +5,7 @@ import {lstatSync, readFileSync, readdirSync} from 'node:fs';
 import {join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {checkFonts} from './fonts.mjs';
-import {checkDataNotices} from './font-data.mjs';
+import {checkDataNotices,replacementEncoding,replacementPath} from './font-data.mjs';
 
 export const rootDir=fileURLToPath(new URL('..',import.meta.url));
 export const hash=(bytes,algorithm='sha256')=>createHash(algorithm).update(bytes).digest('hex');
@@ -93,6 +93,7 @@ export function checkLicense(root=rootDir,{installed=true}={}){
     }
     for(const [f,sha] of Object.entries(policy.runtimeFiles))assert.equal(hash(readFileSync(join(root,f))),sha,`Runtime input changed: ${f}`);
     for(const [from,to] of Object.entries(policy.notices))assert.deepEqual(readFileSync(join(root,'LICENSES',to)),readFileSync(join(root,from)),`Installed upstream notice differs: ${from}`);
+    replacementEncoding(root);
     const zlib=readFileSync(join(root,'node_modules/pako/lib/zlib/deflate.js'),'utf8').split('\n').slice(2,21).join('\n')+'\n';
     assert.deepEqual(readFileSync(join(root,'LICENSES/pako-zlib.txt')),Buffer.from(zlib),'Installed pako Zlib notice differs');
 
@@ -103,7 +104,10 @@ export function checkLicense(root=rootDir,{installed=true}={}){
 export function checkBrowserModules(bundle){
   for(const item of Object.values(bundle))if(item.type==='chunk')for(const id of Object.keys(item.modules)){
     const path=id.replaceAll('\\','/');
+    if(path.endsWith('/'+replacementPath))continue;
     if(!path.includes('/node_modules/'))continue;
+    assert(!/\/node_modules\/@pdf-lib\/standard-fonts\/(?:dist\/|(?:es|lib)\/all-encodings\.compressed\.json(?:\?|$))/.test(path),'Original standard-fonts payload is not allowed');
+    assert(!/\/node_modules\/pdf-lib\/dist\//.test(path),'Prebundled pdf-lib is not allowed');
     const rest=path.split('/node_modules/').at(-1);
     const name=rest.startsWith('@')?rest.split('/').slice(0,2).join('/'):rest.split('/')[0];
     assert(runtime.includes(name),`Unreviewed browser module: ${id}`);

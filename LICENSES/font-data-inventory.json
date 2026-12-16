@@ -240,21 +240,21 @@
         "sourceSHA256": "f1df222756a135a0a21e6ce995b24c6ff9cdace3c6916ade59f6ad7dfb6afd51",
         "entries": 194,
         "parsedMatchesNpm": true,
-        "licenseStatus": "source-file-specific Unicode notice preserved; review derived data terms"
+        "licenseStatus": "2011 file-specific permission: use in Unicode-supporting products and copies in any form for internal/external distribution with notice attached; compressed mapping preserves notice in JS and LICENSES. Technical notice review completed; final overall publication review remains separate."
       },
       {
         "name": "win1252",
         "sourceSHA256": "46c675bc5b248140232f183d53b675df671c6b202bd12b81a56d5d155da8fe42",
         "entries": 218,
         "parsedMatchesNpm": true,
-        "licenseStatus": "PDFKit glyph-name list MIT verified; CP1252 file contains no explicit permission; combined data redistribution review remains pending"
+        "licenseStatus": "Historical npm input only; original WinAnsi table is not used to generate the distributed replacement. See winAnsiReplacement."
       },
       {
         "name": "zapfdingbats",
         "sourceSHA256": "39d84d440a79ad8d73527ef82fe3077064252929d7e520a01967d4747635cf46",
         "entries": 203,
         "parsedMatchesNpm": true,
-        "licenseStatus": "source-file-specific Unicode notice preserved; review derived data terms"
+        "licenseStatus": "2011 file-specific permission: use in Unicode-supporting products and copies in any form for internal/external distribution with notice attached; compressed mapping preserves notice in JS and LICENSES. Technical notice review completed; final overall publication review remains separate."
       }
     ],
     "winAnsiGlyphNamesSource": "https://github.com/foliojs/pdfkit/blob/83f5f7243172a017adcf6a7faa5547c55982c57b/lib/font/afm.js#L33-L105",
@@ -273,7 +273,20 @@
       "allGlyphNamesMatch": true,
       "regeneratedWinAnsiEntries": 218,
       "regeneratedWinAnsiMatchesNpm": true,
-      "scope": "PDFKit glyph-name list only; CP1252 and other source-specific rights remain under review."
+      "scope": "PDFKit glyph-name list only; original CP1252 comparison is historical."
+    },
+    "winAnsiReplacement": {
+      "source": "https://encoding.spec.whatwg.org/index-windows-1252.txt",
+      "indexIdentifier": "e56d49d9176e9a412283cf29ac9bd613f5620462f2a080a84eceaf974cfa18b7",
+      "indexDate": "2024-09-18",
+      "license": "BSD-3-Clause",
+      "glyphNamesSHA256": "166a2b1866ae27cfcb5955994b6a448e51141e97a9fe0cc16e5a1a95dbf7217b",
+      "entries": 218,
+      "matchesOriginal": true,
+      "originalEncodedSHA256": "96544ac3e76cd3c43a32fcbf259116b30b9abd5aaa01c015840991bd0b6c614c",
+      "noticeSHA256": "62a7e7fa7d498a07e52f32fca5bbe521b10d1d914a423a72dc974d9d3511fa8c",
+      "scope": "Source-code implementation of WHATWG Windows-1252 plus verified PDFKit names. No original CP1252 table used for replacement generation; original package remains a pinned host build input. Symbol and Zapf Dingbats are unchanged.",
+      "replacementEncodedSHA256": "e7cfff555102fddd591c0df3f3a739a62ed7456e173566fe15caec2e73781dce"
     }
   },
   "cmaps": [
@@ -1479,10 +1492,109 @@
     }
   ],
   "pending": [
-    "Historical PDFium build commit, complete link inputs and corresponding source",
-    "Five CMap arrays differ in direct comparison with current Adobe reference data; exact historic Adobe data origin and other embedded glyph data",
-    "Original CP1252 permission and combined WinAnsi data redistribution review",
-    "Legal review of derived Unicode data and full corresponding source",
+    "Exact historical PDFium build commit, complete link inputs and corresponding source",
+    "Historical Adobe CMap generation provenance (especially Japan1); source and reference copyright/permission notices preserved",
+    "Verify final built WinAnsi replacement and corresponding source access/installation information",
     "AGL/AGLFN is reference only; no direct runtime dependency proven"
-  ]
+  ],
+  "historicalCMapReview": {
+    "evidenceSHA256": "b9feb7ebd5dd65757350bab6751c4659245318176c17433d99683e79ddf56adc",
+    "referenceNotices": [
+      {
+        "array": "kCNS1CID2Unicode_5",
+        "version": "13.005",
+        "commit": "7a92a5afa72e86bf15850e217f7dcf77a0a29b83",
+        "path": "pdf2unicode/Adobe-CNS1-UCS2",
+        "sourceSHA256": "9819b1ed7ea6afe3fbe7ad2b852c724a5166c6f4dfa428b061f75ba5403792d3",
+        "noticeSHA256": "a9d38bdd6329582fb0e4ba478e1e2aef845aea69a718b7598784b094b67f8a4d",
+        "entries": 19088,
+        "matching": 17386,
+        "different": 1702,
+        "missing": 0
+      },
+      {
+        "array": "kUniCNS_UTF16_H_0",
+        "version": "1.013",
+        "commit": "6745f297fdbe04b7515570c09b13385b49744228",
+        "path": "cmapresources_cns1-6.zip:cmapresources_cns1-6/CMap/UniCNS-UTF16-H",
+        "sourceSHA256": "6d3aae1edc17d562d5eb4164c31fe5088ffee2fbbfd5d85168e1a07697e6691b",
+        "noticeSHA256": "a9d38bdd6329582fb0e4ba478e1e2aef845aea69a718b7598784b094b67f8a4d",
+        "entries": 14557,
+        "matching": 14557,
+        "different": 0,
+        "missing": 0
+      },
+      {
+        "array": "kGB1CID2Unicode_5",
+        "version": "8.004",
+        "commit": "48af967b60e1b7ff1df1e5807d0ed410f0a81123",
+        "path": "pdf2unicode/Adobe-GB1-UCS2",
+        "sourceSHA256": "01ba1aadce97dd9ce49e087aaf2f729e344ee5051f030be888cb5c4fd3827f6c",
+        "noticeSHA256": "28596cbf59a2013785271d0156db83bbee4f54d02b9bfe2d8f64bbc1a632e9a0",
+        "entries": 30284,
+        "matching": 30277,
+        "different": 7,
+        "missing": 0
+      },
+      {
+        "array": "kJapan1CID2Unicode_4",
+        "version": "9.001",
+        "commit": "97b0f5eecaaf4adad287f5c5b68f36af2bff84f4",
+        "path": "pdf2unicode/Adobe-Japan1-UCS2",
+        "sourceSHA256": "a9f24b1f449c39eea867a40fbca78f2172c3a7108715f1c1d12daa796413d6f3",
+        "noticeSHA256": "28596cbf59a2013785271d0156db83bbee4f54d02b9bfe2d8f64bbc1a632e9a0",
+        "entries": 15444,
+        "matching": 14341,
+        "different": 1103,
+        "missing": 0
+      },
+      {
+        "array": "kKorea1CID2Unicode_2",
+        "version": "5.003",
+        "commit": "4be757090c3ac07608eb278baba3cc71cf835c03",
+        "path": "pdf2unicode/Adobe-Korea1-UCS2",
+        "sourceSHA256": "77fbb59d33c8ce820ef93546b8b6b1d2a484c8b3807a5b13cf869bbe5bd33c3d",
+        "noticeSHA256": "a9d38bdd6329582fb0e4ba478e1e2aef845aea69a718b7598784b094b67f8a4d",
+        "entries": 18352,
+        "matching": 17539,
+        "different": 537,
+        "missing": 276
+      }
+    ],
+    "directReferenceArrays": 56,
+    "inferredNormalizationArrays": 3,
+    "japanExploratoryUnexplainedEntries": 144,
+    "japanExploratoryTotalEntries": 15444,
+    "limitations": "The 3 inferred normalization/alternative relationships and Japan union comparison are not proof of a historical generator. The PDFium/Foxit BSD attribution applies to the identified reference source; historical provenance is not fully established."
+  },
+  "buildRunReview": {
+    "archiveSHA256": "6fcf854b3f52dfaca6f71689ee656ba797c3f7f85d855bb42ba899245ef9c43c",
+    "runId": 34435296619,
+    "headSha": "f2bed3c8bd49569a6b5c2a0df3a1ae0def3d8871",
+    "headBranch": "8046d",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "Ubuntu",
+        "id": 102738986333,
+        "conclusion": "success"
+      },
+      {
+        "name": "Deploy",
+        "id": 102741466472,
+        "conclusion": "success"
+      }
+    ],
+    "logStatus": "HTTP 410; historical logs unavailable",
+    "publicHeaderExactMatches": 22,
+    "publicHeaderIncludePathOnlyMatches": [
+      "release/include/cpp/fpdf_deleters.h",
+      "release/include/cpp/fpdf_scopers.h"
+    ],
+    "staticArchiveMemberCount": 998,
+    "staticArchiveMembersSHA256": "ace2e8aa9592bd47348c2bdf6da982b8fc102918b5334e18d47632f2be13c8bf",
+    "candidateSourceCommit": "f91ca5a72358bb0b00b4da9481b21fe668157614",
+    "exactBuildCommitConfirmed": false,
+    "limitations": "Header equivalence and successful release build do not prove historical source SHA or full final link inputs. Static archive membership is not proof of final WASM linkage."
+  }
 }
