@@ -3,13 +3,39 @@ import assert from 'node:assert/strict';
 import {readFileSync,statSync} from 'node:fs';
 import {join,resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {rootDir,hash,json,files,checkLicense,canonical,checkLicenseDirectory} from './license.mjs';
+import {rootDir,hash,json,files,checkLicense,canonical,checkLicenseDirectory,runtime} from './license.mjs';
 import {checkFonts,fontSBOM,verifyFontSource,fontNoticePath,fontInventoryPath} from './fonts.mjs';
 import {checkDataPayload} from './font-data.mjs';
 export const requiredReview=['pdfium-exact-source-and-wasm-build-inputs','pdfium-complete-embedded-fonts-and-data-notices','pdfium-permissive-runtime-license-review','pdf-lib-and-all-runtime-preferred-source','embedded-metrics-and-all-other-notices','adobe-afm-modified-data-notices','adobe-cmap-historical-source-and-notices','unicode-and-winansi-encoding-redistribution','source-access-and-installation-information'];
+// These are navigation references, not an assertion of complete corresponding source.
+function sourceReferences(root){
+  const data=json(root,'LICENSES/font-data-inventory.json');
+  const lock=json(root,'package-lock.json');
+  return {
+    authoredArchive:'source.tar.gz',authoredArchiveHashIndex:'frontend-provenance.json',
+    noticeIndex:'license-index.html',pdfiumComponentNotices:'LICENSES/pdfium-third-party.md',
+    upstreamReferences:[
+      {component:'PDFium',commit:data.pdfiumCandidateSourceCommit,status:'candidate-source-not-historical-build-proof',url:`https://pdfium.googlesource.com/pdfium/+/${data.pdfiumCandidateSourceCommit}`},
+      {component:'pdfium-lib',commit:data.buildRunReview.headSha,status:'release-build-recipe',url:`https://github.com/paulocoutinhox/pdfium-lib/tree/${data.buildRunReview.headSha}`},
+      {component:'@hyzyla/pdfium',commit:'0e2510d37f36e7df5e1e5fc90408237520e5e188',status:'wrapper-source-reference',url:'https://github.com/hyzyla/pdfium/tree/0e2510d37f36e7df5e1e5fc90408237520e5e188'},
+      {component:'@pdf-lib/standard-fonts',commit:data.repositories['standard-fonts'].commit,status:'matched-data-source-reference',url:`https://github.com/Hopding/standard-fonts/tree/${data.repositories['standard-fonts'].commit}`},
+      {component:'PDFKit glyph names',commit:'83f5f7243172a017adcf6a7faa5547c55982c57b',status:'matched-glyph-name-reference',url:'https://github.com/foliojs/pdfkit/tree/83f5f7243172a017adcf6a7faa5547c55982c57b'},
+      {component:'Adobe CMap reference',commit:data.repositories['cmap-resources'].commit,status:'reference-not-exact-historical-input',url:`https://github.com/adobe-type-tools/cmap-resources/tree/${data.repositories['cmap-resources'].commit}`},
+      {component:'Adobe mapping reference',commit:data.repositories['mapping-resources-pdf'].commit,status:'reference-not-exact-historical-input',url:`https://github.com/adobe-type-tools/mapping-resources-pdf/tree/${data.repositories['mapping-resources-pdf'].commit}`},
+      {component:'WHATWG Windows-1252',status:'mapping-reference',url:'https://encoding.spec.whatwg.org/index-windows-1252.txt'},
+      {component:'Unicode Symbol',status:'mapping-reference',url:'https://www.unicode.org/Public/MAPPINGS/VENDORS/ADOBE/symbol.txt'},
+      {component:'Unicode Zapf Dingbats',status:'mapping-reference',url:'https://www.unicode.org/Public/MAPPINGS/VENDORS/ADOBE/zdingbat.txt'}
+    ],
+    npmBuildInputs:runtime.map(name=>{const {version,resolved,integrity}=lock.packages[`node_modules/${name}`];return {name,version,url:resolved,integrity};}),
+    scope:'Reference URLs and locked npm archives are not a verified complete corresponding-source offer. See the original notices and remaining review items.'
+  };
+}
 export function sourceEvidence(root=rootDir,manifest){
   const {version}=json(root,'package.json');
-  if(!manifest){const unresolved=json(root,'license-policy.json').legalUnresolved;return {version,status:unresolved.length?'pending':'hub-review',message:'Final publication requires Hub review of licenses and corresponding source.',unresolved};}
+  if(!manifest){
+    const unresolved=json(root,'license-policy.json').legalUnresolved;
+    return {version,status:unresolved.length?'pending':'hub-review',message:'Final publication requires Hub review of licenses and corresponding source.',unresolved,sourceReferences:sourceReferences(root)};
+  }
   const doc=JSON.parse(readFileSync(manifest,'utf8'));
   assert.equal(doc.version,version,'Wrong release evidence version');
   assert(typeof doc.reviewer==='string'&&doc.reviewer.trim(),'Reviewer required');

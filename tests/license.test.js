@@ -129,3 +129,29 @@ test('browser module gate rejects the original encoding and prebundled copies',(
   assert.throws(()=>checkBrowserModules(bundle('/a/node_modules/@pdf-lib/standard-fonts/dist/standard-fonts.min.js')),/Original standard-fonts/);
   assert.throws(()=>checkBrowserModules(bundle('/a/node_modules/pdf-lib/dist/pdf-lib.min.js')),/Prebundled pdf-lib/);
 });
+
+
+test('consolidated source references distinguish evidence from complete corresponding source',()=>{
+  const source=sourceEvidence(rootDir),refs=source.sourceReferences;
+  assert.equal(source.status,'pending');
+  assert.deepEqual(source.unresolved,policy.legalUnresolved);
+  assert.equal(refs.authoredArchive,'source.tar.gz');
+  assert.equal(refs.authoredArchiveHashIndex,'frontend-provenance.json');
+  assert.match(refs.scope,/not a verified complete corresponding-source offer/);
+  const candidate=refs.upstreamReferences.find(x=>x.component==='PDFium');
+  const inventory=json(rootDir,'LICENSES/font-data-inventory.json');
+  assert.equal(candidate.commit,inventory.pdfiumCandidateSourceCommit);
+  assert.equal(candidate.status,'candidate-source-not-historical-build-proof');
+  assert(candidate.url.endsWith(candidate.commit));
+  assert.equal(refs.upstreamReferences.find(x=>x.component==='pdfium-lib').commit,inventory.buildRunReview.headSha);
+  const lock=json(rootDir,'package-lock.json');
+  assert.deepEqual(refs.npmBuildInputs.map(x=>x.name).sort(),Object.keys(policy.runtimeTrees).map(x=>x.slice('node_modules/'.length)).sort());
+  for(const input of refs.npmBuildInputs){
+    const pinned=lock.packages['node_modules/'+input.name];
+    assert.equal(input.integrity,pinned.integrity);
+    assert.equal(input.url,pinned.resolved);
+  }
+  const legal=readFileSync(join(rootDir,'legal.html'),'utf8');
+  for(const path of ['LICENSES/pdfium-third-party.md','LICENSES/THIRD_PARTY_NOTICES.md','source-release.json','source.tar.gz'])assert(legal.includes(`href="${path}"`));
+  assert.match(legal,/do not establish complete corresponding source/);
+});

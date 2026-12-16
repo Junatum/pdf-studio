@@ -22,8 +22,8 @@ PDF 편집은 pdf-lib, 렌더링은 PDFium WASM으로 처리합니다. 별도 �
 
 | 항목 | 값 |
 | --- | --- |
-| 앱 버전 | `1.1.1` |
-| 패키지 버전 | `1.1.1-r1` |
+| 앱 버전 | `1.1.2` |
+| 패키지 버전 | `1.1.2-r1` |
 | 패키지명 | `smartsafehub-app-pdf-studio` |
 | 설치 경로 | `/www/pdf-studio/` |
 | 접속 경로 | `/pdf-studio/` |
@@ -49,9 +49,9 @@ npm run dev
 
 ```sh
 npx playwright install --with-deps chromium webkit
-npm run test:browser
-npm run release:check
 npm run build
+npm run release:check
+npm run test:browser
 npx vite preview --host 127.0.0.1
 ```
 
@@ -61,7 +61,7 @@ npx vite preview --host 127.0.0.1
 
 앱 자체 코드는 GPL-3.0-or-later이며 외부 구성 요소는 각자의 라이선스를 따릅니다. 실제 라이선스 전문과 저작권 고지는 [LICENSES/](LICENSES/)에 모아 관리합니다. 도움말의 라이선스 링크에서 고지와 SBOM, 소스 안내를 확인할 수 있습니다.
 
-1.0.15의 QA에서 별다른 문제가 발견되지 않았다는 사용자 확인이 있었습니다. 구체적인 테스트 로그와 기기별 결과는 별도로 기록해야 합니다. 기능 QA와 정식 배포 승인은 별개이며, 미완료 라이선스 및 대응 소스 검토가 남아 있습니다. SDK 및 Apps Builder는 동일한 빌드·무결성 검사를 수행합니다. 미해결 항목은 기존 Hub 라이선스 검토에 전달하며, 해결 전 공개 배포하지 않습니다.
+확인 가능한 외부 라이선스 원문과 글꼴·문자 매핑 고지를 정리했습니다. 라이선스 페이지에서 PDFium 통합 고지, 개별 고지, SBOM, 앱 소스 및 외부 소스 참조를 확인할 수 있습니다. 기능 QA와 정식 배포 승인은 별개입니다. 남은 Japan1 데이터 권리·출처, PDFium 전체 빌드 구성 및 대응 소스 제공에 관한 검토는 [PDFIUM-REVIEW.md](PDFIUM-REVIEW.md)에 정리했습니다. SDK와 Apps Builder는 동일한 빌드·무결성 검사를 수행하며, 미해결 항목은 기존 Hub 검토에 전달합니다. 해결 전 공개 배포하지 않습니다. 실제 QA 기록은 [QA.md](QA.md)를 참조하세요.
 
 ## 문서
 

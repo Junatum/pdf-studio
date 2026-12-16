@@ -2,7 +2,9 @@
 
 ## Scope and status
 
-Preliminary review of the supplied `hyzyla-pdfium-3.0.1.tgz`, not final redistribution approval. Archive SHA-256: `39bb49c299b7e89bebb9d1614ca2353f8d8772542d87ca6dd5ad8e3bb1ddfeca`. WASM SHA-256: `beeaf5bbff216d555fecec7cd486072838c4632a2272d31b52ef1fd05008fe7c`. The archive contains the MIT wrapper license, third-party notices, compiled JS and WASM; not the complete upstream build source. Its package manifest declares no runtime npm dependencies.
+Consolidated technical notice review for 1.1.2, not a legal opinion or final redistribution approval. All original notices available in the reviewed inputs are preserved; the remaining three publication questions are listed below.
+
+The initial input was the supplied `hyzyla-pdfium-3.0.1.tgz`, not final redistribution approval. Archive SHA-256: `39bb49c299b7e89bebb9d1614ca2353f8d8772542d87ca6dd5ad8e3bb1ddfeca`. WASM SHA-256: `beeaf5bbff216d555fecec7cd486072838c4632a2272d31b52ef1fd05008fe7c`. The archive contains the MIT wrapper license, third-party notices, compiled JS and WASM; not the complete upstream build source. Its package manifest declares no runtime npm dependencies.
 
 The original `THIRD_PARTY_NOTICES.md` identifies pdfium-lib 8046d, PDFium chromium/8046, Emscripten 6.0.0, with V8 and XFA disabled. The declared components are listed in `license-policy.json`; the full original notices are preserved in the built app. The upstream package uses FTL for FreeType instead of GPLv2; preserve its copyright acknowledgement. ICU includes notices for GPL build/configuration scripts with exceptions; these are not proof of GPL runtime linkage. LLVM's exception also mentions GPL. HarfBuzz's old MIT and ICU's mixed notices are not reduced to one SPDX expression. IJG, AGG, FTL and Unicode terms require retention of their specific notices. No GPL-only, LGPL or AGPL runtime component is declared in the supplied component table. This is not proof of absence in compiled bytes. A strings scan of the supplied WASM finds `LiberationSansNarrow`; upstream PDFium font-mapper code uses that name as a substitute-family string (https://pdfium.googlesource.com/pdfium.git/+/5b0f6c0bbc87bee829cba4b9a7557b143af87477/core/fxge/cfx_fontmapper.cpp). This neither proves an embedded Liberation font program nor proves its absence. The original separate PDF.js TTF files are no longer packaged.
 
@@ -16,17 +18,24 @@ The original `THIRD_PARTY_NOTICES.md` identifies pdfium-lib 8046d, PDFium chromi
 | Adobe AFM | 14/14 metrics matched; APAFML notices preserved |
 | PDFKit glyph names | 256/256 matched; MIT notice preserved; 218/218 WinAnsi entries regenerated |
 | Symbol / Zapf Dingbats | 2011 file-specific permissions reviewed; full attribution attached |
-| WinAnsi | WHATWG replacement; actual final bundle check required |
+| WinAnsi | WHATWG replacement; production build and Chromium/WebKit preview payload checks passed in the supplied 1.1.1 log; development checks failed before the optimizer fix and need a rerun |
 | Historical Adobe CMap origins | Pending |
 | Exact historical PDFium build commit and linked inventory | Pending |
 | Full corresponding source and installation information | Pending |
 
-The following conditions remain mandatory for public release:
+## Remaining decisions before public distribution
 
-- Establish the exact historical build inputs, DEPS, flags, glue, toolchain and linked object inventory. The official release match is complete but is not proof of exact source provenance.
-- Resolve remaining historical CMap provenance and confirm full runtime inventory; review any additional linked components. Preserve the identified source and reference notices, and verify the final WHATWG replacement bundle. Do not infer rights from MIT or omit unresolved data disclosures.
-- Provide complete GPL corresponding source and applicable installation information; verify durable public download and checksums. The release gate verifies evidence structure and content but does not certify legal compliance or independently check public URL availability.
-- Complete native security review, actual package/device acceptance and the publication gate in QA.md. Functional QA and source-data matches do not authorize public distribution.
+The three entries in `license-policy.json` (`legalUnresolved`) are deliberately retained:
+
+| Question | Evidence already available | What would resolve it |
+| --- | --- | --- |
+| Japan1 historical CMap provenance and applicable rights | All 60 candidate PDFium/Foxit arrays match the WASM; BSD source headers and current/historical Adobe permissions are supplied. 144 of 15,444 Japan1 entries remain unexplained in a cross-version comparison. | Review the applicable grant and third-party rights for the actual embedded data; obtain upstream clarification if needed, or use a verified replacement. Reconstructing each historical mapping is not itself a universal license condition. |
+| Complete PDFium runtime inventory and source/build inputs | Official 8046d WASM matches npm; supplied notices list 15 upstream components. Successful run metadata and candidate source are available; detailed log is gone. | Establish an adequate inventory and source basis for the actual artifact, using upstream evidence or a new reviewed pinned build. The candidate is not asserted to be the exact historical build. |
+| Complete corresponding source and applicable installation information | Authored source archive, lock, recipe and upstream reference URLs are supplied. | Provide the corresponding source required by GPLv3 sections 1 and 6 for the actual distributed work and applicable installation information. Verify download access and version/hash correspondence. A reference URL, branch name or npm tarball is not automatically the complete source. |
+
+The first two are unresolved technical/provenance and rights questions under this project's review policy, not findings that an identified license prohibits commercial use. A missing historical CI log does not by itself violate a permissive license. Assess the scope of the actual license obligations, including GPL compatibility and source requirements, with the responsible reviewer; do not infer approval from a data match or clear unresolved items just to publish. No repeat download or macOS `gclient sync` is needed for the existing notices. If the existing artifact cannot be adequately supported, a pinned reviewed replacement build is an alternative without removing rendering features.
+
+Complete native security review, final build/preview/development tests, device acceptance and the common Hub review in QA.md. The optional archive audit checks evidence structure and certain bytes; it does not certify legal compliance or independently check public URL availability.
 
 Upstream references: https://github.com/hyzyla/pdfium ; https://github.com/paulocoutinhox/pdfium-lib/releases/tag/8046d ; https://pdfium.googlesource.com/pdfium/+/refs/heads/chromium/8046 ; https://github.com/emscripten-core/emscripten/tree/6.0.0 .
 
@@ -75,3 +84,9 @@ The Symbol and Zapf Dingbats source headers expressly permit use in Unicode-supp
 Run 34435296619, tag 8046d, commit f2bed3c8bd49569a6b5c2a0df3a1ae0def3d8871, reports successful Ubuntu and Deploy jobs, including Upload release asset. The log endpoint returned HTTP 410. The released archive includes 998 static archive members; this is not the final linked-object list. Of 24 released public headers, 22 equal the candidate source byte-for-byte and 2 differ only by installed include paths. The official WASM hash remains unchanged. None of this establishes the exact historical PDFium commit. The current candidate remains f91ca5a72358bb0b00b4da9481b21fe668157614. A new pinned Linux checkout/build is a candidate reconstruction, not recovery of the expired historical log.
 
 No further macOS gclient sync is required to collect the available license notices. For candidate source/dependency reconstruction see DEVELOPMENT.md. Public distribution still requires resolution of remaining provenance/linked inventory and complete corresponding source and applicable installation information.
+
+## 1.1.2 — consolidated notice and source-access index
+
+The product owner's supplied 1.1.1 log reports 32/32 unit tests, production build and release integrity check passed, and 28/30 browser tests passed. Both failures were the development-mode regenerated-encoding check; both production preview checks passed. The attached develop snapshot contains the subsequent optimizer fix. No browser rerun after that fix was supplied. The owner also fetched candidate commit `f91ca5a72358bb0b00b4da9481b21fe668157614` successfully; this is not new evidence of the historical build revision.
+
+The original upstream license files remain unchanged. The current source index lists the authored source archive, pinned upstream reference commits and the explicit outstanding publication conditions. It is an access aid, not a complete corresponding-source offer or approval. No runtime dependency, renderer, font program, mapping value, or UI feature changed in this notice consolidation.

@@ -1911,7 +1911,7 @@
   },
   "licenseFiles": {
     "LICENSES/GPL-3.0-or-later.txt": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
-    "LICENSES/THIRD_PARTY_NOTICES.md": "1534ddad94d5f9e955ecc39403138cbe680daba98095b30272bb5e35099bd1e6",
+    "LICENSES/THIRD_PARTY_NOTICES.md": "200353ea66957873aab6a764f384ff3127a4eb1db6d489c8809a45b3f26d8594",
     "LICENSES/adobe-afm-MustRead.html": "b226bfc00e1b8b8a80c7b3cfbbc322d13b4b0401f94cdeafdd93b2210ad802eb",
     "LICENSES/adobe-afm-copyrights.txt": "06f8a34625751865974cd981ebc67294df6c993071ae1b9785369d6f5e497f55",
     "LICENSES/adobe-afm-license.txt": "8f1552e18212e60d7ed076d333c401e73a16854e11809e6a06c088ab2c82eae6",
@@ -1947,7 +1947,7 @@
     "LICENSES/THIRD_PARTY_NOTICES.md": {
       "spdx_id": "LicenseRef-Third-Party-Notices",
       "copyright_notice": "Copyright (c) 2026 SmartSafeHub Contributors",
-      "sha256": "1534ddad94d5f9e955ecc39403138cbe680daba98095b30272bb5e35099bd1e6"
+      "sha256": "200353ea66957873aab6a764f384ff3127a4eb1db6d489c8809a45b3f26d8594"
     },
     "LICENSES/adobe-afm-MustRead.html": {
       "spdx_id": "APAFML",

@@ -14,6 +14,32 @@ Authored code and icon: Copyright (c) 2026 SmartSafeHub Contributors; GPL-3.0-or
 | PDFium | chromium/8046, pdfium-lib 8046d | BSD-3-Clause, Apache-2.0 and bundled component terms |
 | PDFium embedded Foxit substitute fonts (16 identified programs) | pinned WASM | BSD-3-Clause; all 16 source arrays match supplied chromium/8046 source; full build provenance pending |
 
+## Data and embedded component notices
+
+| Component or data | Applicable or upstream-declared terms | Notice file (relative to LICENSES/) |
+| --- | --- | --- |
+| PDFium / pdfium-lib | BSD-3-Clause, Apache-2.0 / MIT | `pdfium-third-party.md` |
+| FreeType | FTL | `pdfium-third-party.md` |
+| HarfBuzz | Old MIT (upstream wording) | `pdfium-third-party.md` |
+| ICU | Unicode-3.0 and additional terms | `pdfium-third-party.md` |
+| Abseil | Apache-2.0 | `pdfium-third-party.md` |
+| libjpeg-turbo | IJG, BSD-3-Clause, Zlib | `pdfium-third-party.md` |
+| zlib | Zlib | `pdfium-third-party.md` |
+| Little CMS | MIT | `pdfium-third-party.md` |
+| OpenJPEG | BSD-2-Clause | `pdfium-third-party.md` |
+| Anti-Grain Geometry 2.3 | AGG | `pdfium-third-party.md` |
+| fast_float | MIT | `pdfium-third-party.md` |
+| Emscripten | MIT or NCSA | `pdfium-third-party.md` |
+| musl libc | MIT | `pdfium-third-party.md` |
+| LLVM libc++/libc++abi/compiler-rt | Apache-2.0 WITH LLVM-exception | `pdfium-third-party.md` |
+| Foxit substitute fonts | BSD-3-Clause | `pdfium-embedded-fonts.txt` |
+| Adobe Core 14 AFM metrics | APAFML | `adobe-afm-MustRead.html`, `adobe-afm-copyrights.txt` |
+| Adobe CMap / PDFium/Foxit | BSD-style source/reference terms; historical provenance pending | `adobe-cmap-resource-notices.txt` |
+| Unicode Symbol / Zapf Dingbats | 2011 file-specific permissions | `encoding-symbol-notice.txt`, `encoding-zapfdingbats-notice.txt` |
+| Regenerated WinAnsi | BSD-3-Clause (WHATWG), MIT (PDFKit glyph names) | `encoding-whatwg-notice.txt`, `pdfkit-winansi-license.txt` |
+
+The PDFium component rows reproduce the upstream-declared inventory, not an independently established complete linked-object list. The original full terms and exceptions in the cited documents control. All legal documents are included in the local license index.
+
 **Embedded fonts:** Copyright 2014 The PDFium Authors; original code copyright 2014 Foxit Software Inc. The complete additional BSD notice and per-font inventory are distributed as `LICENSES/pdfium-embedded-fonts.txt` and `LICENSES/pdfium-font-inventory.json`. This is separate from FreeType's renderer license and the underlying CMap/metrics/encoding data review. See the inventory and PDFIUM-REVIEW.md for evidence and limitations.
 
 **Adobe AFM metrics:** the 14 metrics datasets derived by @pdf-lib/standard-fonts are subject to APAFML, not solely MIT. `LICENSES/adobe-afm-MustRead.html` is the unmodified original permission file. Original copyright notices and transformation details are in `LICENSES/adobe-afm-copyrights.txt`. The built JavaScript carries these notices prominently.
@@ -26,4 +52,4 @@ Portions of this software are copyright © 2026 The FreeType Project (www.freety
 
 The full original `@hyzyla/pdfium` LICENSE.md and THIRD_PARTY_NOTICES.md are committed verbatim in `LICENSES/pdfium-wrapper.txt` and `LICENSES/pdfium-third-party.md`. They include the component table, full notices and exceptions, including ICU, FreeType, HarfBuzz, OpenJPEG, libjpeg-turbo, AGG and Emscripten/LLVM. See PDFIUM-REVIEW.md for review status. Preserve original notices and add any missing ones found in upstream review. Do not interpret the npm MIT field as the license of the entire WASM.
 
-Vite, Playwright and Lightning CSS (MPL-2.0) are host tools, not browser runtime packages. uHTTPd (ISC) is a separate OpenWrt dependency. The authored source archive is not the full corresponding source; see source-release.json and DEVELOPMENT.md. QA builds pending review are not for public distribution.
+Vite, Playwright and Lightning CSS (MPL-2.0) are host tools, not browser runtime packages. uHTTPd (ISC) is a separate OpenWrt dependency. The authored source archive is not the full corresponding source; see source-release.json for known upstream references and remaining source-access status, and DEVELOPMENT.md in the app archive. The three outstanding publication questions are Japan1 historical provenance/rights, actual PDFium build and linked inventory, and complete corresponding source with applicable installation information. These are not findings of an express commercial-use prohibition. QA builds pending review are not for public distribution.
