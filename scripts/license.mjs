@@ -5,6 +5,7 @@ import {lstatSync, readFileSync, readdirSync} from 'node:fs';
 import {join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {checkFonts} from './fonts.mjs';
+import {checkJapan1Source,replacementWasm,japan1WasmPath} from './japan1.mjs';
 import {checkDataNotices,replacementEncoding,replacementPath} from './font-data.mjs';
 
 export const rootDir=fileURLToPath(new URL('..',import.meta.url));
@@ -68,6 +69,7 @@ export function checkLicense(root=rootDir,{installed=true}={}){
   for(const f of policy.sourceFiles.filter(f=>(/\.(?:js|mjs|css|html|yml)$/.test(f)||f==='Makefile')&&f!=='LICENSES/adobe-afm-MustRead.html'))assert(readFileSync(join(root,f),'utf8').includes('SPDX-License-Identifier: GPL-3.0-or-later'),`Missing SPDX header: ${f}`);
   const make=readFileSync(join(root,'Makefile'),'utf8');assert.match(make,new RegExp(`^PKG_VERSION:=${pkg.version.replaceAll('.','\\.')}\\s*$`,'m'));assert.match(make,/^PKG_RELEASE:=1$/m);assert.match(make,/^PKG_LICENSE:=GPL-3\.0-or-later$/m);assert.match(make,/^PKGARCH:=all$/m);assert.match(make,/^  DEPENDS:=\+uhttpd$/m);
   checkDataNotices(root,policy);
+  checkJapan1Source(root,policy);
   checkFonts(root,policy,installed?readFileSync(join(root,'node_modules/@hyzyla/pdfium/dist/pdfium.wasm')):undefined);
   const licensePaths=checkLicenseDirectory(root,policy);
   const declared=make.match(/^PKG_LICENSE_FILES:=(.*)$/m)?.[1].trim().split(/\s+/);
@@ -94,6 +96,7 @@ export function checkLicense(root=rootDir,{installed=true}={}){
     for(const [f,sha] of Object.entries(policy.runtimeFiles))assert.equal(hash(readFileSync(join(root,f))),sha,`Runtime input changed: ${f}`);
     for(const [from,to] of Object.entries(policy.notices))assert.deepEqual(readFileSync(join(root,'LICENSES',to)),readFileSync(join(root,from)),`Installed upstream notice differs: ${from}`);
     replacementEncoding(root);
+    replacementWasm(root,policy);
     const zlib=readFileSync(join(root,'node_modules/pako/lib/zlib/deflate.js'),'utf8').split('\n').slice(2,21).join('\n')+'\n';
     assert.deepEqual(readFileSync(join(root,'LICENSES/pako-zlib.txt')),Buffer.from(zlib),'Installed pako Zlib notice differs');
 
@@ -104,7 +107,8 @@ export function checkLicense(root=rootDir,{installed=true}={}){
 export function checkBrowserModules(bundle){
   for(const item of Object.values(bundle))if(item.type==='chunk')for(const id of Object.keys(item.modules)){
     const path=id.replaceAll('\\','/');
-    if(path.endsWith('/'+replacementPath))continue;
+    if(path.endsWith('/'+replacementPath)||path.split('?')[0].endsWith('/'+japan1WasmPath))continue;
+    assert(!/\/node_modules\/@hyzyla\/pdfium\/dist\/(?:pdfium\.wasm(?:\?|$|\.base64-)|index\.esm\.base64\.js)/.test(path),'Original PDFium WASM is not allowed');
     if(!path.includes('/node_modules/'))continue;
     assert(!/\/node_modules\/@pdf-lib\/standard-fonts\/(?:dist\/|(?:es|lib)\/all-encodings\.compressed\.json(?:\?|$))/.test(path),'Original standard-fonts payload is not allowed');
     assert(!/\/node_modules\/pdf-lib\/dist\//.test(path),'Prebundled pdf-lib is not allowed');

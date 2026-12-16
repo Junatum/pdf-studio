@@ -2,8 +2,10 @@
 import {defineConfig} from 'vite';
 import {rootDir,checkLicense,checkBrowserModules} from './scripts/license.mjs';
 import {dataBanner,prepareReplacementEncoding,checkEncodingChunks,reviewedEncodingOptimizer} from './scripts/font-data.mjs';
+import {prepareJapan1Wasm} from './scripts/japan1.mjs';
 // Never copy the obsolete PDF.js public assets from an old checkout.
-checkLicense();
+const {policy}=checkLicense();
+prepareJapan1Wasm(rootDir,policy);
 const replacement=prepareReplacementEncoding(rootDir);
 const output={postBanner:dataBanner(rootDir)};
 export default defineConfig({

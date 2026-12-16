@@ -59,7 +59,7 @@ test('historical CMap attribution and Unicode permission are distributed without
   assert.match(notice,/Redistributions in binary form/);
   for(const name of ['symbol','zapfdingbats'])assert(dataBanner(rootDir).includes(readFileSync(join(rootDir,`LICENSES/encoding-${name}-notice.txt`),'utf8')));
   assert.equal(dataSBOM(rootDir).find(p=>p.SPDXID==='SPDXRef-Unicode-Adobe-Mappings').licenseConcluded,'LicenseRef-Unicode-Adobe-Mapping-2011');
-  assert(policy.legalUnresolved.some(x=>x.includes('Japan1')));
+  assert(!policy.legalUnresolved.some(x=>x.includes('Japan1')));
   assert(policy.legalUnresolved.some(x=>x.includes('corresponding source')));
   assert(!policy.legalUnresolved.some(x=>x.includes('derived Unicode Symbol/Zapf')));
 });

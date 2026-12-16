@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import {test,expect} from '@playwright/test';import {PDFDocument,degrees} from 'pdf-lib';import {unzipSync} from 'fflate';import {readFile} from 'node:fs/promises';
+import {inspectWasmResponse} from './wasm-response.js';
 const licensePaths=Object.keys(JSON.parse(await readFile(new URL('../license-policy.json',import.meta.url),'utf8')).licenseFiles);
 const publicVersion='v'+JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8')).version.split('-')[0];
 test('local PDF workflow and no external requests',async({page})=>{const outside=[];page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:4173')&&!/^(blob:|data:)/.test(r.url()))outside.push(r.url())});await page.goto('/');const a=await PDFDocument.create();a.addPage([100,200]);a.addPage([200,300]);const b=await PDFDocument.create();b.addPage([300,400]);await page.locator('#files').setInputFiles([{name:'a.pdf',mimeType:'application/pdf',buffer:Buffer.from(await a.save())},{name:'b.pdf',mimeType:'application/pdf',buffer:Buffer.from(await b.save())}]);await expect(page.locator('.page')).toHaveCount(3);await page.locator('.page').nth(2).getByRole('button',{name:'Move earlier'}).click();await page.locator('.page').nth(1).getByRole('button',{name:'Rotate 90°'}).click();await expect(page.getByRole('status')).toHaveText('Done');await page.locator('.page').nth(2).getByRole('button',{name:'Delete'}).click();await expect(page.locator('.page')).toHaveCount(2);await page.getByRole('button',{name:'Preview 1'}).click();await expect(page.locator('dialog canvas')).toBeVisible();await page.getByRole('button',{name:'Close'}).click();async function download(name){const [d]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name,exact:true}).click()]);return new Uint8Array(await readFile(await d.path()));}const merged=await PDFDocument.load(await download('Save PDF'));expect(merged.getPageCount()).toBe(2);expect(merged.getPage(1).getWidth()).toBe(300);expect(merged.getPage(1).getRotation().angle).toBe(90);await page.getByRole('textbox',{name:'Page ranges'}).fill('1,2');const parts=unzipSync(await download('Split PDF'));expect(Object.keys(parts)).toEqual(['part-1.pdf','part-2.pdf']);expect((await PDFDocument.load(parts['part-2.pdf'])).getPageCount()).toBe(1);const images=unzipSync(await download('Save images'));expect(Object.keys(images)).toEqual(['page-001.png','page-002.png']);expect([...images['page-001.png'].slice(0,4)]).toEqual([137,80,78,71]);await page.getByRole('combobox',{name:'Language'}).selectOption('ja');await expect(page.getByRole('button',{name:'PDF保存'})).toBeVisible();expect(outside).toEqual([]);});
@@ -295,5 +296,27 @@ for(const [mode,url] of [['dev','http://127.0.0.1:5173/'],['preview','http://127
     await expect(page.locator('.tool-card')).toHaveCount(4);
     await expect.poll(async()=>{await Promise.all(responses);return hashes.has(inv.replacementEncodedSHA256);}).toBe(true);
     expect(hashes.has(inv.originalEncodedSHA256)).toBe(false);
+  });
+}
+
+for(const [mode,url] of [['dev','http://127.0.0.1:5173/'],['preview','http://127.0.0.1:4173/']]){
+  test(`${mode}: only the official Japan1 replacement WASM reaches the browser`,async({page})=>{
+    const {japan1Replacement:review}=JSON.parse(await readFile(new URL('../license-policy.json',import.meta.url),'utf8'));
+    const responses=[];
+    page.on('response',response=>{
+      if(new URL(response.url()).pathname.endsWith('.wasm')){
+        // Collect errors as values until the assertion, avoiding an unhandled
+        // rejection while Playwright is still loading the document.
+        responses.push(response.body().then(bytes=>({hash:inspectWasmResponse(response.url(),response.headers()['content-type']||'',bytes,review.wasmSHA256)})).catch(error=>({error:String(error)})));
+      }
+    });
+    await page.goto(url);const pdf=await PDFDocument.create();pdf.addPage();
+    await page.locator('#files').setInputFiles({name:'japan1-check.pdf',mimeType:'application/pdf',buffer:Buffer.from(await pdf.save())});
+    await expect.poll(()=>page.locator('.thumb img').evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
+    const results=await Promise.all(responses);
+    expect(results.filter(result=>result.error)).toEqual([]);
+    const seen=results.map(result=>result.hash).filter(hash=>hash!==null);
+    expect(seen).toContain(review.wasmSHA256);
+    expect(seen.every(hash=>hash===review.wasmSHA256)).toBe(true);
   });
 }

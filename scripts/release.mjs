@@ -13,6 +13,7 @@ function sourceReferences(root){
   const lock=json(root,'package-lock.json');
   return {
     authoredArchive:'source.tar.gz',authoredArchiveHashIndex:'frontend-provenance.json',
+    japan1Replacement:data.japan1Replacement,
     noticeIndex:'license-index.html',pdfiumComponentNotices:'LICENSES/pdfium-third-party.md',
     upstreamReferences:[
       {component:'PDFium',commit:data.pdfiumCandidateSourceCommit,status:'candidate-source-not-historical-build-proof',url:`https://pdfium.googlesource.com/pdfium/+/${data.pdfiumCandidateSourceCommit}`},
@@ -21,6 +22,7 @@ function sourceReferences(root){
       {component:'@pdf-lib/standard-fonts',commit:data.repositories['standard-fonts'].commit,status:'matched-data-source-reference',url:`https://github.com/Hopding/standard-fonts/tree/${data.repositories['standard-fonts'].commit}`},
       {component:'PDFKit glyph names',commit:'83f5f7243172a017adcf6a7faa5547c55982c57b',status:'matched-glyph-name-reference',url:'https://github.com/foliojs/pdfkit/tree/83f5f7243172a017adcf6a7faa5547c55982c57b'},
       {component:'Adobe CMap reference',commit:data.repositories['cmap-resources'].commit,status:'reference-not-exact-historical-input',url:`https://github.com/adobe-type-tools/cmap-resources/tree/${data.repositories['cmap-resources'].commit}`},
+      {component:'Adobe Japan1 replacement source',commit:data.japan1Replacement.sourceCommit,status:'exact-replacement-data-source',url:`https://github.com/adobe-type-tools/mapping-resources-pdf/blob/${data.japan1Replacement.sourceCommit}/pdf2unicode/Adobe-Japan1-UCS2`},
       {component:'Adobe mapping reference',commit:data.repositories['mapping-resources-pdf'].commit,status:'reference-not-exact-historical-input',url:`https://github.com/adobe-type-tools/mapping-resources-pdf/tree/${data.repositories['mapping-resources-pdf'].commit}`},
       {component:'WHATWG Windows-1252',status:'mapping-reference',url:'https://encoding.spec.whatwg.org/index-windows-1252.txt'},
       {component:'Unicode Symbol',status:'mapping-reference',url:'https://www.unicode.org/Public/MAPPINGS/VENDORS/ADOBE/symbol.txt'},
@@ -57,8 +59,11 @@ export function checkPayload(root=rootDir,dist=join(root,'dist')){
   assert.deepEqual(sbom.files.map(f=>f.fileName.slice(2)).sort(),actual,'Payload mismatch');
   for(const f of sbom.files){const path=f.fileName.slice(2);assert(actual.includes(path));const bytes=readFileSync(join(dist,path));for(const alg of ['SHA1','SHA256'])assert.equal(f.checksums.find(c=>c.algorithm===alg)?.checksumValue,hash(bytes,alg.toLowerCase()),`Payload hash mismatch: ${path}`);}
   for(const f of ['index.html','legal.html','legal.css','license-index.html','source.tar.gz','source-release.json','frontend-lock.json','frontend-provenance.json','THIRD_PARTY_NOTICES.txt',...Object.keys(policy.licenseFiles)])assert(actual.includes(f),`Missing ${f}`);
-  const wasm=actual.filter(f=>f.endsWith('.wasm'));assert.equal(wasm.length,1,'Expected exactly one PDFium WASM');assert.equal(hash(readFileSync(join(dist,wasm[0]))),policy.runtimeTrees['node_modules/@hyzyla/pdfium']['node_modules/@hyzyla/pdfium/dist/pdfium.wasm'],'Changed PDFium WASM');
-  const inv=checkFonts(root,policy,readFileSync(join(dist,wasm[0])));
+  const wasm=actual.filter(f=>f.endsWith('.wasm'));assert.equal(wasm.length,1,'Expected exactly one PDFium WASM');assert.equal(hash(readFileSync(join(dist,wasm[0]))),policy.japan1Replacement.wasmSHA256,'Changed PDFium WASM');
+  const inv=checkFonts(root,policy,readFileSync(join(dist,wasm[0])),{replacement:true});
+  const provenance=json(dist,'frontend-provenance.json');
+  assert.equal(provenance.pdfiumWasmSHA256,policy.japan1Replacement.wasmSHA256);
+  assert.deepEqual(provenance.pdfiumJapan1Replacement,policy.japan1Replacement);
   for(const f of [fontNoticePath,fontInventoryPath]){assert(actual.includes(f),`Missing embedded font disclosure: ${f}`);assert.deepEqual(readFileSync(join(dist,f)),readFileSync(join(root,f)),`Changed embedded font disclosure: ${f}`);assert(readFileSync(join(dist,'legal.html'),'utf8').includes(`href="${f}"`),`Missing font license link: ${f}`);assert(readFileSync(join(dist,'license-index.html'),'utf8').includes(`href="${f}"`),`Missing font license index link: ${f}`);}
   assert.equal(hash(readFileSync(join(dist,'THIRD_PARTY_NOTICES.txt'))),hash(readFileSync(join(root,'THIRD_PARTY_NOTICES.md'))),'Changed third-party notices');
   // Compare every distributed license file to the checked-in, pinned source.

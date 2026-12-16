@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import {PDFiumWorkerClient} from '@hyzyla/pdfium/worker';
-import wasmUrl from '@hyzyla/pdfium/pdfium.wasm?url';
+import wasmUrl from '../node_modules/.cache/pdf-studio/pdfium-japan1.wasm?url';
 import {angle,dimensions,LIMITS} from './model.js';
 let clientPromise;
 let openDocuments=0;

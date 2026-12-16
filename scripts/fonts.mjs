@@ -9,7 +9,7 @@ const ids=['FoxitFixed','FoxitFixedBold','FoxitFixedBoldItalic','FoxitFixedItali
 export const fontNoticePath='LICENSES/pdfium-embedded-fonts.txt';
 export const fontInventoryPath='LICENSES/pdfium-font-inventory.json';
 const wasmPath='node_modules/@hyzyla/pdfium/dist/pdfium.wasm';
-export function checkFonts(root,policy,wasm){
+export function checkFonts(root,policy,wasm,{replacement=false}={}){
   const f=policy.embeddedFonts;
   assert.equal(f.inventory,fontInventoryPath);assert.equal(f.notice,fontNoticePath);
   const inventoryBytes=readFileSync(join(root,f.inventory)),notice=readFileSync(join(root,f.notice));
@@ -28,7 +28,7 @@ export function checkFonts(root,policy,wasm){
     assert(/^[a-f0-9]{64}$/.test(font.sha256));
     if(wasm){assert(end<=wasm.length);assert.equal(hash(wasm.subarray(font.offset,end)),font.sha256,`Embedded font bytes changed: ${font.id}`);}
   }
-  if(wasm)assert.equal(hash(wasm),inv.wasmSHA256,'Embedded font WASM changed');
+  if(wasm)assert.equal(hash(wasm),replacement?policy.japan1Replacement.wasmSHA256:inv.wasmSHA256,'Embedded font WASM changed');
   return inv;
 }
 export function fontSBOM(policy,inv){return {name:'PDFium embedded Foxit substitute fonts',SPDXID:'SPDXRef-PDFium-Embedded-Fonts',versionInfo:`${inv.pdfiumBranch} / ${inv.pdfiumLibRelease}`,downloadLocation:'NOASSERTION',filesAnalyzed:false,licenseConcluded:'BSD-3-Clause',licenseDeclared:'BSD-3-Clause',copyrightText:'Copyright 2014 The PDFium Authors\nOriginal code copyright 2014 Foxit Software Inc. http://www.foxitsoftware.com',comment:`16 identified font programs match the BSD-attributed source arrays at ${inv.matchedSourceCommit}; historical build provenance and other linked data require separate review. Inventory SHA-256: ${policy.embeddedFonts.inventorySHA256}; see ${fontNoticePath} and ${fontInventoryPath}.`};}

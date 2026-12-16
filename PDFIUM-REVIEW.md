@@ -2,7 +2,7 @@
 
 ## Scope and status
 
-Consolidated technical notice review for 1.1.2, not a legal opinion or final redistribution approval. All original notices available in the reviewed inputs are preserved; the remaining three publication questions are listed below.
+Technical notice review for 1.2.0, not a legal opinion or final redistribution approval. The original Japan1 table is replaced in the delivered WASM; two publication questions remain. Historical input comparisons are preserved below.
 
 The initial input was the supplied `hyzyla-pdfium-3.0.1.tgz`, not final redistribution approval. Archive SHA-256: `39bb49c299b7e89bebb9d1614ca2353f8d8772542d87ca6dd5ad8e3bb1ddfeca`. WASM SHA-256: `beeaf5bbff216d555fecec7cd486072838c4632a2272d31b52ef1fd05008fe7c`. The archive contains the MIT wrapper license, third-party notices, compiled JS and WASM; not the complete upstream build source. Its package manifest declares no runtime npm dependencies.
 
@@ -14,26 +14,25 @@ The original `THIRD_PARTY_NOTICES.md` identifies pdfium-lib 8046d, PDFium chromi
 | --- | --- |
 | Official 8046d release / wrapper / npm WASM | Byte-for-byte match; archive integrity verified |
 | Foxit embedded fonts | 16/16 source arrays matched; BSD-3-Clause concluded for these programs only |
-| PDFium CMap | 60/60 candidate source arrays matched; 55/60 direct current Adobe reference matches; 56/60 including the historical UniCNS reference; 3 more inferred relationships |
+| PDFium CMap | Original input: 60/60 candidate arrays matched. Replacement output: 59 original arrays unchanged; one Japan1 array generated from official Adobe data. 56 original reference matches and 3 inferred relationships are historical evidence. |
 | Adobe AFM | 14/14 metrics matched; APAFML notices preserved |
 | PDFKit glyph names | 256/256 matched; MIT notice preserved; 218/218 WinAnsi entries regenerated |
 | Symbol / Zapf Dingbats | 2011 file-specific permissions reviewed; full attribution attached |
 | WinAnsi | WHATWG replacement; production build and Chromium/WebKit preview payload checks passed in the supplied 1.1.1 log; development checks failed before the optimizer fix and need a rerun |
-| Historical Adobe CMap origins | Pending |
+| Japan1 CID-to-Unicode | Replaced from official Adobe 10.002; verify CJK compatibility |
 | Exact historical PDFium build commit and linked inventory | Pending |
 | Full corresponding source and installation information | Pending |
 
 ## Remaining decisions before public distribution
 
-The three entries in `license-policy.json` (`legalUnresolved`) are deliberately retained:
+The two entries in `license-policy.json` (`legalUnresolved`) are deliberately retained:
 
 | Question | Evidence already available | What would resolve it |
 | --- | --- | --- |
-| Japan1 historical CMap provenance and applicable rights | All 60 candidate PDFium/Foxit arrays match the WASM; BSD source headers and current/historical Adobe permissions are supplied. 144 of 15,444 Japan1 entries remain unexplained in a cross-version comparison. | Review the applicable grant and third-party rights for the actual embedded data; obtain upstream clarification if needed, or use a verified replacement. Reconstructing each historical mapping is not itself a universal license condition. |
 | Complete PDFium runtime inventory and source/build inputs | Official 8046d WASM matches npm; supplied notices list 15 upstream components. Successful run metadata and candidate source are available; detailed log is gone. | Establish an adequate inventory and source basis for the actual artifact, using upstream evidence or a new reviewed pinned build. The candidate is not asserted to be the exact historical build. |
 | Complete corresponding source and applicable installation information | Authored source archive, lock, recipe and upstream reference URLs are supplied. | Provide the corresponding source required by GPLv3 sections 1 and 6 for the actual distributed work and applicable installation information. Verify download access and version/hash correspondence. A reference URL, branch name or npm tarball is not automatically the complete source. |
 
-The first two are unresolved technical/provenance and rights questions under this project's review policy, not findings that an identified license prohibits commercial use. A missing historical CI log does not by itself violate a permissive license. Assess the scope of the actual license obligations, including GPL compatibility and source requirements, with the responsible reviewer; do not infer approval from a data match or clear unresolved items just to publish. No repeat download or macOS `gclient sync` is needed for the existing notices. If the existing artifact cannot be adequately supported, a pinned reviewed replacement build is an alternative without removing rendering features.
+The build-inventory item is an unresolved technical/provenance question under this project's review policy, not a finding that an identified license prohibits commercial use. A missing historical CI log does not by itself violate a permissive license. Assess the scope of the actual license obligations, including GPL compatibility and source requirements, with the responsible reviewer; do not infer approval from a data match or clear unresolved items just to publish. No repeat download or macOS `gclient sync` is needed for the existing notices. If the existing artifact cannot be adequately supported, a pinned reviewed replacement build is an alternative without removing rendering features.
 
 Complete native security review, final build/preview/development tests, device acceptance and the common Hub review in QA.md. The optional archive audit checks evidence structure and certain bytes; it does not certify legal compliance or independently check public URL availability.
 
@@ -90,3 +89,9 @@ No further macOS gclient sync is required to collect the available license notic
 The product owner's supplied 1.1.1 log reports 32/32 unit tests, production build and release integrity check passed, and 28/30 browser tests passed. Both failures were the development-mode regenerated-encoding check; both production preview checks passed. The attached develop snapshot contains the subsequent optimizer fix. No browser rerun after that fix was supplied. The owner also fetched candidate commit `f91ca5a72358bb0b00b4da9481b21fe668157614` successfully; this is not new evidence of the historical build revision.
 
 The original upstream license files remain unchanged. The current source index lists the authored source archive, pinned upstream reference commits and the explicit outstanding publication conditions. It is an access aid, not a complete corresponding-source offer or approval. No runtime dependency, renderer, font program, mapping value, or UI feature changed in this notice consolidation.
+
+## 1.2.0 — official Japan1 replacement
+
+The exact Adobe source is `scripts/adobe-japan1.cmap` (10.002, commit `2dd5e53fb74a01718b9dfd448a0d1cce6fff2aa5`, SHA-256 `6a9693361647a37996312cc57071bb79f8c06411207be7c730a83fda1254cd82`). Its full original permission is in `LICENSES/adobe-japan1-notice.txt`. The replacement is generated without reading the old mapping values. The old table is used only for exact input identification. All 15,444 CIDs are present; 13,278 single BMP entries and 1,119 BMP variation bases are retained; 1,047 unrepresentable entries use zero. 410 values differ from the old array, including 207 previously nonzero values now zero and 36 previously zero values now nonzero. Some Japanese PDF fallback rendering or extraction can change; no feature is removed.
+
+The generator modifies only active WASM data initialization for the known 30,888-byte table at memory offset 1,003,040. It preserves every non-data section, all other initialized memory and segment count/addresses, validates the module and pins the new WASM hash `04d921c930a14dd634f732c535e1dd1651f91ff5ee9f64c693082642f50a06be`. All upstream npm runtime input hashes remain unchanged. This is a deterministic post-link data replacement, not a native PDFium rebuild and not proof of the historical build inputs. The original table is not distributed in the application's WASM. Original notices remain for the other 59 arrays. Full corresponding source and the complete linked inventory remain unresolved.

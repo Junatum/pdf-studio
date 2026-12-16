@@ -8,7 +8,7 @@ export const bannerPath='LICENSES/font-data-banner.txt';
 export const inventoryPath='LICENSES/font-data-inventory.json';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const text=(root,path)=>readFileSync(join(root,path),'utf8');
-const noticePaths=['adobe-afm-license.txt','adobe-afm-MustRead.html','adobe-afm-copyrights.txt','adobe-cmap-license.txt','adobe-mapping-license.txt','adobe-cmap-resource-notices.txt','encoding-symbol-notice.txt','encoding-zapfdingbats-notice.txt','encoding-whatwg-notice.txt','pdfkit-winansi-license.txt','font-data-banner.txt','font-data-inventory.json'].map(f=>'LICENSES/'+f);
+const noticePaths=['adobe-afm-license.txt','adobe-afm-MustRead.html','adobe-afm-copyrights.txt','adobe-cmap-license.txt','adobe-mapping-license.txt','adobe-japan1-notice.txt','adobe-cmap-resource-notices.txt','encoding-symbol-notice.txt','encoding-zapfdingbats-notice.txt','encoding-whatwg-notice.txt','pdfkit-winansi-license.txt','font-data-banner.txt','font-data-inventory.json'].map(f=>'LICENSES/'+f);
 // WHATWG Windows-1252 index (2024-09-18), incorporated into source code.
 // Copyright © WHATWG (Apple, Google, Mozilla, Microsoft). BSD-3-Clause.
 // PDFKit glyph names: Copyright (c) 2014 Devon Govett. MIT.
@@ -118,6 +118,7 @@ export function checkDataNotices(root,policy){
   for(const [f,expected] of Object.entries(policy.fontDataNotices))assert.equal(sha(readFileSync(join(root,f))),expected,`Changed font data notice: ${f}`);
   const inv=JSON.parse(text(root,inventoryPath));
   assert.equal(inv.wasmSHA256,policy.runtimeTrees['node_modules/@hyzyla/pdfium']['node_modules/@hyzyla/pdfium/dist/pdfium.wasm']);
+  assert.deepEqual(inv.japan1Replacement,policy.japan1Replacement);
   assert.equal(inv.cmaps.length,60);assert.equal(new Set(inv.cmaps.map(x=>x.array)).size,60);
   assert(inv.cmaps.every(x=>x.memoryOffset>=0&&x.archiveOffset>=0));
   assert.equal(inv.standardFonts.metrics.length,14);assert.deepEqual(inv.standardFonts.encodings.map(e=>e.name).sort(),['symbol','win1252','zapfdingbats']);
@@ -147,7 +148,8 @@ export function dataSBOM(root){
   const common={downloadLocation:'NOASSERTION',filesAnalyzed:false,licenseConcluded:'NOASSERTION'};
   return [
     {...common,name:'Adobe Core 14 AFM-derived metrics',SPDXID:'SPDXRef-Adobe-AFM',versionInfo:'@pdf-lib/standard-fonts 1.0.0',licenseDeclared:'APAFML',licenseConcluded:'APAFML',copyrightText:inv.standardFonts.metrics.flatMap(m=>m.copyright).join('\n'),comment:'14 metric datasets matched to supplied AFM sources. Original MustRead and notices are shipped; transformed data is attributed in JS. Final distribution review is separate.'},
-    {...common,name:'PDFium embedded Adobe CMap and CID-to-Unicode data',SPDXID:'SPDXRef-Adobe-CMap',versionInfo:'chromium/8046 candidate source',licenseDeclared:'BSD-3-Clause',copyrightText:'Copyright 2014 The PDFium Authors; original code copyright 2014 Foxit Software Inc.\n'+[...new Set(inv.cmaps.flatMap(x=>x.adobeCopyright))].join('\n'),comment:'60 arrays match supplied PDFium source and WASM; 56 direct reference matches including the historical UniCNS; 3 further arrays have inferred normalization/alternative relationships. Historical Japan1 generation and exact provenance remain pending.'},
+    {...common,name:'PDFium embedded Adobe CMap and CID-to-Unicode data',SPDXID:'SPDXRef-Adobe-CMap',versionInfo:'chromium/8046 candidate source',licenseDeclared:'BSD-3-Clause',copyrightText:'Copyright 2014 The PDFium Authors; original code copyright 2014 Foxit Software Inc.\n'+[...new Set(inv.cmaps.flatMap(x=>x.adobeCopyright))].join('\n'),comment:'The original input has 60 verified arrays; the delivered WASM retains 59 and replaces the Japan1 CID-to-Unicode table with independently generated Adobe 10.002 data. The other upstream build inputs remain under review.'},
+    {...common,name:'Adobe Japan1 CID-to-Unicode replacement',SPDXID:'SPDXRef-Adobe-Japan1-Replacement',versionInfo:'10.002',downloadLocation:`https://github.com/adobe-type-tools/mapping-resources-pdf/blob/${inv.japan1Replacement.sourceCommit}/pdf2unicode/Adobe-Japan1-UCS2`,licenseDeclared:'BSD-3-Clause',licenseConcluded:'BSD-3-Clause',copyrightText:'Copyright 1990-2023 Adobe. All rights reserved.',comment:'15444 entries independently generated from the pinned official source. Single BMP and BMP variation bases are retained; other mappings use zero fallback. Only this WASM data table changes; no native rebuild is claimed.'},
     {...common,name:'Unicode Adobe Symbol and Zapf Dingbats mappings',SPDXID:'SPDXRef-Unicode-Adobe-Mappings',versionInfo:'2011-07-12',licenseDeclared:'LicenseRef-Unicode-Adobe-Mapping-2011',licenseConcluded:'LicenseRef-Unicode-Adobe-Mapping-2011',copyrightText:'Copyright (c) 1991-2011 Unicode, Inc. All Rights reserved.',comment:'The 2011 file-specific permission covers Unicode-supporting products and copies in any form with the notice attached. Original notices are preserved in LICENSES and JS; overall publication review remains separate.'},
     {...common,name:'WHATWG Windows-1252 and PDFKit WinAnsi glyph names',SPDXID:'SPDXRef-WinAnsi-Data',versionInfo:'WHATWG 2024-09-18; PDFKit 83f5f7243172a017adcf6a7faa5547c55982c57b',downloadLocation:inv.standardFonts.winAnsiReplacement.source,licenseDeclared:'BSD-3-Clause AND MIT',copyrightText:'Copyright © WHATWG (Apple, Google, Mozilla, Microsoft).\nCopyright (c) 2014 Devon Govett',comment:'218 mappings regenerated from WHATWG source-code implementation and PDFKit glyph names. Original npm CP1252 mapping is not bundled; final Hub review remains separate.'},
     {...common,name:'PDFKit WinAnsi glyph-name list',SPDXID:'SPDXRef-PDFKit-WinAnsi-Glyphs',versionInfo:inv.standardFonts.pdfkitGlyphNameReview.commit,downloadLocation:'https://github.com/foliojs/pdfkit/tree/'+inv.standardFonts.pdfkitGlyphNameReview.commit,licenseDeclared:'MIT',licenseConcluded:'MIT',copyrightText:inv.standardFonts.pdfkitGlyphNameReview.copyright,comment:'256 glyph names matched to exact PDFKit source; only the glyph-name list, not the PDFKit library, is incorporated in derived WinAnsi data.'}
@@ -158,6 +160,7 @@ export function dataExtractedLicenses(root){
 }
 export function dataRelationships(){return [
   {spdxElementId:'SPDXRef-PDFium-0',relationshipType:'CONTAINS',relatedSpdxElement:'SPDXRef-Adobe-CMap'},
+  {spdxElementId:'SPDXRef-Adobe-CMap',relationshipType:'CONTAINS',relatedSpdxElement:'SPDXRef-Adobe-Japan1-Replacement'},
   {spdxElementId:'SPDXRef-WinAnsi-Data',relationshipType:'CONTAINS',relatedSpdxElement:'SPDXRef-PDFKit-WinAnsi-Glyphs'},
   ...['SPDXRef-Adobe-AFM','SPDXRef-Unicode-Adobe-Mappings','SPDXRef-WinAnsi-Data'].map(id=>({spdxElementId:'SPDXRef-Dependency-1',relationshipType:'CONTAINS',relatedSpdxElement:id}))
 ];}
@@ -167,7 +170,7 @@ export function checkDataPayload(root,dist,policy,paths,sbom){
   for(const f of chunks)assert(text(dist,f).includes(banner),`Missing font data banner: ${f}`);
   checkEncodingChunks(root,chunks.map(f=>text(dist,f)));
   for(const f of noticePaths){assert(paths.includes(f),`Missing font data disclosure: ${f}`);assert.equal(sha(readFileSync(join(dist,f))),policy.fontDataNotices[f],`Changed font data disclosure: ${f}`);assert(text(dist,'license-index.html').includes(`href="${f}"`),`Missing font data index link: ${f}`);}
-  for(const f of ['LICENSES/adobe-afm-MustRead.html','LICENSES/adobe-cmap-resource-notices.txt','LICENSES/pdfkit-winansi-license.txt','LICENSES/encoding-whatwg-notice.txt','LICENSES/encoding-symbol-notice.txt','LICENSES/encoding-zapfdingbats-notice.txt',inventoryPath])assert(text(dist,'legal.html').includes(`href="${f}"`),`Missing font data license link: ${f}`);
+  for(const f of ['LICENSES/adobe-afm-MustRead.html','LICENSES/adobe-cmap-resource-notices.txt','LICENSES/adobe-japan1-notice.txt','LICENSES/pdfkit-winansi-license.txt','LICENSES/encoding-whatwg-notice.txt','LICENSES/encoding-symbol-notice.txt','LICENSES/encoding-zapfdingbats-notice.txt',inventoryPath])assert(text(dist,'legal.html').includes(`href="${f}"`),`Missing font data license link: ${f}`);
   for(const expected of dataSBOM(root))assert.deepEqual(sbom.packages.filter(p=>p.SPDXID===expected.SPDXID),[expected],`Font data SBOM mismatch: ${expected.SPDXID}`);
   assert.deepEqual(sbom.hasExtractedLicensingInfos,dataExtractedLicenses(root),'Font data extracted license mismatch');
   for(const expected of dataRelationships())assert(sbom.relationships.some(r=>Object.keys(expected).every(k=>r[k]===expected[k])),`Missing font data SBOM relationship: ${expected.relatedSpdxElement}`);

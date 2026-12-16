@@ -2,3 +2,5 @@
 /LICENSES/** -text
 /LICENSE -text
 /THIRD_PARTY_NOTICES.md -text
+/scripts/adobe-japan1.cmap -text -diff
+/LICENSES/adobe-japan1-notice.txt -diff

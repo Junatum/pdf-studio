@@ -1,5 +1,5 @@
 {
-  "scope": "Technical evidence and notice inputs; not historical build provenance or legal release approval. Adobe reference resources are current snapshots, not necessarily the exact historical input versions.",
+  "scope": "Historical technical evidence for the pinned upstream input plus the exact official Japan1 replacement; not historical build provenance or legal release approval.",
   "wasmSHA256": "beeaf5bbff216d555fecec7cd486072838c4632a2272d31b52ef1fd05008fe7c",
   "pdfiumCandidateSourceCommit": "f91ca5a72358bb0b00b4da9481b21fe668157614",
   "officialWasmZipSHA256": "062d10055de90a01120acf307ce16e0022021a32203f4aeae4877750f9a08427",
@@ -1493,9 +1493,9 @@
   ],
   "pending": [
     "Exact historical PDFium build commit, complete link inputs and corresponding source",
-    "Historical Adobe CMap generation provenance (especially Japan1); source and reference copyright/permission notices preserved",
     "Verify final built WinAnsi replacement and corresponding source access/installation information",
-    "AGL/AGLFN is reference only; no direct runtime dependency proven"
+    "AGL/AGLFN is reference only; no direct runtime dependency proven",
+    "Verify final browser delivery of the official Japan1 replacement and CJK compatibility; the original Japan1 table is now historical input evidence only."
   ],
   "historicalCMapReview": {
     "evidenceSHA256": "b9feb7ebd5dd65757350bab6751c4659245318176c17433d99683e79ddf56adc",
@@ -1596,5 +1596,22 @@
     "candidateSourceCommit": "f91ca5a72358bb0b00b4da9481b21fe668157614",
     "exactBuildCommitConfirmed": false,
     "limitations": "Header equivalence and successful release build do not prove historical source SHA or full final link inputs. Static archive membership is not proof of final WASM linkage."
+  },
+  "japan1Replacement": {
+    "sourceCommit": "2dd5e53fb74a01718b9dfd448a0d1cce6fff2aa5",
+    "adobeVersion": "10.002",
+    "adobeSHA256": "6a9693361647a37996312cc57071bb79f8c06411207be7c730a83fda1254cd82",
+    "upstreamWasmSHA256": "beeaf5bbff216d555fecec7cd486072838c4632a2272d31b52ef1fd05008fe7c",
+    "originalTableSHA256": "ee47b35622c5c7e4bd23e04fa9968a37c7c09ff01f6ce8547c80de7641f803ed",
+    "memoryOffset": 1003040,
+    "entries": 15444,
+    "tableSHA256": "c11e1fe9acce57797fe171041178f3ca45e9f0e18842fab55359913fc4517896",
+    "wasmSHA256": "04d921c930a14dd634f732c535e1dd1651f91ff5ee9f64c693082642f50a06be",
+    "stats": {
+      "singleBMP": 13278,
+      "variationBaseBMP": 1119,
+      "unrepresentable": 1047
+    },
+    "method": "pinned-wasm-active-data-segment-replacement-not-native-rebuild"
   }
 }

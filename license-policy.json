@@ -35,6 +35,7 @@
     "LICENSES/adobe-afm-license.txt",
     "LICENSES/adobe-cmap-license.txt",
     "LICENSES/adobe-cmap-resource-notices.txt",
+    "LICENSES/adobe-japan1-notice.txt",
     "LICENSES/adobe-mapping-license.txt",
     "LICENSES/encoding-symbol-notice.txt",
     "LICENSES/encoding-whatwg-notice.txt",
@@ -67,9 +68,11 @@
     "package-lock.json",
     "package.json",
     "playwright.config.js",
+    "scripts/adobe-japan1.cmap",
     "scripts/build.mjs",
     "scripts/font-data.mjs",
     "scripts/fonts.mjs",
+    "scripts/japan1.mjs",
     "scripts/license.mjs",
     "scripts/release.mjs",
     "src/engine.js",
@@ -84,6 +87,7 @@
     "tests/license.test.js",
     "tests/model.test.js",
     "tests/pdfium.test.js",
+    "tests/wasm-response.js",
     "vite.config.js"
   ],
   "runtimeTrees": {
@@ -1901,29 +1905,31 @@
     "LICENSES/adobe-afm-license.txt": "8f1552e18212e60d7ed076d333c401e73a16854e11809e6a06c088ab2c82eae6",
     "LICENSES/adobe-cmap-license.txt": "742665db9c8e1bc72603c6d319ca3e90b83bd6d95202f0cd4ef11068a07a9c29",
     "LICENSES/adobe-cmap-resource-notices.txt": "d81a73718ee447e3cc042fd99747a65ed7ae765fef662dc08ec9cc2fe49de21b",
+    "LICENSES/adobe-japan1-notice.txt": "8dc3ea3c8a941fcf0e119d993682477acc95d226ade342c671fbd5dbedaf96d9",
     "LICENSES/adobe-mapping-license.txt": "feb8b068a417681821823ef2e8995072aa111121fa11f8664038f78717f4497c",
     "LICENSES/encoding-symbol-notice.txt": "04daa68a940b15f1c02a2bb2288cbe6b8e6711d53e5ce9e4469efb1d8a94fefa",
     "LICENSES/encoding-whatwg-notice.txt": "62a7e7fa7d498a07e52f32fca5bbe521b10d1d914a423a72dc974d9d3511fa8c",
     "LICENSES/encoding-zapfdingbats-notice.txt": "9932c74ea35b8fa504a44202bf03d4ba5b263339d3f207b9d33d1a6e27d59a5e",
     "LICENSES/font-data-banner.txt": "3d4a0c91c2ff8c6cef8feefe61693e2ad324d37034af755ed45abbd944dd654b",
-    "LICENSES/font-data-inventory.json": "8769613071f51c9ddac30fce5eb8293944c4567c22b6751a497c898699d72ac8",
+    "LICENSES/font-data-inventory.json": "948616a4a980faa5aae561f4c649a861ce8b77e99272fe42ea5a61f3e0d87bf6",
     "LICENSES/pdfkit-winansi-license.txt": "5f0d5197d2b5d91f41de43143b0be42fb55515bc2b894f2a9b62de9f7056c0f8"
   },
   "licenseFiles": {
     "LICENSES/GPL-3.0-or-later.txt": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
-    "LICENSES/THIRD_PARTY_NOTICES.md": "200353ea66957873aab6a764f384ff3127a4eb1db6d489c8809a45b3f26d8594",
+    "LICENSES/THIRD_PARTY_NOTICES.md": "9a6b85c3433d603fcfce76c606b9a558b0d554738992a4f54c64805aa4b761e4",
     "LICENSES/adobe-afm-MustRead.html": "b226bfc00e1b8b8a80c7b3cfbbc322d13b4b0401f94cdeafdd93b2210ad802eb",
     "LICENSES/adobe-afm-copyrights.txt": "06f8a34625751865974cd981ebc67294df6c993071ae1b9785369d6f5e497f55",
     "LICENSES/adobe-afm-license.txt": "8f1552e18212e60d7ed076d333c401e73a16854e11809e6a06c088ab2c82eae6",
     "LICENSES/adobe-cmap-license.txt": "742665db9c8e1bc72603c6d319ca3e90b83bd6d95202f0cd4ef11068a07a9c29",
     "LICENSES/adobe-cmap-resource-notices.txt": "d81a73718ee447e3cc042fd99747a65ed7ae765fef662dc08ec9cc2fe49de21b",
+    "LICENSES/adobe-japan1-notice.txt": "8dc3ea3c8a941fcf0e119d993682477acc95d226ade342c671fbd5dbedaf96d9",
     "LICENSES/adobe-mapping-license.txt": "feb8b068a417681821823ef2e8995072aa111121fa11f8664038f78717f4497c",
     "LICENSES/encoding-symbol-notice.txt": "04daa68a940b15f1c02a2bb2288cbe6b8e6711d53e5ce9e4469efb1d8a94fefa",
     "LICENSES/encoding-whatwg-notice.txt": "62a7e7fa7d498a07e52f32fca5bbe521b10d1d914a423a72dc974d9d3511fa8c",
     "LICENSES/encoding-zapfdingbats-notice.txt": "9932c74ea35b8fa504a44202bf03d4ba5b263339d3f207b9d33d1a6e27d59a5e",
     "LICENSES/fflate.txt": "0a1df3a083d0c010560aa342e87959c8c1070e6fd54545741f083f22d0c8b551",
     "LICENSES/font-data-banner.txt": "3d4a0c91c2ff8c6cef8feefe61693e2ad324d37034af755ed45abbd944dd654b",
-    "LICENSES/font-data-inventory.json": "8769613071f51c9ddac30fce5eb8293944c4567c22b6751a497c898699d72ac8",
+    "LICENSES/font-data-inventory.json": "948616a4a980faa5aae561f4c649a861ce8b77e99272fe42ea5a61f3e0d87bf6",
     "LICENSES/pako-zlib.txt": "bacde3235362088d7c7b928059dd24b362e9fc242603961512ba1dee47261e31",
     "LICENSES/pako.txt": "a04665b3b2de56c66730c1f720f528175739e4104f79073614aa611da1e85539",
     "LICENSES/pdf-lib-standard-fonts-readme.txt": "3d90382b943272684c0387f6a25fc22ba93b823bbb5836b899a624b4a848450b",
@@ -1947,7 +1953,7 @@
     "LICENSES/THIRD_PARTY_NOTICES.md": {
       "spdx_id": "LicenseRef-Third-Party-Notices",
       "copyright_notice": "Copyright (c) 2026 SmartSafeHub Contributors",
-      "sha256": "200353ea66957873aab6a764f384ff3127a4eb1db6d489c8809a45b3f26d8594"
+      "sha256": "9a6b85c3433d603fcfce76c606b9a558b0d554738992a4f54c64805aa4b761e4"
     },
     "LICENSES/adobe-afm-MustRead.html": {
       "spdx_id": "APAFML",
@@ -1973,6 +1979,11 @@
       "spdx_id": "LicenseRef-Adobe-CMap-Reference-Notices",
       "copyright_notice": "Adobe (historical and current reference notices); Copyright 2014 The PDFium Authors; original code copyright 2014 Foxit Software Inc. — original permission texts preserved, historical provenance pending",
       "sha256": "d81a73718ee447e3cc042fd99747a65ed7ae765fef662dc08ec9cc2fe49de21b"
+    },
+    "LICENSES/adobe-japan1-notice.txt": {
+      "spdx_id": "BSD-3-Clause",
+      "copyright_notice": "Copyright 1990-2023 Adobe. All rights reserved.",
+      "sha256": "8dc3ea3c8a941fcf0e119d993682477acc95d226ade342c671fbd5dbedaf96d9"
     },
     "LICENSES/adobe-mapping-license.txt": {
       "spdx_id": "BSD-3-Clause",
@@ -2061,8 +2072,24 @@
     }
   },
   "legalUnresolved": [
-    "PDF Studio: remaining historical Adobe CMap provenance (Japan1); available PDFium/Foxit and Adobe reference permission notices supplied",
     "PDF Studio: exact historical PDFium WASM build inputs and complete linked component inventory",
     "PDF Studio: complete corresponding source access and applicable installation information"
-  ]
+  ],
+  "japan1Replacement": {
+    "sourceCommit": "2dd5e53fb74a01718b9dfd448a0d1cce6fff2aa5",
+    "adobeVersion": "10.002",
+    "adobeSHA256": "6a9693361647a37996312cc57071bb79f8c06411207be7c730a83fda1254cd82",
+    "upstreamWasmSHA256": "beeaf5bbff216d555fecec7cd486072838c4632a2272d31b52ef1fd05008fe7c",
+    "originalTableSHA256": "ee47b35622c5c7e4bd23e04fa9968a37c7c09ff01f6ce8547c80de7641f803ed",
+    "memoryOffset": 1003040,
+    "entries": 15444,
+    "tableSHA256": "c11e1fe9acce57797fe171041178f3ca45e9f0e18842fab55359913fc4517896",
+    "wasmSHA256": "04d921c930a14dd634f732c535e1dd1651f91ff5ee9f64c693082642f50a06be",
+    "stats": {
+      "singleBMP": 13278,
+      "variationBaseBMP": 1119,
+      "unrepresentable": 1047
+    },
+    "method": "pinned-wasm-active-data-segment-replacement-not-native-rebuild"
+  }
 }
