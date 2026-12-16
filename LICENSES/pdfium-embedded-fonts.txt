@@ -1,0 +1,59 @@
+PDFium embedded substitute fonts (Foxit / Chromium font data)
+
+The 16 identified font programs are embedded in PDFium WASM, not separate
+font downloads or SmartSafeHub-authored fonts. Their reference source files
+are listed in pdfium-font-inventory.json. The names Courier, Helvetica,
+Times, Symbol and Zapf Dingbats describe PDF fallback targets, not a claim
+that proprietary font products are redistributed.
+
+Copyright 2014 The PDFium Authors
+Original code copyright 2014 Foxit Software Inc. http://www.foxitsoftware.com
+
+Reference license: BSD-3-Clause (PDFium/Foxit font-data source headers).
+The following full BSD notice is preserved verbatim from LICENSE_FOXIT
+in the previously supplied PDF.js package, whose ten Foxit font files
+were compared byte-for-byte with the current WASM. It is included as an additional attribution. The BSD conditions and
+disclaimer were also compared with the supplied PDFium root LICENSE.
+
+// Copyright 2014 PDFium Authors. All rights reserved.
+//
+// Redistribution and use in source and binary forms, with or without
+// modification, are permitted provided that the following conditions are
+// met:
+//
+//    * Redistributions of source code must retain the above copyright
+// notice, this list of conditions and the following disclaimer.
+//    * Redistributions in binary form must reproduce the above
+// copyright notice, this list of conditions and the following disclaimer
+// in the documentation and/or other materials provided with the
+// distribution.
+//    * Neither the name of Google Inc. nor the names of its
+// contributors may be used to endorse or promote products derived from
+// this software without specific prior written permission.
+//
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+// "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+// LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+// A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+// OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+// SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+// LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+// DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+// THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+// (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+// OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+Review scope: the WASM is pinned to @hyzyla/pdfium 3.0.1 / pdfium-lib 8046d.
+All 16 identified byte ranges and their SHA-256 values are recorded in
+pdfium-font-inventory.json. All 16 arrays match the supplied PDFium source at commit
+f91ca5a72358bb0b00b4da9481b21fe668157614 byte-for-byte, and all 16
+source files contain PDFium/Foxit attribution and BSD-style headers.
+This supports BSD-3-Clause for these identified font programs. The
+historical build commit and complete linked inventory remain pending. The release gate requires all 16 arrays in the
+reviewed exact PDFium source archive to match the recorded WASM bytes.
+This is not a claim that a scan identifies every possible embedded font.
+Preserve the complete PDFium and third-party notices as well. CMaps,
+font metrics, encoding tables and any additional fonts require separate
+source/rights review. User-supplied PDFs and their fonts are not covered
+by this notice. No endorsement by Google, Foxit or their contributors
+is claimed.

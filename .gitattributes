@@ -1,0 +1,4 @@
+# Preserve original license bytes and pinned hashes on every checkout.
+/LICENSES/** -text
+/LICENSE -text
+/THIRD_PARTY_NOTICES.md -text

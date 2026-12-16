@@ -1,0 +1,10 @@
+node_modules/
+dist/
+public/pdf-assets/
+playwright-report/
+test-results/
+
+# etc
+*.orig
+*.rej
+/*.patch

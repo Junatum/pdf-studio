@@ -1,0 +1,4 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+import {PDFDocument,degrees} from 'pdf-lib';
+import {angle} from './model.js';
+export async function makePdf(pages,sources){if(!pages.length)throw Error('empty');const out=await PDFDocument.create();for(const page of pages){const source=sources.get(page.source);if(!source)throw Error('source');if(source.kind==='pdf'){const [copy]=await out.copyPages(source.edit,[page.index]);copy.setRotation(degrees(angle(copy.getRotation().angle+page.rotation)));out.addPage(copy);}else{const image=source.mime==='image/png'?await out.embedPng(source.bytes):await out.embedJpg(source.bytes);const factor=Math.min(1,14400/Math.max(image.width,image.height));const w=image.width*factor,h=image.height*factor;const p=out.addPage([w,h]);p.drawImage(image,{x:0,y:0,width:w,height:h});p.setRotation(degrees(angle(page.rotation)));}}return out.save();}

@@ -1,0 +1,3 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+import { defineConfig, devices } from '@playwright/test';
+export default defineConfig({ testDir: './tests', testMatch: '*.spec.js', timeout: 60000, use: { baseURL: 'http://127.0.0.1:4173', locale: 'en-US', acceptDownloads: true }, projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }, { name: 'webkit', use: { ...devices['Desktop Safari'] } }], webServer: [{ command: 'npm run build && npm exec vite -- preview --host 127.0.0.1 --port 4173 --strictPort', url: 'http://127.0.0.1:4173', reuseExistingServer: false, timeout: 120000 }, { command: 'npm run dev -- --port 5173 --strictPort', url: 'http://127.0.0.1:5173', reuseExistingServer: false, timeout: 120000 }] });

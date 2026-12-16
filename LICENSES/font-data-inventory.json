@@ -1,0 +1,1488 @@
+{
+  "scope": "Technical evidence and notice inputs; not historical build provenance or legal release approval. Adobe reference resources are current snapshots, not necessarily the exact historical input versions.",
+  "wasmSHA256": "beeaf5bbff216d555fecec7cd486072838c4632a2272d31b52ef1fd05008fe7c",
+  "pdfiumCandidateSourceCommit": "f91ca5a72358bb0b00b4da9481b21fe668157614",
+  "officialWasmZipSHA256": "062d10055de90a01120acf307ce16e0022021a32203f4aeae4877750f9a08427",
+  "repositories": {
+    "afm": {
+      "commit": "a1b78e92dc7aa5348d3c5b3700e8ad833ba24238",
+      "archiveSHA256": "408a70ed8b3c530229295ff89bf3b20a6726751fa7f76a3e6868b803d2c090bf"
+    },
+    "agl-aglfn": {
+      "commit": "4036a9ca80a62f64f9de4f7321a9a045ad0ecfd6",
+      "archiveSHA256": "ea07d8a8443c207406a1ffdb1dbc5a8e67fceae817d1dd963669cf0da2336e2a"
+    },
+    "cmap-resources": {
+      "commit": "f5cf3bca7fdfeaceb77aa82847e974f2306c20b4",
+      "archiveSHA256": "d43aae42e08960c3775037695ca8f7bae6081bedf8285f0150a53195c38d1d46"
+    },
+    "mapping-resources-pdf": {
+      "commit": "2dd5e53fb74a01718b9dfd448a0d1cce6fff2aa5",
+      "archiveSHA256": "2d3ea9f8b83c7001e068b3ad728954a20abba78a3b4795e4063f92a6962f66ad"
+    },
+    "standard-fonts": {
+      "commit": "41a6440267de5456042c7bcbac5ec65065e2ef69",
+      "archiveSHA256": "9dc5cf7ee8de81f54c0584a57aed80d264b171148edc056ca1d8966164b1edd3"
+    },
+    "tc-font-core14-afms": {
+      "commit": "4b21e9d4bbded5a7dbd422222a94ac7e7da1b79e",
+      "archiveSHA256": "af62e225a9f455467881e1179cbdc2ea70206b01d4728bd99c11e5d0d23a81a8"
+    }
+  },
+  "standardFonts": {
+    "version": "1.0.0",
+    "npmIntegrity": "sha512-hU30BK9IUN/su0Mn9VdlVKsWBS6GyhVfqjwl1FjZN4TxP6cCw0jP2w7V3Hf5uX7M0AZJ16vey9yE0ny7Sa59ZA==",
+    "gitHead": null,
+    "matchedRuntimeFiles": 51,
+    "metrics": [
+      {
+        "font": "Courier-Bold",
+        "sourceSHA256": "ad0150d4bedcc8877742bf94251fcec13e348dd599d4603f679d92027d1e6e99",
+        "packedSHA256": "cb2a46f5132f0de139e2d895b8f790d7c0a6964492c06c3bd9c18e658caaa909",
+        "expandedSHA256": "c9fc642714f1e3c25190ca4fad7151dfcd598dd9eda54d28e0314e3828954bd3",
+        "glyphMetrics": 315,
+        "kernPairs": 0,
+        "copyright": [
+          "Comment Copyright (c) 1989, 1990, 1991, 1993, 1997 Adobe Systems Incorporated.  All Rights Reserved.",
+          "Notice Copyright (c) 1989, 1990, 1991, 1993, 1997 Adobe Systems Incorporated.  All Rights Reserved."
+        ],
+        "matchingAFMTextInBothMirrors": true,
+        "matchingGlyphWidthsNamesAndKerning": true
+      },
+      {
+        "font": "Courier-BoldOblique",
+        "sourceSHA256": "cb82e69ef5f6d421e8f404fe00bb0d993425aae79725331d0ebf847e94e97e92",
+        "packedSHA256": "3753fd9a852366a172ae32034938bae24727fa3f45fbf29e422ac38d6b223cb2",
+        "expandedSHA256": "1ba3aec8db47323c6a22ab65d9971a7fa920d619043b71a99c5758f2f516587b",
+        "glyphMetrics": 315,
+        "kernPairs": 0,
+        "copyright": [
+          "Comment Copyright (c) 1989, 1990, 1991, 1993, 1997 Adobe Systems Incorporated.  All Rights Reserved.",
+          "Notice Copyright (c) 1989, 1990, 1991, 1993, 1997 Adobe Systems Incorporated.  All Rights Reserved."
+        ],
+        "matchingAFMTextInBothMirrors": true,
+        "matchingGlyphWidthsNamesAndKerning": true
+      },
+      {
+        "font": "Courier-Oblique",
+        "sourceSHA256": "b27103b2a2ef6030c110626597e2ab47bb8279075a039ab9170facb0aa1f70e1",
+        "packedSHA256": "546fdc634a5a2f4a65963d101f2553a1ab3bf45ad37354b858ad7736dd8c9c83",
+        "expandedSHA256": "432bd5d91e6a3077667370c6cc9a82f9a4ea3c254cc0901c178a62824f78ee7a",
+        "glyphMetrics": 315,
+        "kernPairs": 0,
+        "copyright": [
+          "Comment Copyright (c) 1989, 1990, 1991, 1992, 1993, 1997 Adobe Systems Incorporated.  All Rights Reserved.",
+          "Notice Copyright (c) 1989, 1990, 1991, 1992, 1993, 1997 Adobe Systems Incorporated.  All Rights Reserved."
+        ],
+        "matchingAFMTextInBothMirrors": true,
+        "matchingGlyphWidthsNamesAndKerning": true
+      },
+      {
+        "font": "Courier",
+        "sourceSHA256": "521e0d7c7521efd4be78a5a9c5398e4c67d0771e396115b0346bc4ef74ada53d",
+        "packedSHA256": "819a1c090a746d893f70cc381a50084d43b7f02fda65c931c8e14e35c6a7d31d",
+        "expandedSHA256": "bbed3b81d3de465c407163a4fffabdd9e6dd1ca8e360640f86fd47df7694cff5",
+        "glyphMetrics": 315,
+        "kernPairs": 0,
+        "copyright": [
+          "Comment Copyright (c) 1989, 1990, 1991, 1992, 1993, 1997 Adobe Systems Incorporated.  All Rights Reserved.",
+          "Notice Copyright (c) 1989, 1990, 1991, 1992, 1993, 1997 Adobe Systems Incorporated.  All Rights Reserved."
+        ],
+        "matchingAFMTextInBothMirrors": true,
+        "matchingGlyphWidthsNamesAndKerning": true
+      },
+      {
+        "font": "Helvetica-Bold",
+        "sourceSHA256": "b880d96baf56d0cc059f258f60b4d764ef49b555ab9db294b959c0016dee41f2",
+        "packedSHA256": "b806722742735b44f673e07a4698c80ee30df16aef68bb7032140d6eff818a40",
+        "expandedSHA256": "7ffcc8d639d75acc8f5806c36823c192376ae38b09717bea74179aa5c525f378",
+        "glyphMetrics": 315,
+        "kernPairs": 2481,
+        "copyright": [
+          "Comment Copyright (c) 1985, 1987, 1989, 1990, 1997 Adobe Systems Incorporated.  All Rights Reserved.",
+          "Notice Copyright (c) 1985, 1987, 1989, 1990, 1997 Adobe Systems Incorporated.  All Rights Reserved.Helvetica is a trademark of Linotype-Hell AG and/or its subsidiaries."
+        ],
+        "matchingAFMTextInBothMirrors": true,
+        "matchingGlyphWidthsNamesAndKerning": true
+      },
+      {
+        "font": "Helvetica-BoldOblique",
+        "sourceSHA256": "69984a35ca26973a39f261cf83e0d367ea2e6517c590b0b030d4d4a219d9c269",
+        "packedSHA256": "cd4a6591a193059164867a6d6beb6040e991eed8457e9d4a61b3cdf7c35b3a50",
+        "expandedSHA256": "b2a020176a9f95ae7a73715a7337d96538ac99b1efd0a4389aa5ea2e154c32a0",
+        "glyphMetrics": 315,
+        "kernPairs": 2481,
+        "copyright": [
+          "Comment Copyright (c) 1985, 1987, 1989, 1990, 1997 Adobe Systems Incorporated.  All Rights Reserved.",
+          "Notice Copyright (c) 1985, 1987, 1989, 1990, 1997 Adobe Systems Incorporated.  All Rights Reserved.Helvetica is a trademark of Linotype-Hell AG and/or its subsidiaries."
+        ],
+        "matchingAFMTextInBothMirrors": true,
+        "matchingGlyphWidthsNamesAndKerning": true
+      },
+      {
+        "font": "Helvetica-Oblique",
+        "sourceSHA256": "b4609b71b660a392ac09df35060271a876c2ce66617dd83bf826f742bb9d9721",
+        "packedSHA256": "7689493749ecf7cc43203151ac29a8e868d6c35acd5105721ab38a69b434ea1e",
+        "expandedSHA256": "d546b6e9746b50e60d188f83f017e8f539abd37f786d07a833fe4975fbda5975",
+        "glyphMetrics": 315,
+        "kernPairs": 2705,
+        "copyright": [
+          "Comment Copyright (c) 1985, 1987, 1989, 1990, 1997 Adobe Systems Incorporated.  All Rights Reserved.",
+          "Notice Copyright (c) 1985, 1987, 1989, 1990, 1997 Adobe Systems Incorporated.  All Rights Reserved.Helvetica is a trademark of Linotype-Hell AG and/or its subsidiaries."
+        ],
+        "matchingAFMTextInBothMirrors": true,
+        "matchingGlyphWidthsNamesAndKerning": true
+      },
+      {
+        "font": "Helvetica",
+        "sourceSHA256": "da33f1870474c8e68bfe3e2353ff107ab6c6eea1f9836ce2aaf1e1a07b17982f",
+        "packedSHA256": "8cd283eb0e8ecdd37239770e05edb2102a70aea0afc57774826a76482d3249e9",
+        "expandedSHA256": "ec8b8e020ed0fdd9c5b033c3efdf920f5ddb3c69d5a768b4881bcb0f39487cc5",
+        "glyphMetrics": 315,
+        "kernPairs": 2705,
+        "copyright": [
+          "Comment Copyright (c) 1985, 1987, 1989, 1990, 1997 Adobe Systems Incorporated.  All Rights Reserved.",
+          "Notice Copyright (c) 1985, 1987, 1989, 1990, 1997 Adobe Systems Incorporated.  All Rights Reserved.Helvetica is a trademark of Linotype-Hell AG and/or its subsidiaries."
+        ],
+        "matchingAFMTextInBothMirrors": true,
+        "matchingGlyphWidthsNamesAndKerning": true
+      },
+      {
+        "font": "Symbol",
+        "sourceSHA256": "3d2128a820375a10de9bc8bf6cfb15ded482c01ca0f95cc0b3277f37ec8bde66",
+        "packedSHA256": "4c8ca8a84a4f94f46dd6b0595bee948b354a3b1df55ca809c7f0235efaac2ab7",
+        "expandedSHA256": "1787c49820dab566b85d4f1dabb8b6859142b6ebe63dc307e05d5704218e3eb6",
+        "glyphMetrics": 190,
+        "kernPairs": 0,
+        "copyright": [
+          "Comment Copyright (c) 1985, 1987, 1989, 1990, 1997 Adobe Systems Incorporated. All rights reserved.",
+          "Notice Copyright (c) 1985, 1987, 1989, 1990, 1997 Adobe Systems Incorporated. All rights reserved."
+        ],
+        "matchingAFMTextInBothMirrors": true,
+        "matchingGlyphWidthsNamesAndKerning": true
+      },
+      {
+        "font": "Times-Bold",
+        "sourceSHA256": "b4a000ed85cb22c6cdd985aa0fd3f6f78ed5079b7c6860dc4f0234e0d0e3c522",
+        "packedSHA256": "dffb01c66e4b60353831f727e2f6d8d820a29b59e6b776c433ea1c04dd9e11e0",
+        "expandedSHA256": "2279d6a873631f6f73c3174234b11b0624b59c0ab9349dc14da263e0fbd20ce7",
+        "glyphMetrics": 315,
+        "kernPairs": 2242,
+        "copyright": [
+          "Comment Copyright (c) 1985, 1987, 1989, 1990, 1993, 1997 Adobe Systems Incorporated.  All Rights Reserved.",
+          "Notice Copyright (c) 1985, 1987, 1989, 1990, 1993, 1997 Adobe Systems Incorporated.  All Rights Reserved.Times is a trademark of Linotype-Hell AG and/or its subsidiaries."
+        ],
+        "matchingAFMTextInBothMirrors": true,
+        "matchingGlyphWidthsNamesAndKerning": true
+      },
+      {
+        "font": "Times-BoldItalic",
+        "sourceSHA256": "93c4744ba955215de02c4aae0b777133442ada2f7ab5a2af30a040b792b3c55d",
+        "packedSHA256": "e0e68d85d2a41d25948cd249ae3db72dad9199fec759656e2716bafdb179bcb0",
+        "expandedSHA256": "fa96fb7e59a130b04d1ad9ac180c78e6c57089780489df99e5cb6d8338e565eb",
+        "glyphMetrics": 315,
+        "kernPairs": 2038,
+        "copyright": [
+          "Comment Copyright (c) 1985, 1987, 1989, 1990, 1993, 1997 Adobe Systems Incorporated.  All Rights Reserved.",
+          "Notice Copyright (c) 1985, 1987, 1989, 1990, 1993, 1997 Adobe Systems Incorporated.  All Rights Reserved.Times is a trademark of Linotype-Hell AG and/or its subsidiaries."
+        ],
+        "matchingAFMTextInBothMirrors": true,
+        "matchingGlyphWidthsNamesAndKerning": true
+      },
+      {
+        "font": "Times-Italic",
+        "sourceSHA256": "ed37fa2e6a67b5b17dfd47f36fc7e90df32891a4408860dbc8d4cbbe9959e242",
+        "packedSHA256": "2134529f8bbceeaf9357142d321fd515a45f2956a58feeed3e00ea16c8cf3554",
+        "expandedSHA256": "980fb50d31c26e7f7d9b8baa69954e056c90336cc732716090d0f43d742da148",
+        "glyphMetrics": 315,
+        "kernPairs": 2321,
+        "copyright": [
+          "Comment Copyright (c) 1985, 1987, 1989, 1990, 1993, 1997 Adobe Systems Incorporated.  All Rights Reserved.",
+          "Notice Copyright (c) 1985, 1987, 1989, 1990, 1993, 1997 Adobe Systems Incorporated.  All Rights Reserved.Times is a trademark of Linotype-Hell AG and/or its subsidiaries."
+        ],
+        "matchingAFMTextInBothMirrors": true,
+        "matchingGlyphWidthsNamesAndKerning": true
+      },
+      {
+        "font": "Times-Roman",
+        "sourceSHA256": "768e1cabea085d489a63da3e80b96bc5abf0ec98d3073c9b4d6ba76e7bccba64",
+        "packedSHA256": "7b67c960348d002298a7e6c6f6a2c8dbcf6ec2d7307bf03cdd4afe90b242e442",
+        "expandedSHA256": "bad2862fab53b3ab3b7c2a20e880acdb617545c1df8d4b3a1bdc4f6249e70bb8",
+        "glyphMetrics": 315,
+        "kernPairs": 2073,
+        "copyright": [
+          "Comment Copyright (c) 1985, 1987, 1989, 1990, 1993, 1997 Adobe Systems Incorporated.  All Rights Reserved.",
+          "Notice Copyright (c) 1985, 1987, 1989, 1990, 1993, 1997 Adobe Systems Incorporated.  All Rights Reserved.Times is a trademark of Linotype-Hell AG and/or its subsidiaries."
+        ],
+        "matchingAFMTextInBothMirrors": true,
+        "matchingGlyphWidthsNamesAndKerning": true
+      },
+      {
+        "font": "ZapfDingbats",
+        "sourceSHA256": "a32565c90afd1b57a7008fc567b78d95cf1c22adff5e086094d666d88b039859",
+        "packedSHA256": "f806e691a8c4e4d04423f45d7bc23c2f77fd54998ea262d9cef77c2cd9ab90dd",
+        "expandedSHA256": "0f9bec33437f0dcac2f16b611afaffbcd47212131f5e09727e2fe99debed8972",
+        "glyphMetrics": 202,
+        "kernPairs": 0,
+        "copyright": [
+          "Comment Copyright (c) 1985, 1987, 1988, 1989, 1997 Adobe Systems Incorporated. All Rights Reserved.",
+          "Notice Copyright (c) 1985, 1987, 1988, 1989, 1997 Adobe Systems Incorporated. All Rights Reserved.ITC Zapf Dingbats is a registered trademark of International Typeface Corporation."
+        ],
+        "matchingAFMTextInBothMirrors": true,
+        "matchingGlyphWidthsNamesAndKerning": true
+      }
+    ],
+    "encodingPackedSHA256": "61667dd159c305128c2c3fe7422dc775aaa6dce0254e52b968e13350c26e44a1",
+    "encodingExpandedSHA256": "dc16a1d297359d293cf1575805e55f04296b92d9471bcb8d0902f57dee45c071",
+    "encodings": [
+      {
+        "name": "symbol",
+        "sourceSHA256": "f1df222756a135a0a21e6ce995b24c6ff9cdace3c6916ade59f6ad7dfb6afd51",
+        "entries": 194,
+        "parsedMatchesNpm": true,
+        "licenseStatus": "source-file-specific Unicode notice preserved; review derived data terms"
+      },
+      {
+        "name": "win1252",
+        "sourceSHA256": "46c675bc5b248140232f183d53b675df671c6b202bd12b81a56d5d155da8fe42",
+        "entries": 218,
+        "parsedMatchesNpm": true,
+        "licenseStatus": "PDFKit glyph-name list MIT verified; CP1252 file contains no explicit permission; combined data redistribution review remains pending"
+      },
+      {
+        "name": "zapfdingbats",
+        "sourceSHA256": "39d84d440a79ad8d73527ef82fe3077064252929d7e520a01967d4747635cf46",
+        "entries": 203,
+        "parsedMatchesNpm": true,
+        "licenseStatus": "source-file-specific Unicode notice preserved; review derived data terms"
+      }
+    ],
+    "winAnsiGlyphNamesSource": "https://github.com/foliojs/pdfkit/blob/83f5f7243172a017adcf6a7faa5547c55982c57b/lib/font/afm.js#L33-L105",
+    "pdfkitGlyphNameReview": {
+      "commit": "83f5f7243172a017adcf6a7faa5547c55982c57b",
+      "archiveSHA256": "1eadc41341dfcd9de7a272270ee0ec2b12e04cb853a05d19bdab39ee964cc633",
+      "sourcePath": "lib/font/afm.js",
+      "sourceSHA256": "d5f11b6f11ad74450f4fc21a47857de9934743320c766f23ebc110865d5b3df7",
+      "licensePath": "LICENSE",
+      "licenseSHA256": "5f0d5197d2b5d91f41de43143b0be42fb55515bc2b894f2a9b62de9f7056c0f8",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2014 Devon Govett",
+      "standardFontsParserSHA256": "bcc5cd4f2f7f0d254526950de61567b0dd9234f67d23b3d7d283cc38b418ee19",
+      "glyphNameCount": 256,
+      "glyphNamesSHA256": "166a2b1866ae27cfcb5955994b6a448e51141e97a9fe0cc16e5a1a95dbf7217b",
+      "allGlyphNamesMatch": true,
+      "regeneratedWinAnsiEntries": 218,
+      "regeneratedWinAnsiMatchesNpm": true,
+      "scope": "PDFKit glyph-name list only; CP1252 and other source-specific rights remain under review."
+    }
+  },
+  "cmaps": [
+    {
+      "collection": "CNS1",
+      "array": "kCNS1CID2Unicode_5",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/CNS1/Adobe-CNS1-UCS2_5.inc",
+      "sourceSHA256": "2f04d4d576b7aa3e1c8bc07f17be9daaa098d064bf4d9cd3b59c01d4d8ea7d6c",
+      "dataSHA256": "659fc84895d85188c98c097c54b916385574f061b5d053aff4aeebdcca286540",
+      "bytes": 38176,
+      "wasmOffset": -1,
+      "memoryOffset": 964464,
+      "archiveOffset": 10763061,
+      "adobeSource": "mapping-resources-pdf/pdf2unicode/Adobe-CNS1-UCS2",
+      "adobeSHA256": "8375afd535e153a7e3bcf448be93e5012b26229547a20d52520e46e3c386351f",
+      "adobeCopyright": [
+        "Copyright 1990-2020 Adobe. All rights reserved."
+      ],
+      "entries": 19088,
+      "directMatching": 17355,
+      "directMissing": 0,
+      "directDifferent": 1733
+    },
+    {
+      "collection": "CNS1",
+      "array": "kB5pc_H_0",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/CNS1/B5pc-H_0.cpp",
+      "sourceSHA256": "c9b21980a1097488a404fdef9ba18bacdd834269580bc6f825b4ca4f435775eb",
+      "dataSHA256": "81f9cd7ccfa5c81a9056dcf46fe353519ccebaf364ca2c28a5cec1b145a28ce6",
+      "bytes": 1482,
+      "wasmOffset": 4533546,
+      "memoryOffset": 1071344,
+      "archiveOffset": 10930680,
+      "adobeSource": "cmap-resources/Adobe-CNS1-7/CMap/B5pc-H",
+      "adobeSHA256": "7a2af623d66158fd9b2eae590d3b0373b2e73125f008befda26c40a6c5d396fb",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 13592,
+      "directMatching": 13592,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "CNS1",
+      "array": "kB5pc_V_0",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/CNS1/B5pc-V_0.cpp",
+      "sourceSHA256": "20715df8f6bff5a03c54e9a1c143ad7eadc7055f8151a79dcfd98022e972a14e",
+      "dataSHA256": "9cb0e9cf276b48124cfd8bee11ba1a09a601d4543fb724b1e27b03de08688525",
+      "bytes": 72,
+      "wasmOffset": 4535034,
+      "memoryOffset": 1072832,
+      "archiveOffset": 10932523,
+      "adobeSource": "cmap-resources/Adobe-CNS1-7/CMap/B5pc-V",
+      "adobeSHA256": "f1b09f3752437a802f0992297a18361fd3bceed8e208cfbb97f2e6c035a29d2e",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 20,
+      "directMatching": 20,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "CNS1",
+      "array": "kCNS_EUC_H_0",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/CNS1/CNS-EUC-H_0.cpp",
+      "sourceSHA256": "65eb6e5376942326b72a9fdfa208a0f01638b1de4bbf15b5ab7c1e2de420dbae",
+      "dataSHA256": "ce44a802ed59352b4a2043796a8a4149f8d4a8384c489f73f97bff56d169d1f4",
+      "bytes": 942,
+      "wasmOffset": 4535114,
+      "memoryOffset": 1072912,
+      "archiveOffset": 10932956,
+      "adobeSource": "cmap-resources/Adobe-CNS1-7/CMap/CNS-EUC-H",
+      "adobeSHA256": "61a5163ddf2dcbeed5efc4c8e9a612c7b3c5a0c062df75b2b3d73e3e46e7a299",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 6179,
+      "directMatching": 6179,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "CNS1",
+      "array": "kCNS_EUC_H_0_DWord",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/CNS1/CNS-EUC-H_0.cpp",
+      "sourceSHA256": "65eb6e5376942326b72a9fdfa208a0f01638b1de4bbf15b5ab7c1e2de420dbae",
+      "dataSHA256": "7085baf4c10148860029f1f62fcddcb74d60c1bafb29425a3242d7119f6d7c73",
+      "bytes": 1904,
+      "wasmOffset": 4536058,
+      "memoryOffset": 1073856,
+      "archiveOffset": 10933905,
+      "adobeSource": "cmap-resources/Adobe-CNS1-7/CMap/CNS-EUC-H",
+      "adobeSHA256": "61a5163ddf2dcbeed5efc4c8e9a612c7b3c5a0c062df75b2b3d73e3e46e7a299",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 13734,
+      "directMatching": 13734,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "CNS1",
+      "array": "kCNS_EUC_V_0",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/CNS1/CNS-EUC-V_0.cpp",
+      "sourceSHA256": "fc001507183afab5d0c110f35f1b83d00383be25a5c94bd0a31802b313928392",
+      "dataSHA256": "ae3111cd1417a15345275d9ae822667596f83baba9cbff951d01d44b285b4bd3",
+      "bytes": 1080,
+      "wasmOffset": 4537962,
+      "memoryOffset": 1075760,
+      "archiveOffset": 10936258,
+      "adobeSource": "cmap-resources/Adobe-CNS1-7/CMap/CNS-EUC-V",
+      "adobeSHA256": "91faeda86c64df62c57b434a5b1322e1a6236c8520db3d4ee58b6ae5fee4c01e",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 6179,
+      "directMatching": 6179,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "CNS1",
+      "array": "kCNS_EUC_V_0_DWord",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/CNS1/CNS-EUC-V_0.cpp",
+      "sourceSHA256": "fc001507183afab5d0c110f35f1b83d00383be25a5c94bd0a31802b313928392",
+      "dataSHA256": "42ba93836e86aaf52984dc945ea76018609d7fefcb4affc0c2315cb1aa9a1f50",
+      "bytes": 2088,
+      "wasmOffset": 4539050,
+      "memoryOffset": 1076848,
+      "archiveOffset": 10937345,
+      "adobeSource": "cmap-resources/Adobe-CNS1-7/CMap/CNS-EUC-V",
+      "adobeSHA256": "91faeda86c64df62c57b434a5b1322e1a6236c8520db3d4ee58b6ae5fee4c01e",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 13734,
+      "directMatching": 13734,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "CNS1",
+      "array": "kETen_B5_H_0",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/CNS1/ETen-B5-H_0.cpp",
+      "sourceSHA256": "38f3bbee0418e820fee01ad25ca42a80ebf227caf537d180c74f664ab42944dd",
+      "dataSHA256": "e806997a103fb57ecd8a59532d3700957d8bb8b27b52f73ded755cbb1c60849c",
+      "bytes": 1524,
+      "wasmOffset": 4541146,
+      "memoryOffset": 1078944,
+      "archiveOffset": 10939882,
+      "adobeSource": "cmap-resources/Adobe-CNS1-7/CMap/ETen-B5-H",
+      "adobeSHA256": "b6e5e42d94f6642842f6a42445c1df29d3874c6d1a91a38a05c9d7e4b57f0ce6",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 13961,
+      "directMatching": 13961,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "CNS1",
+      "array": "kETen_B5_V_0",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/CNS1/ETen-B5-V_0.cpp",
+      "sourceSHA256": "1a970262317e426a542fc4eb1ad6f955c40074b5a580c5c255ea6c328358e9ae",
+      "dataSHA256": "91a554b4bf552770671689e2316d4c191507fab7a60f30f0a959c74481eb71e9",
+      "bytes": 78,
+      "wasmOffset": 4542678,
+      "memoryOffset": 1080480,
+      "archiveOffset": 10941775,
+      "adobeSource": "cmap-resources/Adobe-CNS1-7/CMap/ETen-B5-V",
+      "adobeSHA256": "0e6f041edd60516e92c9470254c4d45522b4cf079f1809b82862d43a3f1e1663",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 22,
+      "directMatching": 22,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "CNS1",
+      "array": "kETenms_B5_H_0",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/CNS1/ETenms-B5-H_0.cpp",
+      "sourceSHA256": "3cf3c9db9c18e9e615e9f3f43b2380b5eab867762fa6c9ccb46c6792a1de9501",
+      "dataSHA256": "6ef56cd60dbb559352d54f229d6b46574a37f00534da055ce971097037e6dc72",
+      "bytes": 6,
+      "wasmOffset": 4533546,
+      "memoryOffset": 1071344,
+      "archiveOffset": 10930680,
+      "adobeSource": "cmap-resources/Adobe-CNS1-7/CMap/ETenms-B5-H",
+      "adobeSHA256": "051a38392481d6069608f41962ef9393e142797a8977d7f7fbd534b051a6e231",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 95,
+      "directMatching": 95,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "CNS1",
+      "array": "kETenms_B5_V_0",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/CNS1/ETenms-B5-V_0.cpp",
+      "sourceSHA256": "a0b207358a0ba3da6c198adf96534f9b3e1b683e7613209aed9184dc74466776",
+      "dataSHA256": "9e2058367ad6206bc8e2d967a424d65d2bdadd5093edeed4d494cb7e01677727",
+      "bytes": 108,
+      "wasmOffset": 4542771,
+      "memoryOffset": 1080576,
+      "archiveOffset": 10942599,
+      "adobeSource": "cmap-resources/Adobe-CNS1-7/CMap/ETenms-B5-V",
+      "adobeSHA256": "477e42501dd0c27301b992ab004d6044bf5406277ee7a353d3b04cc08092a9e0",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 30,
+      "directMatching": 30,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "CNS1",
+      "array": "kHKscs_B5_H_5",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/CNS1/HKscs-B5-H_5.cpp",
+      "sourceSHA256": "0ea598374e4066fe2b627267ef381102fdbe32b027a0e87e2649ccd04799be3a",
+      "dataSHA256": "d4221e4213f043c3bd83a237d30419e54a0f63d23d433664ccab803d41193833",
+      "bytes": 7260,
+      "wasmOffset": 4542883,
+      "memoryOffset": 1080688,
+      "archiveOffset": 10943080,
+      "adobeSource": "cmap-resources/Adobe-CNS1-7/CMap/HKscs-B5-H",
+      "adobeSHA256": "46b4d44a0d38cf188a88f42688f10a03aed8d67be80c141a1404abacc01ee191",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 18602,
+      "directMatching": 18602,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "CNS1",
+      "array": "kHKscs_B5_V_5",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/CNS1/HKscs-B5-V_5.cpp",
+      "sourceSHA256": "cf89d568d65012fdf6f81e65289674835d75f034efc54b6f55f42993fb5f79f6",
+      "dataSHA256": "91a554b4bf552770671689e2316d4c191507fab7a60f30f0a959c74481eb71e9",
+      "bytes": 78,
+      "wasmOffset": 4542678,
+      "memoryOffset": 1080480,
+      "archiveOffset": 10941775,
+      "adobeSource": "cmap-resources/Adobe-CNS1-7/CMap/HKscs-B5-V",
+      "adobeSHA256": "1f6f7f06216987d973c18e23d1a8c79044d9f1b301e01c738867ca1fdf50e237",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 22,
+      "directMatching": 22,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "CNS1",
+      "array": "kUniCNS_UCS2_H_3",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/CNS1/UniCNS-UCS2-H_3.cpp",
+      "sourceSHA256": "740d590e81d1e00ca992da7529b6b0fbb0bcb49cde9ef1c0fcc83bada9491ba1",
+      "dataSHA256": "0b4f6ba1cd67816a4373466cd89b7086e307b7f6d8aef6d53cb9ba8f16825e2d",
+      "bytes": 98508,
+      "wasmOffset": 4550227,
+      "memoryOffset": 1088032,
+      "archiveOffset": 10951161,
+      "adobeSource": "cmap-resources/Adobe-CNS1-7/CMap/UniCNS-UCS2-H",
+      "adobeSHA256": "fe9c7f1557d58875bc4a16edf377ee0d8c579eaee778135adefbbed1f868c017",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 18285,
+      "directMatching": 18285,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "CNS1",
+      "array": "kUniCNS_UCS2_V_3",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/CNS1/UniCNS-UCS2-V_3.cpp",
+      "sourceSHA256": "d9a874abcb97b75b0e631aac94d2ff1208e232d2edd5989b037a007f248943bc",
+      "dataSHA256": "104f4aa4f9cf0f9c66a62a0a2ed8aafc18f52ed5ed01f42b91328e984aa9a240",
+      "bytes": 78,
+      "wasmOffset": 4648739,
+      "memoryOffset": 1186544,
+      "archiveOffset": 11050047,
+      "adobeSource": "cmap-resources/Adobe-CNS1-7/CMap/UniCNS-UCS2-V",
+      "adobeSHA256": "745fd7a922bedd2d124006a4b5e6a909aaaa9f11eebefbb0477c22a01439a3a8",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 20,
+      "directMatching": 20,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "CNS1",
+      "array": "kUniCNS_UTF16_H_0",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/CNS1/UniCNS-UTF16-H_0.cpp",
+      "sourceSHA256": "1e71b18f8b75a5625052c421815e0dd3f7ca6c95d33087831582dc7ca6985f0c",
+      "dataSHA256": "7265ca28a151a43ffe7988d31053aa128e883f3470394a368072ad88863dc8fb",
+      "bytes": 58228,
+      "wasmOffset": 4648819,
+      "memoryOffset": 1186624,
+      "archiveOffset": 11050503,
+      "adobeSource": "cmap-resources/Adobe-CNS1-7/CMap/UniCNS-UTF16-H",
+      "adobeSHA256": "074d175c8c6827184d064f2c48cbe0ba4957bd525fd864184717518acf4db970",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 14557,
+      "directMatching": 14551,
+      "directMissing": 0,
+      "directDifferent": 6
+    },
+    {
+      "collection": "GB1",
+      "array": "kGB1CID2Unicode_5",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/GB1/Adobe-GB1-UCS2_5.inc",
+      "sourceSHA256": "c2f3d711280aa27c9baf37f1131e7b34ad8691f531feb263635f97065d33f504",
+      "dataSHA256": "6f7dcdd117dd9f69b6c5d9bf09d7d63d668a11d0fa0414854943f37722ef4c2b",
+      "bytes": 60568,
+      "wasmOffset": 4367980,
+      "memoryOffset": 903600,
+      "archiveOffset": 10702196,
+      "adobeSource": "mapping-resources-pdf/pdf2unicode/Adobe-GB1-UCS2",
+      "adobeSHA256": "368b40ec05568faf323cfbbddf23c60d566bbc88e366981eb6541b026381a3b8",
+      "adobeCopyright": [
+        "Copyright 1990-2020 Adobe. All rights reserved."
+      ],
+      "entries": 30284,
+      "directMatching": 30251,
+      "directMissing": 0,
+      "directDifferent": 33
+    },
+    {
+      "collection": "GB1",
+      "array": "kGB_EUC_H_0",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/GB1/GB-EUC-H_0.cpp",
+      "sourceSHA256": "ae9bbb3e031e8b41627916d4f16c7b930d4d9087fa08f3ca40583383816c6c10",
+      "dataSHA256": "d48a5df62c5fa1e8236d148fa45179a9516e0f7e016ee3b3b17f3fad3a84b65b",
+      "bytes": 540,
+      "wasmOffset": 4707057,
+      "memoryOffset": 1244864,
+      "archiveOffset": 11109112,
+      "adobeSource": "cmap-resources/Adobe-GB1-6/CMap/GB-EUC-H",
+      "adobeSHA256": "9c2b268c5fbcc9a23aa76d2f199c97fa9fbfcc0ef43f9f320bb367a6b0a47b20",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 7702,
+      "directMatching": 7702,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "GB1",
+      "array": "kGB_EUC_V_0",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/GB1/GB-EUC-V_0.cpp",
+      "sourceSHA256": "d907bd979d6af5bc035b9c6bb1ce61927531be12cac73571121ec85e6ea6c2e2",
+      "dataSHA256": "f22ba3d039bc646a28d2cc7bfab1cae4a986cb687a3f81e1ca84dd8601829c5b",
+      "bytes": 120,
+      "wasmOffset": 4707601,
+      "memoryOffset": 1245408,
+      "archiveOffset": 11110019,
+      "adobeSource": "cmap-resources/Adobe-GB1-6/CMap/GB-EUC-V",
+      "adobeSHA256": "5acf07ba8e65be8aad1c7a4535574e41cb326abd295e9e5c1eb3e96037260397",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 36,
+      "directMatching": 36,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "GB1",
+      "array": "kGBK_EUC_H_2",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/GB1/GBK-EUC-H_2.cpp",
+      "sourceSHA256": "237a534ab34cb803aba911fe167207e8cb5345476ef562f2bf5cb64c7282acec",
+      "dataSHA256": "ce685203cf051e5e91e64abd9ad37a613261f4102151506f4f7e04485a8ed07f",
+      "bytes": 24426,
+      "wasmOffset": 4707729,
+      "memoryOffset": 1245536,
+      "archiveOffset": 11110507,
+      "adobeSource": "cmap-resources/Adobe-GB1-6/CMap/GBK-EUC-H",
+      "adobeSHA256": "6c88b308f122966de14696d819800bc89be2538fa14fa41f474e36b20cea11c6",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 22118,
+      "directMatching": 22118,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "GB1",
+      "array": "kGBK_EUC_V_2",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/GB1/GBK-EUC-V_2.cpp",
+      "sourceSHA256": "e939e4d3799ee0063752669c9936aff2603924f035cfa96dde1f991648b4709a",
+      "dataSHA256": "f22ba3d039bc646a28d2cc7bfab1cae4a986cb687a3f81e1ca84dd8601829c5b",
+      "bytes": 120,
+      "wasmOffset": 4707601,
+      "memoryOffset": 1245408,
+      "archiveOffset": 11110019,
+      "adobeSource": "cmap-resources/Adobe-GB1-6/CMap/GBK-EUC-V",
+      "adobeSHA256": "73381a5bc2d0aacbf6b2ec211f34e042e7c74895342fcee073b0f9be2dbc8703",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 36,
+      "directMatching": 36,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "GB1",
+      "array": "kGBK2K_H_5",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/GB1/GBK2K-H_5.cpp",
+      "sourceSHA256": "289fbbc5003a750cd34e96586d21232aa00a298e925a573e090194c42ded29d2",
+      "dataSHA256": "872a236bae33d5ba077f7fa812388dee8e99ae7eab267e615d19c7a6de8ea868",
+      "bytes": 24426,
+      "wasmOffset": 4732289,
+      "memoryOffset": 1270096,
+      "archiveOffset": 11135793,
+      "adobeSource": "cmap-resources/Adobe-GB1-6/CMap/GBK2K-H",
+      "adobeSHA256": "7d945768331212eadca4a9c35390405efa72cf1be7f064cef170aa68cdab0be9",
+      "adobeCopyright": [
+        "Copyright 1990-2023 Adobe. All rights reserved."
+      ],
+      "entries": 22119,
+      "directMatching": 22119,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "GB1",
+      "array": "kGBK2K_H_5_DWord",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/GB1/GBK2K-H_5.cpp",
+      "sourceSHA256": "289fbbc5003a750cd34e96586d21232aa00a298e925a573e090194c42ded29d2",
+      "dataSHA256": "0b2393d3439b2ba577b5504665297a303a6e3feb551a7bb563ffd91cc4ee296f",
+      "bytes": 8136,
+      "wasmOffset": 4756721,
+      "memoryOffset": 1294528,
+      "archiveOffset": 11160227,
+      "adobeSource": "cmap-resources/Adobe-GB1-6/CMap/GBK2K-H",
+      "adobeSHA256": "7d945768331212eadca4a9c35390405efa72cf1be7f064cef170aa68cdab0be9",
+      "adobeCopyright": [
+        "Copyright 1990-2023 Adobe. All rights reserved."
+      ],
+      "entries": 8105,
+      "directMatching": 8105,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "GB1",
+      "array": "kGBK2K_V_5",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/GB1/GBK2K-V_5.cpp",
+      "sourceSHA256": "40577316d57fe78b675af90fb4547852c4d3114336480221c5cffde9fac6fe55",
+      "dataSHA256": "6a7e92510656890624f74afab1738d30709d0d130883bb359b2ba09ed7ffe1ee",
+      "bytes": 246,
+      "wasmOffset": 4764865,
+      "memoryOffset": 1302672,
+      "archiveOffset": 11168806,
+      "adobeSource": "cmap-resources/Adobe-GB1-6/CMap/GBK2K-V",
+      "adobeSHA256": "49e81ae0d4b7b35901fbaeff63558bb133d9d0398ac2d0e33fab75404ea71cd2",
+      "adobeCopyright": [
+        "Copyright 1990-2023 Adobe. All rights reserved."
+      ],
+      "entries": 57,
+      "directMatching": 57,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "GB1",
+      "array": "kGBKp_EUC_H_2",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/GB1/GBKp-EUC-H_2.cpp",
+      "sourceSHA256": "b76891989a21742304e86c87315d938845ee2c41d606407996b8d7c724eb9c04",
+      "dataSHA256": "09be58737947603fea0ad45cd7ba488c3ed2bddca05c3eaa5f4f4e401f3d9635",
+      "bytes": 24420,
+      "wasmOffset": 4765121,
+      "memoryOffset": 1302928,
+      "archiveOffset": 11169419,
+      "adobeSource": "cmap-resources/Adobe-GB1-6/CMap/GBKp-EUC-H",
+      "adobeSHA256": "d6ef0e6c393bd065f5b646b7dc87fe8df88f3608a9264fb5727b552418352d5a",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 22118,
+      "directMatching": 22118,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "GB1",
+      "array": "kGBKp_EUC_V_2",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/GB1/GBKp-EUC-V_2.cpp",
+      "sourceSHA256": "7943faf74e4120c63592fdc8b45a975bf146234994a64c7a82df5a5d1027e7db",
+      "dataSHA256": "f22ba3d039bc646a28d2cc7bfab1cae4a986cb687a3f81e1ca84dd8601829c5b",
+      "bytes": 120,
+      "wasmOffset": 4707601,
+      "memoryOffset": 1245408,
+      "archiveOffset": 11110019,
+      "adobeSource": "cmap-resources/Adobe-GB1-6/CMap/GBKp-EUC-V",
+      "adobeSHA256": "43c8fa12dcef0b1b584fdd077996fff388fc0e9a9d332e08556640ceefa9fa0e",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 36,
+      "directMatching": 36,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "GB1",
+      "array": "kGBpc_EUC_H_0",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/GB1/GBpc-EUC-H_0.cpp",
+      "sourceSHA256": "0082aae954aaca09e6db60bef51b0578b90f3d968392bdd3aff36ac39b8dba7f",
+      "dataSHA256": "127f0ebef4996d7198a2bee27f1c00f4416752b08144d30441a93ea17ce25a16",
+      "bytes": 546,
+      "wasmOffset": 4789678,
+      "memoryOffset": 1327488,
+      "archiveOffset": 11194702,
+      "adobeSource": "cmap-resources/Adobe-GB1-6/CMap/GBpc-EUC-H",
+      "adobeSHA256": "ec6132762b28650eb0c8483ea9387af39acb9d8aca432cb1e4f79a1058e1cd40",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 7706,
+      "directMatching": 7706,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "GB1",
+      "array": "kGBpc_EUC_V_0",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/GB1/GBpc-EUC-V_0.cpp",
+      "sourceSHA256": "7050257eecdcf52cefd7d32c986598ad1a76729cb94a551ff3b2e005af87c526",
+      "dataSHA256": "f22ba3d039bc646a28d2cc7bfab1cae4a986cb687a3f81e1ca84dd8601829c5b",
+      "bytes": 120,
+      "wasmOffset": 4707601,
+      "memoryOffset": 1245408,
+      "archiveOffset": 11110019,
+      "adobeSource": "cmap-resources/Adobe-GB1-6/CMap/GBpc-EUC-V",
+      "adobeSHA256": "5fec79fd4f5f95d7638a150eec9b551268b8c29103446f0eee26866769ff384f",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 36,
+      "directMatching": 36,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "GB1",
+      "array": "kUniGB_UCS2_H_4",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/GB1/UniGB-UCS2-H_4.cpp",
+      "sourceSHA256": "53df427bc919d63e2533deec7752988e6dfc282b20c1d97945a03e0b65b3833b",
+      "dataSHA256": "1f638d492600c1db918e374e6167d894366d280f069965651f49c34247ff9595",
+      "bytes": 82950,
+      "wasmOffset": 4790362,
+      "memoryOffset": 1328176,
+      "archiveOffset": 11196111,
+      "adobeSource": "cmap-resources/Adobe-GB1-6/CMap/UniGB-UCS2-H",
+      "adobeSHA256": "d2b100a68c016190347c6e0ecee3e7d6d1accd7395d7e803bf88b7ffef156725",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 28840,
+      "directMatching": 28840,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "GB1",
+      "array": "kUniGB_UCS2_V_4",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/GB1/UniGB-UCS2-V_4.cpp",
+      "sourceSHA256": "58119d91ae76aef1477b2cc8f6a9b4dde6f6675716e03009a0b41abc15185208",
+      "dataSHA256": "1dcc75563a09d89941de2910304cedd8da8fe3e39329daca95935bd6a517aaf1",
+      "bytes": 144,
+      "wasmOffset": 4873321,
+      "memoryOffset": 1411136,
+      "archiveOffset": 11279438,
+      "adobeSource": "cmap-resources/Adobe-GB1-6/CMap/UniGB-UCS2-V",
+      "adobeSHA256": "d94d2e56a9a5cb89e0a68c31eba1ff40aa604b3a504be844c67de64af64eec96",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 36,
+      "directMatching": 36,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "Japan1",
+      "array": "k83pv_RKSJ_H_1",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/Japan1/83pv-RKSJ-H_1.cpp",
+      "sourceSHA256": "acdcf79daa03f864dbccf49bde1feb14f23df305381069056c3333a25f89b44a",
+      "dataSHA256": "90a4b03b46fe7a16908140bedbcec7b7aca1bab531e1c56b8474802d0a7e6168",
+      "bytes": 1332,
+      "wasmOffset": 4873465,
+      "memoryOffset": 1411280,
+      "archiveOffset": 11279958,
+      "adobeSource": "cmap-resources/Adobe-Japan1-7/CMap/83pv-RKSJ-H",
+      "adobeSHA256": "77f7a0f11fe2ee160baa6446b47b8a66cda41aac4ab777fb92c192198a521377",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 7990,
+      "directMatching": 7990,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "Japan1",
+      "array": "k90ms_RKSJ_H_2",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/Japan1/90ms-RKSJ-H_2.cpp",
+      "sourceSHA256": "cb21296cf3234218465e2c781a436eba4713db62fc3d70e5ff50b1b849c48830",
+      "dataSHA256": "a41a6947cc97f9067d8eae16f32369be5188759314747cd580c0c0fa418aa8aa",
+      "bytes": 1026,
+      "wasmOffset": 4874806,
+      "memoryOffset": 1412624,
+      "archiveOffset": 11281664,
+      "adobeSource": "cmap-resources/Adobe-Japan1-7/CMap/90ms-RKSJ-H",
+      "adobeSHA256": "e0b104bcc8dfb3c2d3e025e12c59182d7e0ee1b5df6f55bc8550d4b3fc83ecd3",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 7883,
+      "directMatching": 7883,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "Japan1",
+      "array": "k90ms_RKSJ_V_2",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/Japan1/90ms-RKSJ-V_2.cpp",
+      "sourceSHA256": "afb71fc2ae14e33f48a83159b27e5f74db20a13f51c37bdf2731ae8ae30a7aba",
+      "dataSHA256": "634f52493879ee006b46be33af1c5c03c2a729ebaf2e18d767a25e023450fa78",
+      "bytes": 468,
+      "wasmOffset": 4875841,
+      "memoryOffset": 1413664,
+      "archiveOffset": 11283064,
+      "adobeSource": "cmap-resources/Adobe-Japan1-7/CMap/90ms-RKSJ-V",
+      "adobeSHA256": "a588f7d20d0c8dbf09693480e62bf3ab80b7453858e4425d4b47650d48e7757b",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 110,
+      "directMatching": 110,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "Japan1",
+      "array": "k90msp_RKSJ_H_2",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/Japan1/90msp-RKSJ-H_2.cpp",
+      "sourceSHA256": "b7f3502a1c56fa37ab20729d9d2a17ac086cea571ff09d9d4d9f09dd049c7bb1",
+      "dataSHA256": "1f3e0e6b02b65622273e7a968bd31afa20531d74bab917e30bb06cc8c9462cd8",
+      "bytes": 1020,
+      "wasmOffset": 4876318,
+      "memoryOffset": 1414144,
+      "archiveOffset": 11283906,
+      "adobeSource": "cmap-resources/Adobe-Japan1-7/CMap/90msp-RKSJ-H",
+      "adobeSHA256": "10b15c3b208d35f9b2764b0dd00e52de59170aa3f102387e7c388dfaa2290fc0",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 7883,
+      "directMatching": 7883,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "Japan1",
+      "array": "k90msp_RKSJ_V_2",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/Japan1/90msp-RKSJ-V_2.cpp",
+      "sourceSHA256": "3270d5b0ad69471e9f5891a59a4dbbe8d7f96e340b43004756e7a9f9efead336",
+      "dataSHA256": "634f52493879ee006b46be33af1c5c03c2a729ebaf2e18d767a25e023450fa78",
+      "bytes": 468,
+      "wasmOffset": 4875841,
+      "memoryOffset": 1413664,
+      "archiveOffset": 11283064,
+      "adobeSource": "cmap-resources/Adobe-Japan1-7/CMap/90msp-RKSJ-V",
+      "adobeSHA256": "05b5adf56096c0f1baeb267ec63f4018c85e3c3cff01f3457ffa10672a225c09",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 110,
+      "directMatching": 110,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "Japan1",
+      "array": "k90pv_RKSJ_H_1",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/Japan1/90pv-RKSJ-H_1.cpp",
+      "sourceSHA256": "0f10d29c0251024e4e52e06840a196fd142705e957babd1515dfc63125567f6e",
+      "dataSHA256": "9e7ba1f4042a6bd9b59e45f5dea3c80835d50d9a113a73036d89df4cb3f1623c",
+      "bytes": 1578,
+      "wasmOffset": 4877819,
+      "memoryOffset": 1415648,
+      "archiveOffset": 11286146,
+      "adobeSource": "cmap-resources/Adobe-Japan1-7/CMap/90pv-RKSJ-H",
+      "adobeSHA256": "bda3f87262c61ef5a34097737f7306fb160d769f357b72ad251d11384a3848d2",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 7355,
+      "directMatching": 7355,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "Japan1",
+      "array": "kAdd_RKSJ_H_1",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/Japan1/Add-RKSJ-H_1.cpp",
+      "sourceSHA256": "77e6a6f966dc33eca40bafdbc5a7db7cbb461eeac11eb2fb516df753e293eccd",
+      "dataSHA256": "a4203a8a79ab7b48491bd7fd6f87cb008f5efbf5d1dddbfba2a8bdac18a7d0fd",
+      "bytes": 3810,
+      "wasmOffset": 4879403,
+      "memoryOffset": 1417232,
+      "archiveOffset": 11288098,
+      "adobeSource": "cmap-resources/Adobe-Japan1-7/CMap/Add-RKSJ-H",
+      "adobeSHA256": "630d4689f3d17000208452c855d9360dc1f769f102b7d29c17ea11973b28aaa7",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 7342,
+      "directMatching": 7342,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "Japan1",
+      "array": "kAdd_RKSJ_V_1",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/Japan1/Add-RKSJ-V_1.cpp",
+      "sourceSHA256": "44d66f34bc3dcd5f10ce05f6fa77afc03dae2a968aadd3e96fde5cb71e33254e",
+      "dataSHA256": "b70fb08ac8408bb30a962fa45b031620e33024eab0d1b43598e6837e2d4fdb91",
+      "bytes": 342,
+      "wasmOffset": 4883222,
+      "memoryOffset": 1421056,
+      "archiveOffset": 11292280,
+      "adobeSource": "cmap-resources/Adobe-Japan1-7/CMap/Add-RKSJ-V",
+      "adobeSHA256": "5664073e91e61009d72d5f007207f29bb8561c05939f3b185909ab92424bf039",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 86,
+      "directMatching": 86,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "Japan1",
+      "array": "kJapan1CID2Unicode_4",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/Japan1/Adobe-Japan1-UCS2_4.inc",
+      "sourceSHA256": "fdcd2bd160ca9fadb67d014382062c4cac1fb0ecea07324c3cc11d340361e116",
+      "dataSHA256": "ee47b35622c5c7e4bd23e04fa9968a37c7c09ff01f6ce8547c80de7641f803ed",
+      "bytes": 30888,
+      "wasmOffset": -1,
+      "memoryOffset": 1003040,
+      "archiveOffset": 10801654,
+      "adobeSource": "mapping-resources-pdf/pdf2unicode/Adobe-Japan1-UCS2",
+      "adobeSHA256": "6a9693361647a37996312cc57071bb79f8c06411207be7c730a83fda1254cd82",
+      "adobeCopyright": [
+        "Copyright 1990-2023 Adobe. All rights reserved."
+      ],
+      "entries": 15444,
+      "directMatching": 13113,
+      "directMissing": 0,
+      "directDifferent": 2331
+    },
+    {
+      "collection": "Japan1",
+      "array": "kEUC_H_1",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/Japan1/EUC-H_1.cpp",
+      "sourceSHA256": "4155649448a01f3f7a1013ddc3059da56eb3b52f78d65f74963e6a4fad19c0a2",
+      "dataSHA256": "c358526d2a3f2700842253aa91d0eca2413a36c2dd843a6374863309c465be12",
+      "bytes": 720,
+      "wasmOffset": 4883573,
+      "memoryOffset": 1421408,
+      "archiveOffset": 11292994,
+      "adobeSource": "cmap-resources/Adobe-Japan1-7/CMap/EUC-H",
+      "adobeSHA256": "5cceeaf017e9f813079bbc17d8e750072e50042a01e521c9f9c18efabd596cba",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 7038,
+      "directMatching": 7038,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "Japan1",
+      "array": "kEUC_V_1",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/Japan1/EUC-V_1.cpp",
+      "sourceSHA256": "b7952135249a529d3fadc5914edd2efd48257e7b5a829e10421cb5b80a21f9e0",
+      "dataSHA256": "0656591a2d0733e7eb1997853fec9b6c28cd402097048ce9173764ffd35adcce",
+      "bytes": 162,
+      "wasmOffset": 4884293,
+      "memoryOffset": 1422128,
+      "archiveOffset": 11294074,
+      "adobeSource": "cmap-resources/Adobe-Japan1-7/CMap/EUC-V",
+      "adobeSHA256": "d35c5ce976385980244040037152d92d321b738bca885ad0976c10658cd0acab",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 53,
+      "directMatching": 53,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "Japan1",
+      "array": "kExt_RKSJ_H_2",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/Japan1/Ext-RKSJ-H_2.cpp",
+      "sourceSHA256": "fd633d05210e0859d695705f089bc28deee0127e7cd83604d4304e24324641aa",
+      "dataSHA256": "30d6328b04b54fdff64b931689b1b6e5e5bf0f3b5c9bf8d011228c98549c5147",
+      "bytes": 3990,
+      "wasmOffset": 4884464,
+      "memoryOffset": 1422304,
+      "archiveOffset": 11294596,
+      "adobeSource": "cmap-resources/Adobe-Japan1-7/CMap/Ext-RKSJ-H",
+      "adobeSHA256": "00cd02206daf64e633d1c13b979fb20652a554d87fd9f2f0ca94065156ea8b71",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 7776,
+      "directMatching": 7776,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "Japan1",
+      "array": "kExt_RKSJ_V_2",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/Japan1/Ext-RKSJ-V_2.cpp",
+      "sourceSHA256": "1ee275ac4941533e6af9639f1a54da57ab0d4a1d7d06aec6d4fb4b5d89b0fdd0",
+      "dataSHA256": "6b9440aefcca4daaec98666ff22e1a466fd45e9b127e654663e21b5ac0e523bd",
+      "bytes": 234,
+      "wasmOffset": 4888463,
+      "memoryOffset": 1426304,
+      "archiveOffset": 11298958,
+      "adobeSource": "cmap-resources/Adobe-Japan1-7/CMap/Ext-RKSJ-V",
+      "adobeSHA256": "8a84926990144b043f2e5ebda194bf3560cc5f29096cafab8a6079a9d86e2d6b",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 80,
+      "directMatching": 80,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "Japan1",
+      "array": "kH_1",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/Japan1/H_1.cpp",
+      "sourceSHA256": "f20262793ee08466f9d0c69c6af3ffa2d26307700391d7d9e04fe5a7a3829161",
+      "dataSHA256": "ec21e52e6ded5742d3b1428b56ec7f187bccc7bd4bbd3f050c568c8f188923bf",
+      "bytes": 708,
+      "wasmOffset": 4888703,
+      "memoryOffset": 1426544,
+      "archiveOffset": 11299564,
+      "adobeSource": "cmap-resources/Adobe-Japan1-7/CMap/H",
+      "adobeSHA256": "f90323c3fd16e107b02c888167739f210af7144beba1bda83949069535db3346",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 6879,
+      "directMatching": 6879,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "Japan1",
+      "array": "kUniJIS_UCS2_HW_H_4",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/Japan1/UniJIS-UCS2-HW-H_4.cpp",
+      "sourceSHA256": "bbc299aa1d98a0b637f96d6d31e3f8a0626bbbe8b40c3e2335a153d73960ee71",
+      "dataSHA256": "9e3390d9385543bee057de5a4d9bdb251698ec70dcf79db5ce0cdca7cbda8188",
+      "bytes": 24,
+      "wasmOffset": 4889421,
+      "memoryOffset": 1427264,
+      "archiveOffset": 11300623,
+      "adobeSource": "cmap-resources/Adobe-Japan1-7/CMap/UniJIS-UCS2-HW-H",
+      "adobeSHA256": "782f9d14dffa2a538302c8aa02b7d4650ff41d3bbe49215546c66a786be92bed",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 96,
+      "directMatching": 96,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "Japan1",
+      "array": "kUniJIS_UCS2_HW_V_4",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/Japan1/UniJIS-UCS2-HW-V_4.cpp",
+      "sourceSHA256": "094cbc28f0d1e9bb2164b7ffb58bd52779c34dfc5d54ac7900fb885470f2327a",
+      "dataSHA256": "5b14d6437b56a12f76650e0c474e69b5eb816c338822bc08f4e391146b869c2c",
+      "bytes": 1194,
+      "wasmOffset": 4889453,
+      "memoryOffset": 1427296,
+      "archiveOffset": 11301030,
+      "adobeSource": "cmap-resources/Adobe-Japan1-7/CMap/UniJIS-UCS2-HW-V",
+      "adobeSHA256": "eb1fe9bd104770efb0fda13b211fee88cc5487a653e5cdf6d89bb782336e7673",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 347,
+      "directMatching": 347,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "Japan1",
+      "array": "kUniJIS_UCS2_H_4",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/Japan1/UniJIS-UCS2-H_4.cpp",
+      "sourceSHA256": "f4997a19c1866c2fe0795eb836bc353144a925b9a4c00c22cf19f249a9d51cc0",
+      "dataSHA256": "de3c2371186de3add5dc79a343984a11ce2fc9fd49e7f8dd60ef1937c9f64864",
+      "bytes": 39088,
+      "wasmOffset": 4890653,
+      "memoryOffset": 1428496,
+      "archiveOffset": 11302609,
+      "adobeSource": "cmap-resources/Adobe-Japan1-7/CMap/UniJIS-UCS2-H",
+      "adobeSHA256": "05d064e6b373edf83890e26d7d2a2339482fad265eaf0a2b92ab528af33b5a54",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 9772,
+      "directMatching": 9772,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "Japan1",
+      "array": "kUniJIS_UCS2_V_4",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/Japan1/UniJIS-UCS2-V_4.cpp",
+      "sourceSHA256": "172809e8505ca4210882d27c2fc40ccc17b918c89c665387ffeb09287c971a80",
+      "dataSHA256": "5edca7c2638d47029ec8c3dbf37f333e005adce597e822fb7e25ebaa5c9f1563",
+      "bytes": 1004,
+      "wasmOffset": 4929741,
+      "memoryOffset": 1467584,
+      "archiveOffset": 11342076,
+      "adobeSource": "cmap-resources/Adobe-Japan1-7/CMap/UniJIS-UCS2-V",
+      "adobeSHA256": "b487b2602348ef9c69222fd1a82cd45eea4f756d98e974b94183390c9bd8b6c3",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 251,
+      "directMatching": 251,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "Japan1",
+      "array": "kV_1",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/Japan1/V_1.cpp",
+      "sourceSHA256": "02fa1dcd772d5db81deb20b566d105dfb22aec711fa13992815e907629d37cdd",
+      "dataSHA256": "fb682311cf2d94a1822e00901d10245101492a26700497fde604c2a4c59f49e7",
+      "bytes": 162,
+      "wasmOffset": 4930749,
+      "memoryOffset": 1468592,
+      "archiveOffset": 11343458,
+      "adobeSource": "cmap-resources/Adobe-Japan1-7/CMap/V",
+      "adobeSHA256": "1ccdbf3451794ddb929a9e2e43f562b20a8d9de5ec44174317c8a149ab498aa1",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 53,
+      "directMatching": 53,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "Korea1",
+      "array": "kKorea1CID2Unicode_2",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/Korea1/Adobe-Korea1-UCS2_2.inc",
+      "sourceSHA256": "1fdfd6ddb8c8671fca64ca1f7f118b6946dcdd277b517ce64b323a6d4fbc68f2",
+      "dataSHA256": "501dcc3d25502d1d49cf7493b06454236c7b941df924586a4a8a2c294307bbfb",
+      "bytes": 36704,
+      "wasmOffset": -1,
+      "memoryOffset": 1034160,
+      "archiveOffset": 10832779,
+      "adobeSource": "mapping-resources-pdf/pdf2unicode/Adobe-Korea1-UCS2",
+      "adobeSHA256": "45bcf869acdcec2507f75836919e589e7137b9f9dbaa8e4975747035024248ef",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 18352,
+      "directMatching": 17539,
+      "directMissing": 276,
+      "directDifferent": 537
+    },
+    {
+      "collection": "Korea1",
+      "array": "kKSC_EUC_H_0",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/Korea1/KSC-EUC-H_0.cpp",
+      "sourceSHA256": "e08292f8aac1526cdbd04b79ed88362dea0d0207f07a264a365d4f0f16b687d9",
+      "dataSHA256": "de5b8de5635da76586087a4e0680c454c7149ca8f2528656630c242204ce80ae",
+      "bytes": 2802,
+      "wasmOffset": 4930920,
+      "memoryOffset": 1468768,
+      "archiveOffset": 11343972,
+      "adobeSource": "cmap-resources/Adobe-Korea1-2/CMap/KSC-EUC-H",
+      "adobeSHA256": "90e9250027a7a84fc7a2542f91fe61e3a71299214aaa75c617e12a55dfaa0943",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 8318,
+      "directMatching": 8318,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "Korea1",
+      "array": "kKSC_EUC_V_0",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/Korea1/KSC-EUC-V_0.cpp",
+      "sourceSHA256": "02b062f4b8565e93fa65ccc40da7220470f55a5395adfe13735927fa79843637",
+      "dataSHA256": "9927acf335166fde8c6d129d698e8ad84623ad2a4bde8ac4e8da42fdf03e8e60",
+      "bytes": 96,
+      "wasmOffset": 4933731,
+      "memoryOffset": 1471584,
+      "archiveOffset": 11347143,
+      "adobeSource": "cmap-resources/Adobe-Korea1-2/CMap/KSC-EUC-V",
+      "adobeSHA256": "a51f69ff435ff83b3c200b2043572492be05ac08e98f4662f3938b3f6a1b9a6c",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 39,
+      "directMatching": 39,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "Korea1",
+      "array": "kKSCms_UHC_HW_H_1",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/Korea1/KSCms-UHC-HW-H_1.cpp",
+      "sourceSHA256": "ba57cac3374e92f9a24f6e4b9054cdb27f8610a3e147378b140100fbbf9f48d5",
+      "dataSHA256": "ab74ae957b9f428adb35dc5649164ae93d2403cb11b7a0bf35796d4ebd575610",
+      "bytes": 4050,
+      "wasmOffset": 4933827,
+      "memoryOffset": 1471680,
+      "archiveOffset": 11347608,
+      "adobeSource": "cmap-resources/Adobe-Korea1-2/CMap/KSCms-UHC-HW-H",
+      "adobeSHA256": "129c4892d7d21a5f188af469d06673994c9395bd61c33987a0652261d27a7f7b",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 17140,
+      "directMatching": 17140,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "Korea1",
+      "array": "kKSCms_UHC_HW_V_1",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/Korea1/KSCms-UHC-HW-V_1.cpp",
+      "sourceSHA256": "52fa8513291b8a854abc436bb7c37f6e591388bd8a866e048baa67798cef32bf",
+      "dataSHA256": "9927acf335166fde8c6d129d698e8ad84623ad2a4bde8ac4e8da42fdf03e8e60",
+      "bytes": 96,
+      "wasmOffset": 4933731,
+      "memoryOffset": 1471584,
+      "archiveOffset": 11347143,
+      "adobeSource": "cmap-resources/Adobe-Korea1-2/CMap/KSCms-UHC-HW-V",
+      "adobeSHA256": "b6052023250b12413fe7ac8552d64362720374df3c0d1beb2406922856a504fa",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 39,
+      "directMatching": 39,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "Korea1",
+      "array": "kKSCms_UHC_H_1",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/Korea1/KSCms-UHC-H_1.cpp",
+      "sourceSHA256": "ee192841faacdd9d805408dc01073de93e8fc484808f0c39f03b165c8eb30e67",
+      "dataSHA256": "807922c2233b2e6956fbdd53102607bade8f64e49ae476b566db0d8396bf4cdc",
+      "bytes": 4050,
+      "wasmOffset": 4937982,
+      "memoryOffset": 1475840,
+      "archiveOffset": 11352512,
+      "adobeSource": "cmap-resources/Adobe-Korea1-2/CMap/KSCms-UHC-H",
+      "adobeSHA256": "f3e3719b2db01f1c27e5f8b85cfec0d6f018239fb999cd03bbe10084a9f4645a",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 17140,
+      "directMatching": 17140,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "Korea1",
+      "array": "kKSCms_UHC_V_1",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/Korea1/KSCms-UHC-V_1.cpp",
+      "sourceSHA256": "a8301c9c16cfed587adfe82250d26b15d0d8bd5c238045bd28b996fe09b51206",
+      "dataSHA256": "9927acf335166fde8c6d129d698e8ad84623ad2a4bde8ac4e8da42fdf03e8e60",
+      "bytes": 96,
+      "wasmOffset": 4933731,
+      "memoryOffset": 1471584,
+      "archiveOffset": 11347143,
+      "adobeSource": "cmap-resources/Adobe-Korea1-2/CMap/KSCms-UHC-V",
+      "adobeSHA256": "1ca4c9a90aa3079ffdc8ceb7e288f034d0afbc7142a7fae705416368fc581186",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 39,
+      "directMatching": 39,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "Korea1",
+      "array": "kKSCpc_EUC_H_0",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/Korea1/KSCpc-EUC-H_0.cpp",
+      "sourceSHA256": "2abf888bb15790d0e5b0e20990cb7111a25588e824e661301473c9903a575871",
+      "dataSHA256": "c4fad45cc1d91ebe88ecea3bd371199581aa645815fb26d1a00170d3a8b3d08f",
+      "bytes": 3054,
+      "wasmOffset": 4942138,
+      "memoryOffset": 1480000,
+      "archiveOffset": 11357404,
+      "adobeSource": "cmap-resources/Adobe-Korea1-2/CMap/KSCpc-EUC-H",
+      "adobeSHA256": "6d2ec35d3aad68c4cba6d93849d8b7b9b8c34572c50b7361ccb6bf338c36f330",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 9463,
+      "directMatching": 9463,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "Korea1",
+      "array": "kUniKS_UCS2_H_1",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/Korea1/UniKS-UCS2-H_1.cpp",
+      "sourceSHA256": "77dce09ce783c6064a7311bb1c6da29e1f0ae68e1bdc1ea9b08a9b3f4b354b8f",
+      "dataSHA256": "121aadcb2b582367b525309ddc69d005501a9da67cca57f5d0585a76d52f340d",
+      "bytes": 50364,
+      "wasmOffset": 4945194,
+      "memoryOffset": 1483056,
+      "archiveOffset": 11360833,
+      "adobeSource": "cmap-resources/Adobe-Korea1-2/CMap/UniKS-UCS2-H",
+      "adobeSHA256": "bb28e3e84154f49c311128a5700cc0187ce4957b10f18dee88089002db7e5501",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 17326,
+      "directMatching": 17326,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "Korea1",
+      "array": "kUniKS_UCS2_V_1",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/Korea1/UniKS-UCS2-V_1.cpp",
+      "sourceSHA256": "847e09fe06c0ae8ebce70a25b3f53ecd22097bd71b6fdc0779b6b1c1f01cc238",
+      "dataSHA256": "6d75ca8dfd0f2c876d99c98c140e2249373ca3b2c2aca6a04b133a41a012b72d",
+      "bytes": 108,
+      "wasmOffset": 4995562,
+      "memoryOffset": 1533424,
+      "archiveOffset": 11411573,
+      "adobeSource": "cmap-resources/Adobe-Korea1-2/CMap/UniKS-UCS2-V",
+      "adobeSHA256": "76c08c4aace48d92a252e686f9d748ebde009337b59361ec286c4bdc037e5933",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 38,
+      "directMatching": 38,
+      "directMissing": 0,
+      "directDifferent": 0
+    },
+    {
+      "collection": "Korea1",
+      "array": "kUniKS_UTF16_H_0",
+      "source": "upstream/pdfium/core/fpdfapi/cmaps/Korea1/UniKS-UTF16-H_0.cpp",
+      "sourceSHA256": "ff87fc216aefe5ccbeac9c38dc817b7cb1dedb3b468f4b3a838fb42d95320e7d",
+      "dataSHA256": "07d68ddaa6ea319e511cf7c03883759a01c542980d63f1afc37876c94f757dd3",
+      "bytes": 632,
+      "wasmOffset": 4995674,
+      "memoryOffset": 1533536,
+      "archiveOffset": 11412056,
+      "adobeSource": "cmap-resources/Adobe-Korea1-2/CMap/UniKS-UTF16-H",
+      "adobeSHA256": "0a1dc38d8dd4e1f55b5a3ab978a2b091109f88f4d08587bbb7864370cda8cfd5",
+      "adobeCopyright": [
+        "Copyright 1990-2019 Adobe. All rights reserved."
+      ],
+      "entries": 158,
+      "directMatching": 158,
+      "directMissing": 0,
+      "directDifferent": 0
+    }
+  ],
+  "pending": [
+    "Historical PDFium build commit, complete link inputs and corresponding source",
+    "Five CMap arrays differ in direct comparison with current Adobe reference data; exact historic Adobe data origin and other embedded glyph data",
+    "Original CP1252 permission and combined WinAnsi data redistribution review",
+    "Legal review of derived Unicode data and full corresponding source",
+    "AGL/AGLFN is reference only; no direct runtime dependency proven"
+  ]
+}
