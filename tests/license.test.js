@@ -31,7 +31,7 @@ function evidenceFixture(dir){
   const save=()=>writeFileSync(manifest,JSON.stringify(doc));const repack=()=>{execFileSync('tar',['-czf',archive,'-C',dir,'fixture-pdfium']);doc.sha256=hash(readFileSync(archive));save();};repack();return {doc,save,repack,manifest,src,inv};
 }
 test('release evidence fails closed for missing, wrong version, partial review or wrong hash',()=>fixture(dir=>{
-  assert.equal(sourceEvidence(dir).status,'pending');const {doc,save,manifest}=evidenceFixture(dir);const version=doc.version,sha=doc.sha256;
+  assert.equal(sourceEvidence(dir).status,'hub-review');const {doc,save,manifest}=evidenceFixture(dir);const version=doc.version,sha=doc.sha256;
   assert.equal(sourceEvidence(dir,manifest).pdfiumFontReview.matchedFonts,16);
   doc.version='wrong';save();assert.throws(()=>sourceEvidence(dir,manifest),/Wrong release/);doc.version=version;
   doc.review[requiredReview[0]]=false;save();assert.throws(()=>sourceEvidence(dir,manifest),/Pending review/);doc.review[requiredReview[0]]=true;
@@ -52,7 +52,7 @@ test('exact-source gate rejects changed arrays, missing source, wrong attributio
   rmSync(path);repack();assert.throws(()=>sourceEvidence(dir,manifest),/Missing\/unreadable exact PDFium source/);
   writeFileSync(path,original);writeFileSync(join(src,'LICENSE'),'wrong license');repack();assert.throws(()=>sourceEvidence(dir,manifest),/BSD terms differ/);
 }));
-test('artifact writer verifies reviewed PDFium payload, generates legal files without treating build as publication approval',()=>{const d=mkdtempSync(join(tmpdir(),'pdf-artifacts-'));try{mkdirSync(join(d,'assets'));writeFileSync(join(d,'index.html'),'synthetic Vite output for artifact contract only');writeFileSync(join(d,'assets/app.js'),dataBanner(rootDir)+'\nconst encodings='+JSON.stringify(replacementEncoding(rootDir))+';');writeFileSync(join(d,'assets/pdfium.wasm'),replacementWasm(rootDir,policy));writeArtifacts(rootDir,d);assert.equal(release(rootDir,d).status,'pending');assert.deepEqual(release(rootDir,d).unresolved,policy.legalUnresolved);const source=execFileSync('tar',['-tzf',join(d,'source.tar.gz')],{encoding:'utf8'}).trim().split('\n').sort();assert.deepEqual(source,[...policy.sourceFiles].sort());for(const path of policy.sourceFiles)assert.deepEqual(execFileSync('tar',['-xOzf',join(d,'source.tar.gz'),path]),readFileSync(join(rootDir,path)));assert.match(readFileSync(join(d,'legal.html'),'utf8'),new RegExp(`v${json(rootDir,'package.json').version.replaceAll('.','\\.')}`));assert.match(readFileSync(join(d,'license-index.html'),'utf8'),/pdfium-third-party/);assert.equal(json(d,'sbom.spdx.json').packages.find(p=>p.name==='PDFium').versionInfo,'chromium/8046');const sbom=json(d,'sbom.spdx.json');assert.equal(sbom.packages.find(p=>p.SPDXID==='SPDXRef-PDFium-Embedded-Fonts').licenseDeclared,'BSD-3-Clause');assert.match(readFileSync(join(d,'legal.html'),'utf8'),/pdfium-embedded-fonts/);const notice=join(d,fontNoticePath);writeFileSync(notice,'tampered');const entry=sbom.files.find(f=>f.fileName==='./'+fontNoticePath);for(const c of entry.checksums)c.checksumValue=hash(readFileSync(notice),c.algorithm.toLowerCase());writeFileSync(join(d,'sbom.spdx.json'),JSON.stringify(sbom));assert.throws(()=>release(rootDir,d),/Changed embedded font disclosure/);cpSync(join(rootDir,fontNoticePath),notice);for(const c of entry.checksums)c.checksumValue=hash(readFileSync(notice),c.algorithm.toLowerCase());writeFileSync(join(d,'sbom.spdx.json'),JSON.stringify(sbom));const fontIndex=sbom.packages.findIndex(p=>p.SPDXID==='SPDXRef-PDFium-Embedded-Fonts');const fontComponent=sbom.packages.splice(fontIndex,1)[0];writeFileSync(join(d,'sbom.spdx.json'),JSON.stringify(sbom));assert.throws(()=>release(rootDir,d),/Embedded font SBOM mismatch/);sbom.packages.splice(fontIndex,0,fontComponent);writeFileSync(join(d,'sbom.spdx.json'),JSON.stringify(sbom));writeFileSync(join(d,'assets/pdfium.wasm'),'changed');assert.throws(()=>release(rootDir,d),/Payload hash mismatch/);}finally{rmSync(d,{recursive:true,force:true});}});
+test('artifact writer verifies reviewed PDFium payload, generates legal files without treating build as publication approval',()=>{const d=mkdtempSync(join(tmpdir(),'pdf-artifacts-'));try{mkdirSync(join(d,'assets'));writeFileSync(join(d,'index.html'),'synthetic Vite output for artifact contract only');writeFileSync(join(d,'assets/app.js'),dataBanner(rootDir)+'\nconst encodings='+JSON.stringify(replacementEncoding(rootDir))+';');writeFileSync(join(d,'assets/pdfium.wasm'),replacementWasm(rootDir,policy));writeArtifacts(rootDir,d);assert.equal(release(rootDir,d).status,'hub-review');assert.deepEqual(release(rootDir,d).unresolved,policy.legalUnresolved);const source=execFileSync('tar',['-tzf',join(d,'source.tar.gz')],{encoding:'utf8'}).trim().split('\n').sort();assert.deepEqual(source,[...policy.sourceFiles].sort());for(const path of policy.sourceFiles)assert.deepEqual(execFileSync('tar',['-xOzf',join(d,'source.tar.gz'),path]),readFileSync(join(rootDir,path)));assert.match(readFileSync(join(d,'legal.html'),'utf8'),new RegExp(`v${json(rootDir,'package.json').version.replaceAll('.','\\.')}`));assert.match(readFileSync(join(d,'license-index.html'),'utf8'),/pdfium-third-party/);assert.equal(json(d,'sbom.spdx.json').packages.find(p=>p.name==='PDFium').versionInfo,'chromium/8046');const sbom=json(d,'sbom.spdx.json');assert.equal(sbom.packages.find(p=>p.SPDXID==='SPDXRef-PDFium-Embedded-Fonts').licenseDeclared,'BSD-3-Clause');assert.match(readFileSync(join(d,'legal.html'),'utf8'),/pdfium-embedded-fonts/);const notice=join(d,fontNoticePath);writeFileSync(notice,'tampered');const entry=sbom.files.find(f=>f.fileName==='./'+fontNoticePath);for(const c of entry.checksums)c.checksumValue=hash(readFileSync(notice),c.algorithm.toLowerCase());writeFileSync(join(d,'sbom.spdx.json'),JSON.stringify(sbom));assert.throws(()=>release(rootDir,d),/Changed embedded font disclosure/);cpSync(join(rootDir,fontNoticePath),notice);for(const c of entry.checksums)c.checksumValue=hash(readFileSync(notice),c.algorithm.toLowerCase());writeFileSync(join(d,'sbom.spdx.json'),JSON.stringify(sbom));const fontIndex=sbom.packages.findIndex(p=>p.SPDXID==='SPDXRef-PDFium-Embedded-Fonts');const fontComponent=sbom.packages.splice(fontIndex,1)[0];writeFileSync(join(d,'sbom.spdx.json'),JSON.stringify(sbom));assert.throws(()=>release(rootDir,d),/Embedded font SBOM mismatch/);sbom.packages.splice(fontIndex,0,fontComponent);writeFileSync(join(d,'sbom.spdx.json'),JSON.stringify(sbom));writeFileSync(join(d,'assets/pdfium.wasm'),'changed');assert.throws(()=>release(rootDir,d),/Payload hash mismatch/);}finally{rmSync(d,{recursive:true,force:true});}});
 
 test('SDK packaging checks integrity without separate release or QA flags',()=>{
   const make=readFileSync(join(rootDir,'Makefile'),'utf8');
@@ -110,10 +110,11 @@ test('release documents reflect package version, evidence schema and initial dev
   const read=name=>readFileSync(join(rootDir,name),'utf8');
   const readme=read('README.md'),qa=read('QA.md'),development=read('DEVELOPMENT.md');
   assert(readme.includes('`'+pkg.version+'`'));
-  assert(readme.includes('`'+pkg.version+'-r1`'));
+  const revision=read('Makefile').match(/^PKG_RELEASE:=([1-9][0-9]*)$/m)[1];
+  assert(readme.includes('`'+pkg.version+'-r'+revision+'`'));
   assert(read('CHANGELOG.md').startsWith('# Changelog\n\n## '+pkg.version+'\n'));
   assert(development.includes('Hub review'));
-  assert(policy.legalUnresolved.length>0);
+  assert.deepEqual(policy.legalUnresolved,[]);
   assert(!development.includes('PDF_STUDIO_SOURCE_MANIFEST'));
   for(const model of ['ipTIME AX3000SM','ipTIME AX3000SE','ipTIME A3004T','Xiaomi AX3000T']){
     assert(readme.includes(model));assert(qa.includes('| '+model+' | Included |'));assert(development.includes(model));
@@ -134,7 +135,10 @@ test('browser module gate rejects the original encoding and prebundled copies',(
 
 test('consolidated source references distinguish evidence from complete corresponding source',()=>{
   const source=sourceEvidence(rootDir),refs=source.sourceReferences;
-  assert.equal(source.status,'pending');
+  assert.equal(source.status,'hub-review');
+  assert.deepEqual(source.reviewNotes,policy.legalReviewNotes);
+  assert.equal(source.reviewNotes.items.length,2);
+  assert.match(source.reviewNotes.scope,/not been independently verified/);
   assert.deepEqual(source.unresolved,policy.legalUnresolved);
   assert.equal(refs.authoredArchive,'source.tar.gz');
   assert.equal(refs.authoredArchiveHashIndex,'frontend-provenance.json');
@@ -163,3 +167,11 @@ test('original PDFium WASM and inline WASM modules cannot be bundled',()=>{
   assert.throws(()=>checkBrowserModules(bundle('/a/node_modules/@hyzyla/pdfium/dist/pdfium.wasm.base64-B7PS-qOK.js')), /Original PDFium WASM/);
   assert.doesNotThrow(()=>checkBrowserModules(bundle('/a/node_modules/.cache/pdf-studio/pdfium-japan1.wasm?url')));
 });
+
+test('new unresolved items still produce pending Hub review status',()=>fixture(dir=>{
+  edit(dir,'license-policy.json',s=>{const p=JSON.parse(s);p.legalUnresolved=['new review item'];return JSON.stringify(p);});
+  const source=sourceEvidence(dir);
+  assert.equal(source.status,'pending');
+  assert.deepEqual(source.unresolved,['new review item']);
+  assert.deepEqual(source.reviewNotes,policy.legalReviewNotes);
+}));

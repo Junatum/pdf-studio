@@ -2,7 +2,7 @@
 
 ## Scope and status
 
-Technical notice review for 1.2.0, not a legal opinion or final redistribution approval. The original Japan1 table is replaced in the delivered WASM; two publication questions remain. Historical input comparisons are preserved below.
+Technical notice review for 1.2.0, not a legal opinion or final redistribution approval. The original Japan1 table is replaced in the delivered WASM; two uncertainties are recorded as nonblocking for the internal release workflow at the product owner’s direction (1.2.0-r2). Historical input comparisons are preserved below.
 
 The initial input was the supplied `hyzyla-pdfium-3.0.1.tgz`, not final redistribution approval. Archive SHA-256: `39bb49c299b7e89bebb9d1614ca2353f8d8772542d87ca6dd5ad8e3bb1ddfeca`. WASM SHA-256: `beeaf5bbff216d555fecec7cd486072838c4632a2272d31b52ef1fd05008fe7c`. The archive contains the MIT wrapper license, third-party notices, compiled JS and WASM; not the complete upstream build source. Its package manifest declares no runtime npm dependencies.
 
@@ -23,16 +23,16 @@ The original `THIRD_PARTY_NOTICES.md` identifies pdfium-lib 8046d, PDFium chromi
 | Exact historical PDFium build commit and linked inventory | Pending |
 | Full corresponding source and installation information | Pending |
 
-## Remaining decisions before public distribution
+## Product owner release-workflow decision (1.2.0-r2)
 
-The two entries in `license-policy.json` (`legalUnresolved`) are deliberately retained:
+Following the official Japan1 replacement, the product owner accepted the other two items for the release workflow. `legalUnresolved` is empty and the original two items are preserved in `legalReviewNotes` and the generated source index. This is an internal release-gate decision, not evidence that the historical build or complete corresponding source has been verified. The following technical limitations and applicable obligations remain documented:
 
 | Question | Evidence already available | What would resolve it |
 | --- | --- | --- |
 | Complete PDFium runtime inventory and source/build inputs | Official 8046d WASM matches npm; supplied notices list 15 upstream components. Successful run metadata and candidate source are available; detailed log is gone. | Establish an adequate inventory and source basis for the actual artifact, using upstream evidence or a new reviewed pinned build. The candidate is not asserted to be the exact historical build. |
 | Complete corresponding source and applicable installation information | Authored source archive, lock, recipe and upstream reference URLs are supplied. | Provide the corresponding source required by GPLv3 sections 1 and 6 for the actual distributed work and applicable installation information. Verify download access and version/hash correspondence. A reference URL, branch name or npm tarball is not automatically the complete source. |
 
-The build-inventory item is an unresolved technical/provenance question under this project's review policy, not a finding that an identified license prohibits commercial use. A missing historical CI log does not by itself violate a permissive license. Assess the scope of the actual license obligations, including GPL compatibility and source requirements, with the responsible reviewer; do not infer approval from a data match or clear unresolved items just to publish. No repeat download or macOS `gclient sync` is needed for the existing notices. If the existing artifact cannot be adequately supported, a pinned reviewed replacement build is an alternative without removing rendering features.
+The build-inventory item is an unresolved technical/provenance question under this project's review policy, not a finding that an identified license prohibits commercial use. A missing historical CI log does not by itself violate a permissive license. Assess the scope of the actual license obligations, including GPL compatibility and source requirements, with the responsible reviewer; the internal gate decision does not establish compliance or waive any obligation. No repeat download or macOS `gclient sync` is needed for the existing notices. If the existing artifact cannot be adequately supported, a pinned reviewed replacement build is an alternative without removing rendering features.
 
 Complete native security review, final build/preview/development tests, device acceptance and the common Hub review in QA.md. The optional archive audit checks evidence structure and certain bytes; it does not certify legal compliance or independently check public URL availability.
 

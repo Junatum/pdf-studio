@@ -2071,10 +2071,15 @@
       "sha256": "210b19e543130388c68654b7497e967119ce17145f66ab7d85688fbd70f08751"
     }
   },
-  "legalUnresolved": [
-    "PDF Studio: exact historical PDFium WASM build inputs and complete linked component inventory",
-    "PDF Studio: complete corresponding source access and applicable installation information"
-  ],
+  "legalUnresolved": [],
+  "legalReviewNotes": {
+    "decision": "owner-accepted-nonblocking-for-release-workflow",
+    "items": [
+      "PDF Studio: exact historical PDFium WASM build inputs and complete linked component inventory",
+      "PDF Studio: complete corresponding source access and applicable installation information"
+    ],
+    "scope": "Product owner accepted these remaining uncertainties for the internal release workflow after the Japan1 replacement. Historical inputs and complete corresponding source have not been independently verified; applicable license obligations remain."
+  },
   "japan1Replacement": {
     "sourceCommit": "2dd5e53fb74a01718b9dfd448a0d1cce6fff2aa5",
     "adobeVersion": "10.002",

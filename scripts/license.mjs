@@ -67,7 +67,7 @@ export function checkLicense(root=rootDir,{installed=true}={}){
   assert.deepEqual(files(root,'',true),[...policy.sourceFiles].sort(),'Unreviewed/missing source paths');
   for(const f of ['LICENSE','LICENSES/GPL-3.0-or-later.txt'])assert.equal(hash(readFileSync(join(root,f))),policy.gplSHA256,'Modified GPL text');
   for(const f of policy.sourceFiles.filter(f=>(/\.(?:js|mjs|css|html|yml)$/.test(f)||f==='Makefile')&&f!=='LICENSES/adobe-afm-MustRead.html'))assert(readFileSync(join(root,f),'utf8').includes('SPDX-License-Identifier: GPL-3.0-or-later'),`Missing SPDX header: ${f}`);
-  const make=readFileSync(join(root,'Makefile'),'utf8');assert.match(make,new RegExp(`^PKG_VERSION:=${pkg.version.replaceAll('.','\\.')}\\s*$`,'m'));assert.match(make,/^PKG_RELEASE:=1$/m);assert.match(make,/^PKG_LICENSE:=GPL-3\.0-or-later$/m);assert.match(make,/^PKGARCH:=all$/m);assert.match(make,/^  DEPENDS:=\+uhttpd$/m);
+  const make=readFileSync(join(root,'Makefile'),'utf8');assert.match(make,new RegExp(`^PKG_VERSION:=${pkg.version.replaceAll('.','\\.')}\\s*$`,'m'));assert.match(make,/^PKG_RELEASE:=[1-9][0-9]*$/m);assert.match(make,/^PKG_LICENSE:=GPL-3\.0-or-later$/m);assert.match(make,/^PKGARCH:=all$/m);assert.match(make,/^  DEPENDS:=\+uhttpd$/m);
   checkDataNotices(root,policy);
   checkJapan1Source(root,policy);
   checkFonts(root,policy,installed?readFileSync(join(root,'node_modules/@hyzyla/pdfium/dist/pdfium.wasm')):undefined);

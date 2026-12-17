@@ -29,14 +29,14 @@ function sourceReferences(root){
       {component:'Unicode Zapf Dingbats',status:'mapping-reference',url:'https://www.unicode.org/Public/MAPPINGS/VENDORS/ADOBE/zdingbat.txt'}
     ],
     npmBuildInputs:runtime.map(name=>{const {version,resolved,integrity}=lock.packages[`node_modules/${name}`];return {name,version,url:resolved,integrity};}),
-    scope:'Reference URLs and locked npm archives are not a verified complete corresponding-source offer. See the original notices and remaining review items.'
+    scope:'Reference URLs and locked npm archives are not a verified complete corresponding-source offer. See the original notices and recorded nonblocking review notes.'
   };
 }
 export function sourceEvidence(root=rootDir,manifest){
   const {version}=json(root,'package.json');
   if(!manifest){
-    const unresolved=json(root,'license-policy.json').legalUnresolved;
-    return {version,status:unresolved.length?'pending':'hub-review',message:'Final publication requires Hub review of licenses and corresponding source.',unresolved,sourceReferences:sourceReferences(root)};
+    const {legalUnresolved:unresolved,legalReviewNotes:reviewNotes}=json(root,'license-policy.json');
+    return {version,status:unresolved.length?'pending':'hub-review',message:'Final publication requires Hub review of licenses and corresponding source.',unresolved,reviewNotes,sourceReferences:sourceReferences(root)};
   }
   const doc=JSON.parse(readFileSync(manifest,'utf8'));
   assert.equal(doc.version,version,'Wrong release evidence version');
