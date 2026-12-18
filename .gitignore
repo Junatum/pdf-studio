@@ -4,6 +4,12 @@ public/pdf-assets/
 playwright-report/
 test-results/
 
+# Operating-system files
+.DS_Store
+.AppleDouble
+.LSOverride
+__MACOSX/
+
 # etc
 *.orig
 *.rej
