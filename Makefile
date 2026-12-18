@@ -3,7 +3,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=smartsafehub-app-pdf-studio
 PKG_VERSION:=1.2.0
-PKG_RELEASE:=2
+PKG_RELEASE:=3
 PKG_LICENSE:=GPL-3.0-or-later
 PKG_LICENSE_FILES:=source/LICENSES/GPL-3.0-or-later.txt source/LICENSES/THIRD_PARTY_NOTICES.md source/LICENSES/adobe-afm-MustRead.html source/LICENSES/adobe-afm-copyrights.txt source/LICENSES/adobe-afm-license.txt source/LICENSES/adobe-cmap-license.txt source/LICENSES/adobe-cmap-resource-notices.txt source/LICENSES/adobe-japan1-notice.txt source/LICENSES/adobe-mapping-license.txt source/LICENSES/encoding-symbol-notice.txt source/LICENSES/encoding-whatwg-notice.txt source/LICENSES/encoding-zapfdingbats-notice.txt source/LICENSES/fflate.txt source/LICENSES/pako-zlib.txt source/LICENSES/pako.txt source/LICENSES/pdf-lib-standard-fonts-readme.txt source/LICENSES/pdf-lib-standard-fonts.txt source/LICENSES/pdf-lib-upng.txt source/LICENSES/pdf-lib.txt source/LICENSES/pdfium-embedded-fonts.txt source/LICENSES/pdfium-third-party.md source/LICENSES/pdfium-wrapper.txt source/LICENSES/pdfkit-winansi-license.txt source/LICENSES/tslib-copyright.txt source/LICENSES/tslib.txt
 PKG_MAINTAINER:=SmartSafeHub Contributors

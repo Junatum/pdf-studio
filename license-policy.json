@@ -2076,9 +2076,9 @@
     "decision": "owner-accepted-nonblocking-for-release-workflow",
     "items": [
       "PDF Studio: exact historical PDFium WASM build inputs and complete linked component inventory",
-      "PDF Studio: complete corresponding source access and applicable installation information"
+      "PDF Studio: complete corresponding source scope and availability for the distributed work, including native PDFium and any applicable installation information beyond the tested app deployment"
     ],
-    "scope": "Product owner accepted these remaining uncertainties for the internal release workflow after the Japan1 replacement. Historical inputs and complete corresponding source have not been independently verified; applicable license obligations remain."
+    "scope": "Product owner accepted the remaining uncertainties as nonblocking for the internal release workflow after the Japan1 replacement. Owner-reported 1.2.0-r2 app source access, rebuild and modified app deployment are recorded; further historical log/attestation recovery is deferred. Historical native inputs and complete corresponding source have not been independently verified; applicable license obligations remain."
   },
   "japan1Replacement": {
     "sourceCommit": "2dd5e53fb74a01718b9dfd448a0d1cce6fff2aa5",
@@ -2096,5 +2096,105 @@
       "unrepresentable": 1047
     },
     "method": "pinned-wasm-active-data-segment-replacement-not-native-rebuild"
+  },
+  "sourceVerification": {
+    "recordedAt": "2026-12-18",
+    "verifiedPackage": "1.2.0-r2",
+    "evidenceBasis": "product-owner-provided command output and functional report; not fresh tests of the current package or legal approval",
+    "appSource": {
+      "repository": "https://github.com/Junatum/pdf-studio",
+      "commit": "3177afa2ab7ae463d739feaf5a7592a0be8d2099",
+      "archiveSHA256": "e34560a9b6cb83827dcd8ccc54a09a684b3bbfdc5e7ce830dcac23e27a5ed17a",
+      "downloadAndGitHubComparison": "passed",
+      "nodeVersion": "24.14.0",
+      "unitTests": {
+        "passed": 40,
+        "failed": 0
+      },
+      "licenseCheck": "passed",
+      "buildAndReleaseCheck": "passed",
+      "modifiedAppDeployment": "owner-reported functional pass on separate LAN path /pdf-studio-gpl-test/; not original package replacement or all-device acceptance"
+    },
+    "npmAudit": {
+      "command": "npm audit signatures",
+      "auditedPackages": 26,
+      "verifiedRegistrySignatures": 26,
+      "verifiedAttestations": 13
+    },
+    "runtimeSources": {
+      "pdf-lib": {
+        "version": "1.17.1",
+        "repository": "https://github.com/Hopding/pdf-lib",
+        "commit": "4beebbef7a261ed0be089bb1d63a5b6e28cc488a",
+        "status": "release-tag-reference"
+      },
+      "@pdf-lib/standard-fonts": {
+        "version": "1.0.0",
+        "repository": "https://github.com/Hopding/standard-fonts",
+        "commit": "41a6440267de5456042c7bcbac5ec65065e2ef69",
+        "status": "matched-data-source-reference"
+      },
+      "@pdf-lib/upng": {
+        "version": "1.0.1",
+        "repository": "https://github.com/Hopding/upng",
+        "commit": "df6ab9a667a019e41c99f98832c29c8e7b356a89",
+        "status": "matched-source-files-reference"
+      },
+      "pako": {
+        "version": "1.0.11",
+        "repository": "https://github.com/nodeca/pako",
+        "commit": "a718e4f6e5ce87b0964d8f84541d92a23263365b",
+        "status": "npm-githead-reference"
+      },
+      "tslib": {
+        "version": "1.14.1",
+        "repository": "https://github.com/microsoft/tslib",
+        "commit": "7d33f3607d635dbaaaba006a4648346a81422f3a",
+        "status": "npm-githead-reference"
+      },
+      "fflate": {
+        "version": "0.8.4",
+        "repository": "https://github.com/101arrowz/fflate",
+        "commit": "f64ca79db88dbb021bd9f16191dbe212ed66515d",
+        "status": "release-tag-reference"
+      },
+      "@hyzyla/pdfium": {
+        "version": "3.0.1",
+        "repository": "https://github.com/hyzyla/pdfium",
+        "commit": "0e2510d37f36e7df5e1e5fc90408237520e5e188",
+        "status": "npm-provenance-wrapper-reference"
+      }
+    },
+    "upngComparedFiles": [
+      "UPNG.js",
+      "index.d.ts",
+      "yarn.lock"
+    ],
+    "pdfium": {
+      "wrapperProvenance": {
+        "type": "https://slsa.dev/provenance/v1",
+        "subjectSHA512": "fd2c8d1af661fd7548291acab4ba40ce8c28f272ca597473ddb436c89c681eb62cbe1908b96d6ad8c966bcca9e90cb5fcbbf9e007a7980e1e5a76c701a3f6789",
+        "workflow": ".github/workflows/publish.yml",
+        "ref": "refs/tags/v3.0.1",
+        "invocationId": "https://github.com/hyzyla/pdfium/actions/runs/47181204306/attempts/1",
+        "attestationURL": "https://registry.npmjs.org/-/npm/v1/attestations/@hyzyla%2fpdfium@3.0.1",
+        "sourceCommit": "0e2510d37f36e7df5e1e5fc90408237520e5e188"
+      },
+      "releaseTag": "8046d",
+      "releaseArchiveSHA256": "062d10055de90a01120acf307ce16e0022021a32203f4aeae4877750f9a08427",
+      "wasmEntries": {
+        "release/node/pdfium.esm.wasm": "beeaf5bbff216d555fecec7cd486072838c4632a2272d31b52ef1fd05008fe7c",
+        "release/node/pdfium.wasm": "beeaf5bbff216d555fecec7cd486072838c4632a2272d31b52ef1fd05008fe7c",
+        "release/node/pdfium.std.wasm": "223e608c0980885d8fb31638f1533b6c62dba1803b9595ba9fd34879064ceee0"
+      },
+      "archiveAttestation": "HTTP 404; no verified attestation retrieved",
+      "exactHistoricalBuildConfirmed": false,
+      "completeLinkedInventoryConfirmed": false
+    },
+    "limitations": [
+      "Runtime source references are versioned navigation and evidence, not an independent rebuild of every dependency or a complete corresponding-source offer.",
+      "Wrapper provenance and identical WASM bytes do not establish the native historical PDFium revision or full link inputs.",
+      "The modified app ran at a separate test path; original package replacement and model-specific installation information were not independently verified."
+    ]
   }
 }

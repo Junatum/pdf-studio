@@ -52,6 +52,31 @@ export function checkLicenseDirectory(root,policy){
   assert.deepEqual(readFileSync(join(root,'LICENSES/THIRD_PARTY_NOTICES.md')),readFileSync(join(root,'THIRD_PARTY_NOTICES.md')),'Root third-party notice mirror differs');
   return paths;
 }
+// Validate recorded evidence against the locked inputs, without fetching sources
+// or treating the owner's previous verification as a new approval.
+export function checkSourceVerification(root,policy,lock){
+  const record=policy.sourceVerification;
+  const data=json(root,'LICENSES/font-data-inventory.json');
+  assert(record&&typeof record.verifiedPackage==='string'&&/^\d+\.\d+\.\d+-r[1-9]\d*$/.test(record.verifiedPackage),'Missing recorded source verification');
+  assert.deepEqual(Object.keys(record.runtimeSources??{}).sort(),[...runtime].sort(),'Missing or unexpected runtime source reference');
+  for(const name of runtime){
+    const ref=record.runtimeSources[name];
+    assert.equal(ref.version,lock.packages['node_modules/'+name].version,`Source reference version mismatch: ${name}`);
+    assert(/^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(ref.repository)&&/^[a-f0-9]{40}$/.test(ref.commit),`Invalid pinned source reference: ${name}`);
+    assert(typeof ref.status==='string'&&ref.status.trim(),`Missing source evidence status: ${name}`);
+  }
+  assert.equal(record.runtimeSources['@pdf-lib/standard-fonts'].commit,data.repositories['standard-fonts'].commit,'Standard fonts source reference mismatch');
+  const {wrapperProvenance,releaseArchiveSHA256,wasmEntries,exactHistoricalBuildConfirmed,completeLinkedInventoryConfirmed}=record.pdfium;
+  const wrapper=record.runtimeSources['@hyzyla/pdfium'];
+  assert.equal(wrapperProvenance.sourceCommit,wrapper.commit,'Wrapper provenance source mismatch');
+  assert.equal(wrapperProvenance.subjectSHA512,Buffer.from(lock.packages['node_modules/@hyzyla/pdfium'].integrity.slice(7),'base64').toString('hex'),'Wrapper provenance digest mismatch');
+  assert.equal(releaseArchiveSHA256,data.officialWasmZipSHA256,'Official WASM ZIP evidence mismatch');
+  for(const path of ['release/node/pdfium.esm.wasm','release/node/pdfium.wasm'])assert.equal(wasmEntries[path],policy.japan1Replacement.upstreamWasmSHA256,'Upstream WASM evidence mismatch');
+  assert(/^[a-f0-9]{64}$/.test(wasmEntries['release/node/pdfium.std.wasm'])&&wasmEntries['release/node/pdfium.std.wasm']!==policy.japan1Replacement.upstreamWasmSHA256,'Invalid distinct standard WASM evidence');
+  assert.equal(exactHistoricalBuildConfirmed,data.buildRunReview.exactBuildCommitConfirmed,'Historical native source status mismatch');
+  assert.equal(completeLinkedInventoryConfirmed,false,'Complete native link inventory has not been established');
+  return record;
+}
 export function checkLicense(root=rootDir,{installed=true}={}){
   const policy=json(root,'license-policy.json'),pkg=json(root,'package.json'),lock=json(root,'package-lock.json');
   assert.equal(pkg.name,'pdf-studio');assert.equal(pkg.license,'GPL-3.0-or-later');assert.equal(policy.license,pkg.license);
@@ -83,6 +108,7 @@ export function checkLicense(root=rootDir,{installed=true}={}){
     assert.equal(record.sha256,policy.licenseFiles[f],'License classification hash mismatch');
   }
   assert(Array.isArray(policy.legalUnresolved)&&policy.legalUnresolved.every(item=>typeof item==='string'&&item.trim()&&item.length<=4096),'Invalid unresolved license list');
+  checkSourceVerification(root,policy,lock);
   if(installed){
     assert(!Object.keys(lock.packages).some(k=>k.includes('pdfjs-dist')||k.includes('@napi-rs/canvas')),'Obsolete renderer in lock');
     for(const name of runtime){

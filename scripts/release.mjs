@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,statSync} from 'node:fs';
 import {join,resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {rootDir,hash,json,files,checkLicense,canonical,checkLicenseDirectory,runtime} from './license.mjs';
+import {rootDir,hash,json,files,checkLicense,canonical,checkLicenseDirectory,checkSourceVerification,runtime} from './license.mjs';
 import {checkFonts,fontSBOM,verifyFontSource,fontNoticePath,fontInventoryPath} from './fonts.mjs';
 import {checkDataPayload} from './font-data.mjs';
 export const requiredReview=['pdfium-exact-source-and-wasm-build-inputs','pdfium-complete-embedded-fonts-and-data-notices','pdfium-permissive-runtime-license-review','pdf-lib-and-all-runtime-preferred-source','embedded-metrics-and-all-other-notices','adobe-afm-modified-data-notices','adobe-cmap-historical-source-and-notices','unicode-and-winansi-encoding-redistribution','source-access-and-installation-information'];
@@ -11,15 +11,15 @@ export const requiredReview=['pdfium-exact-source-and-wasm-build-inputs','pdfium
 function sourceReferences(root){
   const data=json(root,'LICENSES/font-data-inventory.json');
   const lock=json(root,'package-lock.json');
+  const {runtimeSources,...recordedVerification}=checkSourceVerification(root,json(root,'license-policy.json'),lock);
   return {
     authoredArchive:'source.tar.gz',authoredArchiveHashIndex:'frontend-provenance.json',
-    japan1Replacement:data.japan1Replacement,
+    japan1Replacement:data.japan1Replacement,recordedVerification,
     noticeIndex:'license-index.html',pdfiumComponentNotices:'LICENSES/pdfium-third-party.md',
     upstreamReferences:[
       {component:'PDFium',commit:data.pdfiumCandidateSourceCommit,status:'candidate-source-not-historical-build-proof',url:`https://pdfium.googlesource.com/pdfium/+/${data.pdfiumCandidateSourceCommit}`},
       {component:'pdfium-lib',commit:data.buildRunReview.headSha,status:'release-build-recipe',url:`https://github.com/paulocoutinhox/pdfium-lib/tree/${data.buildRunReview.headSha}`},
-      {component:'@hyzyla/pdfium',commit:'0e2510d37f36e7df5e1e5fc90408237520e5e188',status:'wrapper-source-reference',url:'https://github.com/hyzyla/pdfium/tree/0e2510d37f36e7df5e1e5fc90408237520e5e188'},
-      {component:'@pdf-lib/standard-fonts',commit:data.repositories['standard-fonts'].commit,status:'matched-data-source-reference',url:`https://github.com/Hopding/standard-fonts/tree/${data.repositories['standard-fonts'].commit}`},
+      ...runtime.map(component=>{const {version,repository,commit,status}=runtimeSources[component];return {component,version,commit,status,url:`${repository}/tree/${commit}`};}),
       {component:'PDFKit glyph names',commit:'83f5f7243172a017adcf6a7faa5547c55982c57b',status:'matched-glyph-name-reference',url:'https://github.com/foliojs/pdfkit/tree/83f5f7243172a017adcf6a7faa5547c55982c57b'},
       {component:'Adobe CMap reference',commit:data.repositories['cmap-resources'].commit,status:'reference-not-exact-historical-input',url:`https://github.com/adobe-type-tools/cmap-resources/tree/${data.repositories['cmap-resources'].commit}`},
       {component:'Adobe Japan1 replacement source',commit:data.japan1Replacement.sourceCommit,status:'exact-replacement-data-source',url:`https://github.com/adobe-type-tools/mapping-resources-pdf/blob/${data.japan1Replacement.sourceCommit}/pdf2unicode/Adobe-Japan1-UCS2`},
@@ -36,7 +36,9 @@ export function sourceEvidence(root=rootDir,manifest){
   const {version}=json(root,'package.json');
   if(!manifest){
     const {legalUnresolved:unresolved,legalReviewNotes:reviewNotes}=json(root,'license-policy.json');
-    return {version,status:unresolved.length?'pending':'hub-review',message:'Final publication requires Hub review of licenses and corresponding source.',unresolved,reviewNotes,sourceReferences:sourceReferences(root)};
+    const revision=readFileSync(join(root,'Makefile'),'utf8').match(/^PKG_RELEASE:=([1-9][0-9]*)$/m)?.[1];
+    assert(revision,'Missing package revision');
+    return {version,packageVersion:`${version}-r${revision}`,status:unresolved.length?'pending':'hub-review',message:'Final publication requires Hub review of licenses and corresponding source.',unresolved,reviewNotes,sourceReferences:sourceReferences(root)};
   }
   const doc=JSON.parse(readFileSync(manifest,'utf8'));
   assert.equal(doc.version,version,'Wrong release evidence version');

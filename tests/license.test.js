@@ -161,6 +161,60 @@ test('consolidated source references distinguish evidence from complete correspo
   assert.match(legal,/do not establish complete corresponding source/);
 });
 
+test('source index distinguishes the current package from recorded r2 verification and pins all runtime references',()=>{
+  const source=sourceEvidence(rootDir),refs=source.sourceReferences;
+  const evidence=refs.recordedVerification,record=policy.sourceVerification;
+  const revision=readFileSync(join(rootDir,'Makefile'),'utf8').match(/^PKG_RELEASE:=([1-9][0-9]*)$/m)[1];
+  assert.equal(source.packageVersion,`${source.version}-r${revision}`);
+  assert.equal(evidence.verifiedPackage,'1.2.0-r2');
+  assert.equal(evidence.appSource.commit,'3177afa2ab7ae463d739feaf5a7592a0be8d2099');
+  assert.deepEqual(evidence.appSource.unitTests,{passed:40,failed:0});
+  assert.match(evidence.appSource.modifiedAppDeployment,/separate LAN path/);
+  assert.deepEqual(evidence.npmAudit,{command:'npm audit signatures',auditedPackages:26,verifiedRegistrySignatures:26,verifiedAttestations:13});
+  const lock=json(rootDir,'package-lock.json');
+  for(const [name,ref] of Object.entries(record.runtimeSources)){
+    const matches=refs.upstreamReferences.filter(x=>x.component===name);
+    assert.equal(matches.length,1,`Expected one source reference: ${name}`);
+    assert.deepEqual(matches[0],{component:name,version:lock.packages['node_modules/'+name].version,commit:ref.commit,status:ref.status,url:`${ref.repository}/tree/${ref.commit}`});
+  }
+  assert.equal(Object.keys(record.runtimeSources).length,7);
+  const inventory=json(rootDir,'LICENSES/font-data-inventory.json');
+  assert.equal(evidence.pdfium.releaseArchiveSHA256,inventory.officialWasmZipSHA256);
+  assert.equal(evidence.pdfium.wasmEntries['release/node/pdfium.esm.wasm'],policy.japan1Replacement.upstreamWasmSHA256);
+  assert.equal(evidence.pdfium.wasmEntries['release/node/pdfium.wasm'],policy.japan1Replacement.upstreamWasmSHA256);
+  assert.notEqual(evidence.pdfium.wasmEntries['release/node/pdfium.std.wasm'],policy.japan1Replacement.upstreamWasmSHA256);
+  assert.equal(evidence.pdfium.exactHistoricalBuildConfirmed,false);
+  assert.equal(evidence.pdfium.completeLinkedInventoryConfirmed,false);
+  assert.match(evidence.pdfium.archiveAttestation,/404/);
+  assert.equal(source.status,'hub-review');
+  assert.match(refs.scope,/not a verified complete corresponding-source offer/);
+});
+
+test('missing or stale runtime source references cannot be silently published',()=>fixture(dir=>{
+  const mutate=fn=>{const p=json(rootDir,'license-policy.json');fn(p.sourceVerification);writeFileSync(join(dir,'license-policy.json'),JSON.stringify(p));};
+  mutate(r=>delete r.runtimeSources.fflate);
+  assert.throws(()=>checkLicense(dir,{installed:false}),/Missing or unexpected runtime source reference/);
+  assert.throws(()=>sourceEvidence(dir),/Missing or unexpected runtime source reference/);
+  mutate(r=>{r.runtimeSources.fflate.version='0.0.0';});
+  assert.throws(()=>checkLicense(dir,{installed:false}),/Source reference version mismatch: fflate/);
+  mutate(r=>{r.runtimeSources.fflate.commit='master';});
+  assert.throws(()=>sourceEvidence(dir),/Invalid pinned source reference: fflate/);
+}));
+
+test('recorded PDFium evidence rejects mismatched wrapper and native artifact references',()=>fixture(dir=>{
+  const mutate=fn=>{const p=json(rootDir,'license-policy.json');fn(p.sourceVerification.pdfium);writeFileSync(join(dir,'license-policy.json'),JSON.stringify(p));};
+  mutate(p=>{p.wrapperProvenance.subjectSHA512='0'.repeat(128);});
+  assert.throws(()=>sourceEvidence(dir),/Wrapper provenance digest mismatch/);
+  mutate(p=>{p.wrapperProvenance.sourceCommit='0'.repeat(40);});
+  assert.throws(()=>sourceEvidence(dir),/Wrapper provenance source mismatch/);
+  mutate(p=>{p.releaseArchiveSHA256='0'.repeat(64);});
+  assert.throws(()=>checkLicense(dir,{installed:false}),/Official WASM ZIP evidence mismatch/);
+  mutate(p=>{p.wasmEntries['release/node/pdfium.esm.wasm']=p.wasmEntries['release/node/pdfium.std.wasm'];});
+  assert.throws(()=>sourceEvidence(dir),/Upstream WASM evidence mismatch/);
+  mutate(p=>{p.exactHistoricalBuildConfirmed=true;});
+  assert.throws(()=>sourceEvidence(dir),/Historical native source status mismatch/);
+}));
+
 test('original PDFium WASM and inline WASM modules cannot be bundled',()=>{
   const bundle=id=>({x:{type:'chunk',modules:{[id]:{}}}});
   assert.throws(()=>checkBrowserModules(bundle('/a/node_modules/@hyzyla/pdfium/dist/pdfium.wasm?url')), /Original PDFium WASM/);

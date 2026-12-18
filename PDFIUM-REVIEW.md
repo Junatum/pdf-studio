@@ -21,7 +21,7 @@ The original `THIRD_PARTY_NOTICES.md` identifies pdfium-lib 8046d, PDFium chromi
 | WinAnsi | WHATWG replacement; production build and Chromium/WebKit preview payload checks passed in the supplied 1.1.1 log; development checks failed before the optimizer fix and need a rerun |
 | Japan1 CID-to-Unicode | Replaced from official Adobe 10.002; verify CJK compatibility |
 | Exact historical PDFium build commit and linked inventory | Pending |
-| Full corresponding source and installation information | Pending |
+| Full corresponding source and installation information | r2 app source download/equality, independent rebuild and separate-path modified app execution verified by owner; full corresponding-source scope and applicable product-specific information remain pending |
 
 ## Product owner release-workflow decision (1.2.0-r2)
 
@@ -37,6 +37,16 @@ The build-inventory item is an unresolved technical/provenance question under th
 Complete native security review, final build/preview/development tests, device acceptance and the common Hub review in QA.md. The optional archive audit checks evidence structure and certain bytes; it does not certify legal compliance or independently check public URL availability.
 
 Upstream references: https://github.com/hyzyla/pdfium ; https://github.com/paulocoutinhox/pdfium-lib/releases/tag/8046d ; https://pdfium.googlesource.com/pdfium/+/refs/heads/chromium/8046 ; https://github.com/emscripten-core/emscripten/tree/6.0.0 .
+
+## 1.2.0-r3 — recorded 2026-12-18 verification of deployed r2
+
+The product owner supplied command output and reported successful functional operation. PDF Studio's LAN `source.tar.gz` SHA-256 `e34560a9b6cb83827dcd8ccc54a09a684b3bbfdc5e7ce830dcac23e27a5ed17a` matched the provenance and its extracted tree matched the public GitHub commit `3177afa2ab7ae463d739feaf5a7592a0be8d2099` with no diff. Node 24.14.0 on macOS rebuilt it from that archive, passed all 40 unit tests, both license checks and the release integrity check. A modified app ran successfully at a separate LAN test path; this does not prove package replacement or all supported devices. See DEVELOPMENT.md for the procedure.
+
+The owner obtained the seven runtime source references now listed in `license-policy.json`; upng commit `df6ab9a667a019e41c99f98832c29c8e7b356a89` matched UPNG.js, index.d.ts and yarn.lock byte-for-byte at version 1.0.1. pdf-lib and fflate release tags, pako and tslib npm gitHead values and earlier standard-fonts data comparison provide versioned source references, not full rebuild proof. `npm audit signatures` reported 26/26 verified registry signatures and 13 verified attestations. The wrapper's SLSA v1 subject SHA-512 matches the locked npm integrity; source commit `0e2510d37f36e7df5e1e5fc90408237520e5e188`, workflow `.github/workflows/publish.yml`, tag `v3.0.1`, invocation https://github.com/hyzyla/pdfium/actions/runs/47181204306/attempts/1. This attests the npm wrapper package, not the native PDFium revision.
+
+The re-downloaded 8046d `wasm.zip` SHA-256 `062d10055de90a01120acf307ce16e0022021a32203f4aeae4877750f9a08427` matches the existing `officialWasmZipSHA256` in LICENSES/font-data-inventory.json. Both `release/node/pdfium.esm.wasm` and `release/node/pdfium.wasm` hash to the pinned upstream npm WASM `beeaf5bbff216d555fecec7cd486072838c4632a2272d31b52ef1fd05008fe7c`; `release/node/pdfium.std.wasm` is a different artifact (SHA-256 `223e608c0980885d8fb31638f1533b6c62dba1803b9595ba9fd34879064ceee0`), not the app's renderer. Do not confuse the earlier build-run archive hash with the recorded official WASM ZIP hash. GitHub archive attestation verification returned HTTP 404; no verified native artifact attestation was retrieved. The Japan1-replaced runtime WASM remains pinned and unchanged.
+
+On this evidence further historical log/attestation recovery is deferred, not marked completed. Exact native PDFium commit, final link inventory, and full corresponding-source scope (including any applicable product-specific installation information beyond the tested procedure) remain recorded limitations. No runtime dependency, license text, rendering feature or native artifact changes in r3. The current Hub review process is unchanged; this record does not assert complete GPL compliance or independent reproduction of all upstream libraries.
 
 ## Detailed verification record
 

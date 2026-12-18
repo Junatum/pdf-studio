@@ -23,7 +23,48 @@ See [PDFIUM-REVIEW.md](PDFIUM-REVIEW.md). The official 8046d WASM, wrapper and n
 
 ## Source access and remaining review
 
-`source.tar.gz` is the authored source and build recipe. `source-release.json` records the current unresolved items, the reviewed upstream references and candidate source revision; `frontend-provenance.json` records the app source archive SHA-256. These references are not a complete corresponding source offer. Before public distribution, provide the required source for the actual delivered work, verify versioned public downloads, and document applicable installation information. Use the existing Hub review rather than a PDF Studio-specific approval path. The supplied owner log records successful checkout of the candidate commit, so repeat Git/gclient downloads are not needed for the notice review. See PDFIUM-REVIEW.md for the recorded owner decision and two remaining technical limitations.
+`source.tar.gz` is the authored source and build recipe. `source-release.json` records the current unresolved items, the reviewed upstream references and candidate source revision; `frontend-provenance.json` records the app source archive SHA-256. These references are not a complete corresponding source offer. Before public distribution, provide the required source for the actual delivered work, verify versioned public downloads, and document applicable installation information. Use the existing Hub review rather than a PDF Studio-specific approval path. The supplied owner log records successful checkout of the candidate commit, so repeat Git/gclient downloads are not needed for the notice review. See PDFIUM-REVIEW.md for the recorded owner decision and remaining technical limitations. The r3 source index records the owner-provided r2 verification (including exact app commit and archive hash, versioned runtime source references, signature verification and official WASM hashes). These historical results do not certify a later build; keep corresponding sources accessible and document any changes. Further historical log recovery is deferred; a new pinned native build is an optional future maintenance path.
+
+## Rebuild and install a modified app
+
+The installed LAN app provides `/pdf-studio/source.tar.gz` and `/pdf-studio/frontend-provenance.json`; its license page links the source archive and index. The public repository is https://github.com/Junatum/pdf-studio. Use the source archive for the installed version, or the exact release commit (not a moving branch). Retain the supplied notices and build inputs. On a development computer with Node.js 24, npm and tar, download and verify the archive first:
+
+```sh
+BASE_URL=http://192.168.1.1/pdf-studio  # change for your LAN router
+curl -fSL "$BASE_URL/source.tar.gz" -o source.tar.gz
+curl -fSL "$BASE_URL/frontend-provenance.json" -o frontend-provenance.json
+node --input-type=module -e 'import assert from "node:assert/strict"; import {createHash} from "node:crypto"; import {readFileSync} from "node:fs"; assert.equal(createHash("sha256").update(readFileSync("source.tar.gz")).digest("hex"), JSON.parse(readFileSync("frontend-provenance.json","utf8")).sourceSHA256)'
+mkdir modified-source
+tar -xzf source.tar.gz -C modified-source
+cd modified-source
+node scripts/license.mjs --source-only
+npm ci --include=dev --ignore-scripts --no-audit --no-fund
+npm run license:check
+```
+
+Modify the application source (for example the HTML title, or files under `src/`), then run:
+
+```sh
+npm test
+npm run build
+npm run release:check
+```
+
+With administrator-authorized SSH access to your own test router, verify the host key through a trusted channel and available overlay storage. Use a separate unused directory so the official installed app is not overwritten. If any command fails, stop rather than weakening host-key or package-signature checks.
+
+```sh
+ROUTER=root@192.168.1.1  # change for your LAN router
+ssh "$ROUTER" 'df -h /overlay /www'
+tar -C dist -cf - . | ssh "$ROUTER" 'mkdir /www/pdf-studio-gpl-test && tar -xf - -C /www/pdf-studio-gpl-test'
+```
+
+Open `http://192.168.1.1/pdf-studio-gpl-test/` (adjust the host). Check the changed UI, PDF preview and export and ensure the original app still works. After testing, remove only the created test directory:
+
+```sh
+ssh "$ROUTER" 'rm -rf /www/pdf-studio-gpl-test'
+```
+
+The product owner reported this separate-path procedure successful on 2026-12-18 using 1.2.0-r2 and the existing LAN server; exact device and full package replacement were not documented. This is a way to run the modified static app, not a verified official package replacement or a promise of support for modified builds. For SDK packaging, use the compatible SDK and `make package/pdf-studio/compile V=s` as above. The actual local APK/IPK installation policy and any product-specific applicable installation information remain to be verified. Do not expose the test app on WAN.
 
 ## Candidate PDFium source reconstruction (optional; not historical proof)
 
